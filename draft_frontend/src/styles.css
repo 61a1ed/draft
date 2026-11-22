@@ -1891,6 +1891,10 @@ main {
   gap: 0 20px;
   max-width: 800px;
 }
+.team-metadata-fields:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 380px;
+}
 .team-color-inputs {
   display: flex;
   align-items: center;
@@ -2096,6 +2100,14 @@ main {
   flex: 1;
   font-size: 11px;
   color: light-dark(#9d7ab1, #9772ac);
+}
+.team-rename {
+  margin-top: 6px;
+}
+.team-rename > summary {
+  cursor: pointer;
+  width: fit-content;
+  color: light-dark(#473d54, #c8c0d1);
 }
 .order-controls {
   display: flex;

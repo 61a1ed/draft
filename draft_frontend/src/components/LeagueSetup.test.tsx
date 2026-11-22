@@ -309,7 +309,7 @@ describe('team setup in League settings', () => {
     )
   })
 
-  it('uses the server permission and locks metadata once drafting starts', async () => {
+  it('uses the server permission and saves only the name once drafting starts', async () => {
     props.snapshot.teams[0] = {
       ...props.snapshot.teams[0],
       name: 'Night Owls',
@@ -323,12 +323,53 @@ describe('team setup in League settings', () => {
     props.snapshot = {
       ...props.snapshot,
       state: { ...props.snapshot.state, status: 'drafting' },
-      teams: props.snapshot.teams.map((team) => ({ ...team, can_set_metadata: true })),
+      teams: props.snapshot.teams.map((team) => ({ ...team, can_set_metadata: team.id === 1 })),
     }
     await render()
-    expect(own().findAllByType('form')).toHaveLength(0)
-    expect(text(own())).toContain('locked once the draft begins')
+    expect(control('Team name').props.value).toBe('Night Owls')
+    expect(own().findAllByProps({ 'aria-label': 'Team color hex code' })).toHaveLength(0)
+    expect(own().findAllByProps({ 'aria-label': 'Team color presets' })).toHaveLength(0)
+    expect(renderer!.root.findAllByType('details')).toHaveLength(0)
+    expect(button('Save team name', own()).props.disabled).toBe(true)
+    await change(control('Team name'), '  Early Birds  ')
+    await submit()
+    expect(api.setTeamMetadata).toHaveBeenCalledWith({
+      p_league: 7,
+      p_revision: 5,
+      p_team: 1,
+      p_name: 'Early Birds',
+      p_color_rgb: 0,
+    })
+    expect(text(own())).toContain('Team renamed.')
     expect(renderer!.root.findAllByType('button').map(text)).not.toContain('Delete league')
+  })
+
+  it('lets a commissioner rename another team in a completed draft without exposing setup controls', async () => {
+    commissioner(true)
+    props.snapshot = {
+      ...props.snapshot,
+      actions: [],
+      state: { ...props.snapshot.state, status: 'completed' },
+      teams: props.snapshot.teams.map((team) => ({
+        ...team,
+        name: team.name ?? 'Alpha',
+        color_rgb: team.color_rgb ?? 0,
+        metadata_complete: true,
+      })),
+    }
+    await render()
+    const editor = renderer!.root.findByType('details')
+    expect(control('Team name', editor).props.value).toBe('Beta')
+    expect(renderer!.root.findAllByType('button').map(text)).not.toContain('Save manager & budget')
+    await change(control('Team name', editor), 'New Beta')
+    await submit(editor)
+    expect(api.setTeamMetadata).toHaveBeenCalledWith({
+      p_league: 7,
+      p_revision: 5,
+      p_team: 2,
+      p_name: 'New Beta',
+      p_color_rgb: 0,
+    })
   })
 
   it('lets only the commissioner delete a league after confirmation in setup or active draft', async () => {
@@ -462,17 +503,24 @@ describe('metadata refresh and conflict handling', () => {
     expect(text(own())).not.toContain('Team saved.')
   })
 
-  it('stops editing when the draft starts and discards an editor when the manager changes', async () => {
+  it('requires a reload after the draft starts and discards the editor when the manager changes', async () => {
     await render()
     await change(control('Team name'), 'My pending name')
     props.snapshot = {
       ...props.snapshot,
       revision: 6,
       state: { ...props.snapshot.state, status: 'drafting' },
+      teams: props.snapshot.teams.map((team) =>
+        team.id === 1
+          ? { ...team, name: 'Saved name', color_rgb: 0, metadata_complete: true }
+          : team,
+      ),
     }
     await render()
-    expect(own().findAllByType('form')).toHaveLength(0)
-    expect(text(own())).not.toContain('My pending name')
+    expect(control('Team name').props.value).toBe('My pending name')
+    expect(button('Save team name', own()).props.disabled).toBe(true)
+    await click(button('Reload saved team', own()))
+    expect(control('Team name').props.value).toBe('Saved name')
     props.snapshot = {
       ...props.snapshot,
       teams: props.snapshot.teams.map((team) => ({ ...team, manager_user_id: 99 })),

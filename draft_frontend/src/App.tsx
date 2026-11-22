@@ -1519,8 +1519,8 @@ export default function App() {
             </p>
             <p>
               <strong>Timer and undo</strong>The timer is informational; it doesn’t make automatic
-              picks. Commissioners can undo the last pick, which refunds its original cost. League
-              settings are locked once the draft begins.
+              picks. Commissioners can undo the last pick, which refunds its original cost. Draft
+              settings are locked once the draft begins, but teams can still be renamed.
             </p>
           </div>
           <button className="button primary full-width" onClick={() => setHelp(false)}>
@@ -1889,7 +1889,7 @@ export default function App() {
         >
           <p className="modal-description">
             {confirmAction.kind === 'start'
-              ? `Start ${snapshot.league.name} with ${snapshot.teams.length} teams and ${snapshot.league.roster_size} Pokémon per roster. Only saved team details and draft order will be used. Team names, colors, and league settings will be locked.`
+              ? `Start ${snapshot.league.name} with ${snapshot.teams.length} teams and ${snapshot.league.roster_size} Pokémon per roster. Only saved team details and draft order will be used. Team colors and draft settings will be locked, but team names can still change.`
               : 'The most recent active pick will be removed from its team and its original point cost refunded. The selection will stay in the draft history.'}
           </p>
           <p className="muted">

@@ -297,16 +297,18 @@ their manager or commissioner saves metadata. One account still manages at most
 one team per league. There are no additional player/trainer roles.
 
 `set_team_metadata` saves a name and color together. The current manager may
-save their own team's metadata, and the commissioner may save any team's metadata,
-only before the draft starts. Names are trimmed and must not be blank. Colors
-are strict JSON integers from 0 through 16,777,215, encoding opaque sRGB as
+rename their own team, and the commissioner may rename any team, before, during,
+or after the draft. Once the draft starts, the request must pass the team's
+existing `p_color_rgb`; changing the color is no longer permitted.
+Names are trimmed and must not be blank. Colors are strict JSON integers from
+0 through 16,777,215, encoding opaque sRGB as
 `0xRRGGBB`. Black is 0, red is 16,711,680, and white is 16,777,215. Null, booleans,
 fractional numbers, and hex strings are not valid color inputs. There is no
 transparency, palette restriction, or uniqueness rule for names or colors.
 
 The operation uses the league revision, increments it once on success, and
-notifies league accounts through the existing committed invalidations. Repeated
-saves are allowed during setup; there is no one-time submission or approval state.
+notifies league accounts through the existing committed invalidations. Teams can
+be renamed more than once; there is no one-time submission or approval state.
 Stale requests fail without replacing current choices. The commissioner-only
 `update_team` still replaces name, manager, and budget together; it accepts a null
 name for an unfinished team and preserves the color. Reassignment preserves
@@ -319,13 +321,14 @@ label for null names, convert numeric colors to six-digit hex for CSS, and test
 for null rather than treating the valid value 0 as missing.
 
 `state.can_start` additionally requires a name and color for every team. The
-commissioner may fill in missing choices. Draft start freezes names and colors
-for everyone; undoing picks does not reopen setup. The migration preserves
+commissioner may fill in missing choices. Draft start freezes team colors
+for everyone; undoing picks does not reopen setup. The metadata migration preserves
 existing names and backfills every existing team to black. This is a one-time
 backfill, not a default for teams created afterward. The frontend's League settings
 starts with a Your team form for assigned managers, including commissioners who
-also play. Commissioners can complete other teams' details below it. Saved colors
-appear in team avatars, and setup readiness identifies unfinished teams.
+also play. Commissioners can complete other teams' details during setup or rename
+them from the Teams list after the draft starts. Saved colors appear in team
+avatars, and setup readiness identifies unfinished teams.
 
 ## Tournaments
 

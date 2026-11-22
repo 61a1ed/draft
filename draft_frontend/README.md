@@ -90,8 +90,9 @@ frontend development.
   managers choose a name and color there, including commissioners who also play.
   Team assignment can leave the name blank; managers finish their details later.
   Commissioners can complete other teams' details, see unfinished teams, and start
-  the draft from settings once all prerequisites are met. Names and colors lock at
-  draft start; the Draft room displays them without an editor.
+  the draft from settings once all prerequisites are met. Colors lock at draft
+  start, but managers can still rename their own team in **Your team**, and
+  commissioners can rename other teams from the **Teams** list in **League settings**.
 - Team colors use saved RGB values with readable avatar text; unnamed teams have
   a stable label. Metadata edits retain their original revision until saved or
   explicitly reloaded after a conflict; live updates do not replace unsaved input.

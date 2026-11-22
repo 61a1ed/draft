@@ -452,9 +452,11 @@ export function LeagueSetup({
       </div>
       {ownTeam ? (
         <>
-          {snapshot.state.status === 'setup' && (
-            <p className="muted">Choose your team name and color before the draft begins.</p>
-          )}
+          <p className="muted">
+            {snapshot.state.status === 'setup'
+              ? 'Choose your team name and color. You can rename your team after the draft starts.'
+              : 'You can rename your team. Its color is locked.'}
+          </p>
           <TeamMetadata
             key={`${league.id}:${userId}:${ownTeam.id}`}
             team={ownTeam}
@@ -483,7 +485,7 @@ export function LeagueSetup({
           <p className="muted">
             {snapshot.state.status === 'setup'
               ? 'Only the commissioner can change these settings.'
-              : 'Settings are locked once the draft begins.'}
+              : 'Draft settings are locked once the draft begins.'}
           </p>
           <dl className="settings-summary">
             <div>
@@ -547,6 +549,19 @@ export function LeagueSetup({
                       <p className="muted">
                         {team.metadata_complete ? 'Ready for draft' : 'Needs a name and color'}
                       </p>
+                    )}
+                    {team.id !== ownTeam?.id && team.can_set_metadata && (
+                      <details className="team-rename">
+                        <summary>
+                          Rename team<span className="sr-only">: {teamName(team)}</span>
+                        </summary>
+                        <TeamMetadata
+                          team={team}
+                          snapshot={snapshot}
+                          busy={busy}
+                          onMutation={onMutation}
+                        />
+                      </details>
                     )}
                   </div>
                   <span className="muted">{team.point_budget} pts</span>
