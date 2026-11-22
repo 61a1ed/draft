@@ -106,6 +106,7 @@ export interface DraftPlanSlotEntry {
 
 function TeamRoster({
   team,
+  trainerName,
   snapshot,
   catalog,
   userId,
@@ -123,6 +124,7 @@ function TeamRoster({
   onMovePlan,
 }: {
   team: Team
+  trainerName?: string
   snapshot: LeagueSnapshot
   catalog: Draftable[]
   userId: number
@@ -172,6 +174,7 @@ function TeamRoster({
             {isMyTeam ? 'YOUR TEAM' : `TEAM ${team.draft_position ?? '—'}`}
           </span>
           <h3>{teamName(team)}</h3>
+          {trainerName && <p className="muted">Trainer: {trainerName}</p>}
         </div>
         {onSelectTeam && (
           <button
@@ -1386,6 +1389,9 @@ export default function App() {
                       <TeamRoster
                         key={team.id}
                         team={team}
+                        trainerName={
+                          draft.users.find((user) => user.id === team.manager_user_id)?.display_name
+                        }
                         snapshot={snapshot}
                         catalog={catalog}
                         userId={session!.user.id}

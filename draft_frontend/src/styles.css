@@ -7004,6 +7004,10 @@ main {
   min-width: 0;
 }
 
+.roster-heading-copy .muted {
+  overflow-wrap: anywhere;
+}
+
 .roster-summary-button {
   margin-left: auto;
   padding: 6px 11px;
