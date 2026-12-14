@@ -272,8 +272,12 @@ def test_draft_workflow_and_database_enforced_access(client, test_database):
     client.cookies.clear()
     public_state = snapshot(client, league_id)
     assert public_state["actions"] == []
-    for key in ["league", "state", "teams", "rosters", "history"]:
+    for key in ["league", "state", "rosters", "history"]:
         assert public_state[key] == state[key]
+    assert all(team["can_set_metadata"] for team in state["teams"])
+    assert public_state["teams"] == [
+        {**team, "can_set_metadata": False} for team in state["teams"]
+    ]
     assert client.get("/api/leagues/2147483647").status_code == 404
     assert client.post("/api/rpc/draft_action", json={
         "p_league": league_id, "p_revision": state["revision"], "p_kind": "undo",
@@ -715,5 +719,4 @@ def test_commissioner_can_tombstone_league_and_hides_it_from_reads_and_writes(
         )["detail"]
         == "league_not_found"
     )
-
 

@@ -145,7 +145,7 @@ def test_metadata_http_requires_both_fields_and_supports_pending_team_names(appl
 
 
 @pytest.mark.integration
-def test_managers_choose_metadata_commissioner_corrects_and_start_locks_it(client):
+def test_managers_and_commissioner_can_rename_teams_but_start_locks_colors(client):
     login(client)
     users = {row["display_name"]: row["id"] for row in client.get("/api/users").json()}
     league = rpc(client, "create_league", p_name="Metadata " + uuid4().hex, p_roster_size=1)
@@ -247,10 +247,10 @@ def test_managers_choose_metadata_commissioner_corrects_and_start_locks_it(clien
     ) == {"detail": "stale_revision"}
     login(client)
     rpc(client, "draft_action", p_league=league, p_revision=7, p_kind="start")
-    locked = snapshot(client, league)
-    assert locked["revision"] == 8
-    assert locked["state"]["status"] == "drafting"
-    assert not any(team["can_set_metadata"] for team in locked["teams"])
+    drafting = snapshot(client, league)
+    assert drafting["revision"] == 8
+    assert drafting["state"]["status"] == "drafting"
+    assert all(team["can_set_metadata"] for team in drafting["teams"])
     for username in ("alice", "bob"):
         login(client, username)
         rpc(
@@ -260,12 +260,67 @@ def test_managers_choose_metadata_commissioner_corrects_and_start_locks_it(clien
             p_league=league,
             p_revision=8,
             p_team=first,
-            p_name="Too late",
+            p_name="Cannot change the color",
             p_color_rgb=1,
         )
+    assert [team["can_set_metadata"] for team in snapshot(client, league)["teams"]] == [True, False]
+    login(client, "carol")
+    assert rpc(
+        client,
+        "set_team_metadata",
+        expected=409,
+        p_league=league,
+        p_revision=8,
+        p_team=first,
+        p_name="Not my team",
+        p_color_rgb=0,
+    ) == {"detail": "action_not_permitted"}
+
+    login(client, "bob")
+    rpc(
+        client,
+        "set_team_metadata",
+        p_league=league,
+        p_revision=8,
+        p_team=first,
+        p_name="  Night Owls  ",
+        p_color_rgb=0,
+    )
+    renamed = snapshot(client, league)
+    assert renamed["revision"] == 9
+    assert renamed["teams"][0]["name"] == "Night Owls"
+    assert renamed["state"]["next_team_id"] == drafting["state"]["next_team_id"]
+    assert renamed["state"]["deadline"] == drafting["state"]["deadline"]
+
+    login(client)
+    draftables = client.get("/api/draftables").json()
+    for revision, draftable in enumerate(draftables[:2], start=9):
+        rpc(
+            client,
+            "draft_action",
+            p_league=league,
+            p_revision=revision,
+            p_kind="pick",
+            p_draftable=draftable["id"],
+        )
+    completed = snapshot(client, league)
+    assert completed["state"]["status"] == "completed"
+    rpc(
+        client,
+        "set_team_metadata",
+        p_league=league,
+        p_revision=completed["revision"],
+        p_team=second,
+        p_name="White Knights",
+        p_color_rgb=0xFFFFFF,
+    )
+
     client.cookies.clear()
     public = snapshot(client, league)
-    assert public["revision"] == 8
+    assert public["revision"] == completed["revision"] + 1
+    assert public["state"]["status"] == "completed"
+    assert public["history"] == completed["history"]
+    assert [team["name"] for team in public["teams"]] == ["Night Owls", "White Knights"]
     assert [team["color_rgb"] for team in public["teams"]] == [0, 0xFFFFFF]
     assert all(team["metadata_complete"] for team in public["teams"])
     assert not any(team["can_set_metadata"] for team in public["teams"])

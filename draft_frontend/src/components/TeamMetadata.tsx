@@ -35,7 +35,8 @@ export function TeamMetadata({ team, snapshot, busy, onMutation }: Props) {
   const [feedback, setFeedback] = useState('')
   const [error, setError] = useState('')
   const [conflict, setConflict] = useState(false)
-  const canEdit = snapshot.state.status === 'setup' && team.can_set_metadata
+  const canEdit = team.can_set_metadata
+  const inSetup = snapshot.state.status === 'setup'
   const savedColor = teamColor(team.color_rgb) ?? ''
   // A write can succeed while the following read fails. Keep the confirmed values
   // visible and prevent a second write until an authoritative newer snapshot arrives.
@@ -46,11 +47,13 @@ export function TeamMetadata({ team, snapshot, busy, onMutation }: Props) {
       : awaitingSnapshot
         ? submitted
         : { name: team.name ?? '', color: savedColor }
-  const validColor = /^#[\da-f]{6}$/i.test(values.color.trim())
-  const color = validColor ? Number.parseInt(values.color.trim().slice(1), 16) : null
+  const hexColor = (inSetup ? values.color : savedColor).trim()
+  const validColor = /^#[\da-f]{6}$/i.test(hexColor)
+  const color = validColor ? Number.parseInt(hexColor.slice(1), 16) : null
   const stale = conflict || (draft !== null && draft.revision !== snapshot.revision)
   const changed = values.name.trim() !== (team.name ?? '') || color !== team.color_rgb
   const disabled = busy || saving || stale || awaitingSnapshot
+  const canSave = !disabled && values.name.trim() !== '' && color !== null && changed
   const savedComplete = awaitingSnapshot || team.metadata_complete
   const previewName = values.name.trim() || teamName({ ...team, name: null })
 
@@ -76,7 +79,7 @@ export function TeamMetadata({ team, snapshot, busy, onMutation }: Props) {
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!canEdit || disabled || !values.name.trim() || color === null || !changed) return
+    if (!canEdit || !canSave) return
     const input = {
       p_league: snapshot.league_id,
       p_revision: draft?.revision ?? snapshot.revision,
@@ -107,7 +110,7 @@ export function TeamMetadata({ team, snapshot, busy, onMutation }: Props) {
           color: teamColor(input.p_color_rgb)!,
         })
         setDraft(null)
-        setFeedback('Team saved.')
+        setFeedback(inSetup ? 'Team saved.' : 'Team renamed.')
       }
     } catch (cause) {
       setError(errorMessage(cause))
@@ -131,10 +134,12 @@ export function TeamMetadata({ team, snapshot, busy, onMutation }: Props) {
           </p>
         </div>
       </div>
-      <p className={`team-metadata-status ${savedComplete ? 'is-complete' : ''}`}>
-        {savedComplete && <Check size={15} aria-hidden="true" />}
-        Saved status: {savedComplete ? 'Ready for draft' : 'Needs a name and color'}
-      </p>
+      {inSetup && (
+        <p className={`team-metadata-status ${savedComplete ? 'is-complete' : ''}`}>
+          {savedComplete && <Check size={15} aria-hidden="true" />}
+          Saved status: {savedComplete ? 'Ready for draft' : 'Needs a name and color'}
+        </p>
+      )}
       {canEdit ? (
         <>
           {stale && (
@@ -169,54 +174,58 @@ export function TeamMetadata({ team, snapshot, busy, onMutation }: Props) {
                     pattern=".*\S.*"
                   />
                 </label>
-                <label className="field">
-                  <span>Team color</span>
-                  <div className="team-color-inputs">
-                    <input
-                      type="color"
-                      aria-label="Pick a custom team color"
-                      value={validColor ? values.color.trim() : '#000000'}
-                      onChange={(event) => edit({ color: event.target.value })}
-                    />
-                    <input
-                      type="text"
-                      aria-label="Team color hex code"
-                      value={values.color}
-                      onChange={(event) => edit({ color: event.target.value })}
-                      placeholder="#1A2B3C"
-                      pattern="#[a-fA-F0-9]{6}"
-                      maxLength={7}
-                      spellCheck={false}
-                      required
-                    />
+                {inSetup && (
+                  <label className="field">
+                    <span>Team color</span>
+                    <div className="team-color-inputs">
+                      <input
+                        type="color"
+                        aria-label="Pick a custom team color"
+                        value={validColor ? values.color.trim() : '#000000'}
+                        onChange={(event) => edit({ color: event.target.value })}
+                      />
+                      <input
+                        type="text"
+                        aria-label="Team color hex code"
+                        value={values.color}
+                        onChange={(event) => edit({ color: event.target.value })}
+                        placeholder="#1A2B3C"
+                        pattern="#[a-fA-F0-9]{6}"
+                        maxLength={7}
+                        spellCheck={false}
+                        required
+                      />
+                    </div>
+                  </label>
+                )}
+              </div>
+              {inSetup && (
+                <>
+                  <div className="team-color-presets" role="group" aria-label="Team color presets">
+                    {presets.map(([label, hex]) => (
+                      <button
+                        type="button"
+                        key={hex}
+                        className="team-color-swatch"
+                        aria-label={`Use ${label.toLowerCase()}`}
+                        title={label}
+                        aria-pressed={values.color.toLowerCase() === hex}
+                        style={teamAvatarStyle(Number.parseInt(hex.slice(1), 16))}
+                        onClick={() => edit({ color: hex })}
+                      >
+                        {values.color.toLowerCase() === hex && (
+                          <Check size={16} aria-hidden="true" />
+                        )}
+                      </button>
+                    ))}
                   </div>
-                </label>
-              </div>
-              <div className="team-color-presets" role="group" aria-label="Team color presets">
-                {presets.map(([label, hex]) => (
-                  <button
-                    type="button"
-                    key={hex}
-                    className="team-color-swatch"
-                    aria-label={`Use ${label.toLowerCase()}`}
-                    title={label}
-                    aria-pressed={values.color.toLowerCase() === hex}
-                    style={teamAvatarStyle(Number.parseInt(hex.slice(1), 16))}
-                    onClick={() => edit({ color: hex })}
-                  >
-                    {values.color.toLowerCase() === hex && <Check size={16} aria-hidden="true" />}
-                  </button>
-                ))}
-              </div>
-              <p className="muted">Choose a preset or enter any six-digit hex color.</p>
+                  <p className="muted">Choose a preset or enter any six-digit hex color.</p>
+                </>
+              )}
               <div className="form-actions">
-                <button
-                  type="submit"
-                  className="button primary"
-                  disabled={disabled || !values.name.trim() || color === null || !changed}
-                >
+                <button type="submit" className="button primary" disabled={!canSave}>
                   <Save size={16} aria-hidden="true" />
-                  {saving ? 'Saving team…' : 'Save team details'}
+                  {saving ? 'Saving team…' : inSetup ? 'Save team details' : 'Save team name'}
                 </button>
                 {draft && !stale && (
                   <button type="button" className="button secondary" onClick={reload}>
@@ -229,9 +238,7 @@ export function TeamMetadata({ team, snapshot, busy, onMutation }: Props) {
         </>
       ) : (
         <p className="muted">
-          {snapshot.state.status === 'setup'
-            ? 'Team details are not available to edit with your current permissions.'
-            : 'Team name and color are locked once the draft begins.'}
+          Team details are not available to edit with your current permissions.
         </p>
       )}
       {feedback && (
