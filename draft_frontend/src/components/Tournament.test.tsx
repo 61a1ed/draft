@@ -312,6 +312,13 @@ describe('tournament publication', () => {
     expect(match.props.onCompareAvailability).toBe(props.onCompareAvailability)
   })
 
+  it('opens the match up screen with both teams from a fixture', async () => {
+    props.onOpenMatchup = vi.fn()
+    await render()
+    await click(renderer!.root.findByProps({ 'aria-label': 'Match up Alpha vs Gamma' }))
+    expect(props.onOpenMatchup).toHaveBeenCalledWith(1, 3)
+  })
+
   it('sends the reviewed draft revision and selected rules, with required date and odd-value controls', async () => {
     state = null
     await render()

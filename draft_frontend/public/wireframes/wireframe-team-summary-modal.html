@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Summary Modal — VGC Party + PokemonDetails Spotlight Wireframe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       THEME TOKENS (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #eef0f7;
+      --bg-backdrop: rgba(20, 18, 34, 0.55);
+      --bg-modal: #ffffff;
+      --bg-surface: #f7f8fc;
+      --bg-elevated: #f0eef9;
+      --bg-subtle: #e7e4f5;
+      --text-primary: #232533;
+      --text-secondary: #54566a;
+      --text-muted: #828599;
+      --border: #e3e5ef;
+      --border-strong: #cbcde0;
+      --purple: #7761d9;
+      --purple-dark: #5f47c6;
+      --purple-soft: #ede9fc;
+      --purple-text: #563cc4;
+      --gold: #f5b73b;
+      --emerald: #1fa971;
+      --crimson: #e04f5f;
+      --cyan: #2196f3;
+      --shadow-modal: 0 24px 64px rgba(18, 15, 36, 0.28);
+      --shadow-card: 0 4px 14px rgba(22, 19, 40, 0.06);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b0a10;
+      --bg-backdrop: rgba(5, 4, 9, 0.72);
+      --bg-modal: #16141d;
+      --bg-surface: #1d1a27;
+      --bg-elevated: #242031;
+      --bg-subtle: #2d283e;
+      --text-primary: #eceef6;
+      --text-secondary: #b2b5c9;
+      --text-muted: #7f8299;
+      --border: #2b293d;
+      --border-strong: #3e3a57;
+      --purple: #7761d9;
+      --purple-dark: #654bc9;
+      --purple-soft: #261f3d;
+      --purple-text: #c4b5fd;
+      --gold: #ffd166;
+      --emerald: #34d399;
+      --crimson: #f87171;
+      --cyan: #38bdf8;
+      --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.75);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+    /* ==========================================================================
+       PROTOTYPE TOP CONTROL BAR
+       ========================================================================== */
+    .proto-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #131021;
+      color: #f4f1ff;
+      border-bottom: 2px solid var(--purple);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+    .proto-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .proto-back {
+      color: #c5b4ff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .proto-back:hover { background: rgba(255, 255, 255, 0.15); }
+    .proto-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .proto-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proto-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+    .proto-group-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a69bc7;
+      padding: 0 7px;
+    }
+    .proto-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #d8d1f0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .proto-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .proto-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    /* Explain Banner under toolbar */
+    .concept-banner {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .concept-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 760px;
+    }
+    .concept-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--purple-text);
+    }
+    .concept-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .concept-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .team-trigger-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .team-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .team-chip:hover { transform: translateY(-1px); }
+    .team-chip.active {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+      color: var(--purple-text);
+    }
+    .team-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       MODAL STAGE & SHARED MODAL CHROME
+       ========================================================================== */
+    .modal-stage {
+      padding: 20px 24px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .modal-window {
+      width: 100%;
+      max-width: 1140px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      animation: modalPop 0.18s ease-out;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      flex-wrap: wrap;
+    }
+    .modal-team-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .team-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .team-title-block h2 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .team-submeta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-kpi-Group {
+      display: flex;
+      gap: 8px;
+    }
+    .header-kpi {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      text-align: right;
+    }
+    .header-kpi small {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .header-kpi strong {
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+    .close-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+    /* Shared Type Pills */
+    .type-pills {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .type-pill {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .pts-badge {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--purple-soft);
+      color: var(--purple-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       WIREFRAME 1 (CHOSEN): VGC PARTY + EXPORT CHECKBOXES + POKEMONDETAILS CARD
+       ========================================================================== */
+    .wf1-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      min-height: 540px;
+    }
+    @media (max-width: 940px) {
+      .wf1-layout { grid-template-columns: 1fr; }
+    }
+    .wf1-party-col {
+      padding: 20px 24px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .wf1-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .wf1-section-head h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+    }
+    .wf1-party-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .wf1-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      text-align: left;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.14s, transform 0.14s, background 0.14s;
+    }
+    .wf1-slot:hover {
+      border-color: var(--purple);
+      transform: translateY(-1px);
+    }
+    .wf1-slot.selected {
+      background: var(--bg-elevated);
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(119, 97, 217, 0.25);
+    }
+    .wf1-slot.empty-slot {
+      border-style: dashed;
+      opacity: 0.55;
+      cursor: default;
+      min-height: 76px;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .wf1-slot.empty-slot:hover {
+      border-color: var(--border);
+      transform: none;
+    }
+
+    /* Export Checkbox inside each slot */
+    .wf1-export-check {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      z-index: 2;
+    }
+    .wf1-export-check.checked {
+      color: var(--purple-text);
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .wf1-export-check.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .wf1-export-check input {
+      margin: 0;
+      accent-color: var(--purple);
+      cursor: inherit;
+    }
+
+    .wf1-sprite-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .wf1-sprite-wrap img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+    .wf1-pick-tag {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+    .wf1-slot-info {
+      flex: 1;
+      min-width: 0;
+      padding-bottom: 14px;
+    }
+    .wf1-slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .wf1-slot-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wf1-mega-pill {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+    }
+
+    /* Export Footer Bar on Left Column */
+    .wf1-export-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wf1-export-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .wf1-export-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .wf1-export-btn {
+      flex: 1;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+    .wf1-export-btn:hover { background: var(--purple-dark); }
+    .wf1-export-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .wf1-paste-preview {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      max-height: 110px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Right column: PokemonDetails Card Spotlight */
+    .wf1-inspector-col {
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .wf1-pokemon-card {
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      flex: 1;
+    }
+    .pd-head {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .pd-art {
+      height: 132px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, rgba(119, 97, 217, 0.22), var(--bg-elevated) 72%);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .pd-art img {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+    }
+    .pd-points-ribbon {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: var(--purple);
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .pd-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .pd-title h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 4px 0 8px;
+    }
+    .pd-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pd-tab {
+      padding: 7px 12px;
+      margin-bottom: -1px;
+      border: 1px solid transparent;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .pd-tab.selected {
+      color: var(--text-primary);
+      border-color: var(--border);
+      border-bottom-color: var(--bg-modal);
+      background: var(--bg-modal);
+    }
+    .pd-tab.moves-tab {
+      margin-left: auto;
+    }
+    .pd-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: 20px;
+      padding-top: 16px;
+    }
+    .pd-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .pd-ability-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .pd-ability-list li {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .pd-stat-table {
+      display: grid;
+      gap: 6px;
+    }
+    .pd-stat-row {
+      display: grid;
+      grid-template-columns: 58px 32px minmax(0, 1fr) 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .pd-stat-row span:first-child { color: var(--text-muted); }
+    .pd-stat-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+    .pd-stat-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .pd-stat-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      background: var(--purple);
+    }
+    .pd-stat-row.total {
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Moves Tab inside PokemonDetails */
+    .pd-moves-panel {
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pd-move-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
+    .pd-move-search input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+    }
+    .pd-filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pd-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .pd-chip.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple-text);
+    }
+    .pd-move-table-scroll {
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .pd-move-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    .pd-move-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      padding: 7px 9px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .pd-move-table td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .cat-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .cat-pill.physical { background: rgba(244, 155, 136, 0.2); color: #f49b88; }
+    .cat-pill.special { background: rgba(148, 181, 246, 0.2); color: #94b5f6; }
+    .cat-pill.status { background: rgba(189, 182, 201, 0.2); color: #bdb6c9; }
+  </style>
+</head>
+<body>
+  <!-- STICKY PROTOTYPE SWITCHER -->
+  <header class="proto-toolbar">
+    <div class="proto-left">
+      <a class="proto-back" href="index.html">← All Wireframes</a>
+      <span class="proto-title">Team Summary Modal — Refined VGC Party + PokemonDetails Card</span>
+    </div>
+
+    <div class="proto-controls">
+      <div class="proto-group" id="themeSelector">
+        <span class="proto-group-label">Theme</span>
+        <button class="proto-btn" data-theme-val="light">☀️ Light</button>
+        <button class="proto-btn active" data-theme-val="dark">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXPLANATION BANNER + SAMPLE TEAM SWITCHER -->
+  <section class="concept-banner">
+    <div class="concept-banner-left">
+      <span class="concept-tag">Finalized Design · VGC Party + 6-Mon Pokepaste Export + PokemonDetails Card</span>
+      <h1 class="concept-title">Team Summary Modal</h1>
+      <p class="concept-desc">
+        Left side shows the team's drafted party slots with checkboxes to pick up to <strong>6 Pokémon</strong> for Showdown Pokepaste export. Right side embeds the full <strong>PokemonDetails</strong> card (Base/Mega form tabs + searchable Moves tab with category/type filters).
+      </p>
+    </div>
+
+    <div class="team-trigger-strip" id="teamSelector">
+      <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Simulate Team Click:</span>
+      <button class="team-chip active" data-team="0">
+        <span class="team-dot" style="background: #7761d9;"></span>
+        Cerulean Storm (8/8)
+      </button>
+      <button class="team-chip" data-team="1">
+        <span class="team-dot" style="background: #ef4444;"></span>
+        Cinnabar Blaze (8/8)
+      </button>
+      <button class="team-chip" data-team="2">
+        <span class="team-dot" style="background: #10b981;"></span>
+        Verdant Tacticians (5/8 Live)
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN MODAL STAGE -->
+  <main class="modal-stage">
+    <div class="modal-window" role="dialog" aria-labelledby="modalTeamName">
+      <div class="modal-header" id="modalHeader"></div>
+      <div id="modalBody"></div>
+    </div>
+  </main>
+
+  <script>
+    const TYPE_COLORS = {
+      Normal: '#9fa19f', Fire: '#e62829', Water: '#2980ef', Electric: '#fac000',
+      Grass: '#3fa129', Ice: '#3fd8ff', Fighting: '#ff8000', Poison: '#9141cb',
+      Ground: '#915121', Flying: '#81b9ef', Psychic: '#ef4179', Bug: '#91a119',
+      Rock: '#afa981', Ghost: '#704170', Dragon: '#5060e1', Dark: '#50413f',
+      Steel: '#60a1b8', Fairy: '#ef70ef'
+    };
+
+    const FALLBACK_SPRITE = (dex) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${dex}.png`;
+
+    const TEAMS = [
+      {
+        name: 'Cerulean Storm',
+        manager: 'Russell',
+        color: '#7761d9',
+        draftPos: 2,
+        budget: 100,
+        spent: 98,
+        rosterSize: 8,
+        picks: [
+          {
+            round: 1, overall: 2, name: 'Dragapult', dex: 887, cost: 19,
+            types: ['Dragon', 'Ghost'], abilities: ['Clear Body', 'Infiltrator', 'Cursed Body'],
+            stats: { hp: 88, atk: 120, def: 75, spa: 100, spd: 75, spe: 142 },
+            megas: [],
+            moves: [
+              { name: 'Dragon Darts', type: 'Dragon', category: 'Physical', power: 50, accuracy: 100, pp: 16, description: 'Hits twice. Targets both foes in Doubles.' },
+              { name: 'Shadow Ball', type: 'Ghost', category: 'Special', power: 80, accuracy: 100, pp: 24, description: '20% chance to lower target Sp. Def by 1.' },
+              { name: 'U-turn', type: 'Bug', category: 'Physical', power: 70, accuracy: 100, pp: 32, description: 'User switches out after damaging the target.' },
+              { name: 'Will-O-Wisp', type: 'Fire', category: 'Status', power: null, accuracy: 85, pp: 24, description: 'Burns the target.' },
+              { name: 'Protect', type: 'Normal', category: 'Status', power: null, accuracy: null, pp: 16, description: 'Prevents moves from affecting the user this turn.' }
+            ]
+          },
+          {
+            round: 2, overall: 15, name: 'Incineroar', dex: 727, cost: 18,
+            types: ['Fire', 'Dark'], abilities: ['Blaze', 'Intimidate'],
+            stats: { hp: 95, atk: 115, def: 90, spa: 80, spd: 90, spe: 60 },
+            megas: [],
+            moves: [
+              { name: 'Fake Out', type: 'Normal', category: 'Physical', power: 40, accuracy: 100, pp: 16, description: 'Hits first; flinches target. First turn out only.' },
+              { name: 'Flare Blitz', type: 'Fire', category: 'Physical', power: 120, accuracy: 100, pp: 24, description: '33% recoil; 10% chance to burn.' },
+              { name: 'Knock Off', type: 'Dark', category: 'Physical', power: 65, accuracy: 100, pp: 32, description: '1.5x damage if target holds an item; removes item.' },
+              { name: 'Parting Shot', type: 'Dark', category: 'Status', power: null, accuracy: 100, pp: 32, description: 'Lowers target Atk and Sp. Atk by 1, then switches.' }
+            ]
+          },
+          {
+            round: 3, overall: 18, name: 'Archaludon', dex: 1018, cost: 17,
+            types: ['Steel', 'Dragon'], abilities: ['Stamina', 'Sturdy', 'Stalwart'],
+            stats: { hp: 90, atk: 105, def: 130, spa: 125, spd: 65, spe: 85 },
+            megas: [],
+            moves: [
+              { name: 'Electro Shot', type: 'Electric', category: 'Special', power: 130, accuracy: 100, pp: 16, description: 'Charges turn 1 (+1 SpA), hits turn 2. Instant in Rain.' },
+              { name: 'Draco Meteor', type: 'Dragon', category: 'Special', power: 130, accuracy: 90, pp: 8, description: 'Lowers user Sp. Atk by 2.' },
+              { name: 'Flash Cannon', type: 'Steel', category: 'Special', power: 80, accuracy: 100, pp: 16, description: '10% chance to lower target Sp. Def by 1.' },
+              { name: 'Body Press', type: 'Fighting', category: 'Physical', power: 80, accuracy: 100, pp: 16, description: 'Uses user Defense stat in damage calculation.' }
+            ]
+          },
+          {
+            round: 4, overall: 31, name: 'Metagross', dex: 376, cost: 15,
+            types: ['Steel', 'Psychic'], abilities: ['Clear Body', 'Light Metal'],
+            stats: { hp: 80, atk: 135, def: 130, spa: 95, spd: 90, spe: 70 },
+            megas: [
+              {
+                name: 'Mega Metagross',
+                types: ['Steel', 'Psychic'],
+                abilities: ['Tough Claws'],
+                stats: { hp: 80, atk: 145, def: 150, spa: 105, spd: 110, spe: 110 }
+              }
+            ],
+            moves: [
+              { name: 'Meteor Mash', type: 'Steel', category: 'Physical', power: 90, accuracy: 90, pp: 16, description: '20% chance to raise user Attack by 1.' },
+              { name: 'Psychic Fangs', type: 'Psychic', category: 'Physical', power: 85, accuracy: 100, pp: 16, description: 'Destroys Reflect and Light Screen.' },
+              { name: 'Bullet Punch', type: 'Steel', category: 'Physical', power: 40, accuracy: 100, pp: 32, description: 'Usually goes first (+1 priority).' },
+              { name: 'Protect', type: 'Normal', category: 'Status', power: null, accuracy: null, pp: 16, description: 'Prevents moves from affecting the user this turn.' }
+            ]
+          },
+          {
+            round: 5, overall: 34, name: 'Pelipper', dex: 279, cost: 12,
+            types: ['Water', 'Flying'], abilities: ['Keen Eye', 'Drizzle', 'Rain Dish'],
+            stats: { hp: 60, atk: 50, def: 100, spa: 95, spd: 70, spe: 65 },
+            megas: [],
+            moves: [
+              { name: 'Weather Ball', type: 'Normal', category: 'Special', power: 50, accuracy: 100, pp: 16, description: 'Power doubles and type changes in weather.' },
+              { name: 'Hurricane', type: 'Flying', category: 'Special', power: 110, accuracy: 70, pp: 16, description: '30% confusion. Never misses in Rain.' },
+              { name: 'Tailwind', type: 'Flying', category: 'Status', power: null, accuracy: null, pp: 24, description: 'Doubles allies Speed for 4 turns.' },
+              { name: 'Wide Guard', type: 'Rock', category: 'Status', power: null, accuracy: null, pp: 16, description: 'Protects allies from spread moves this turn.' }
+            ]
+          },
+          {
+            round: 6, overall: 47, name: 'Amoonguss', dex: 591, cost: 9,
+            types: ['Grass', 'Poison'], abilities: ['Effect Spore', 'Regenerator'],
+            stats: { hp: 114, atk: 85, def: 70, spa: 85, spd: 80, spe: 30 },
+            megas: [],
+            moves: [
+              { name: 'Spore', type: 'Grass', category: 'Status', power: null, accuracy: 100, pp: 24, description: 'Puts the target to sleep.' },
+              { name: 'Rage Powder', type: 'Bug', category: 'Status', power: null, accuracy: null, pp: 32, description: 'Redirects single-target foes attacks to user.' },
+              { name: 'Pollen Puff', type: 'Bug', category: 'Special', power: 90, accuracy: 100, pp: 24, description: 'Damages foe or heals ally by 50% max HP.' }
+            ]
+          },
+          {
+            round: 7, overall: 50, name: 'Raichu', dex: 26, cost: 5,
+            types: ['Electric'], abilities: ['Static', 'Lightning Rod'],
+            stats: { hp: 60, atk: 90, def: 55, spa: 90, spd: 80, spe: 110 },
+            megas: [],
+            moves: [
+              { name: 'Fake Out', type: 'Normal', category: 'Physical', power: 40, accuracy: 100, pp: 16, description: 'Hits first; flinches target.' },
+              { name: 'Nuzzle', type: 'Electric', category: 'Physical', power: 20, accuracy: 100, pp: 32, description: '100% chance to paralyze target.' },
+              { name: 'Volt Switch', type: 'Electric', category: 'Special', power: 70, accuracy: 100, pp: 32, description: 'User switches out after damaging target.' }
+            ]
+          },
+          {
+            round: 8, overall: 63, name: 'Hitmontop', dex: 237, cost: 3,
+            types: ['Fighting'], abilities: ['Intimidate', 'Technician', 'Steadfast'],
+            stats: { hp: 50, atk: 95, def: 95, spa: 35, spd: 110, spe: 70 },
+            megas: [],
+            moves: [
+              { name: 'Fake Out', type: 'Normal', category: 'Physical', power: 40, accuracy: 100, pp: 16, description: 'Hits first; flinches target.' },
+              { name: 'Close Combat', type: 'Fighting', category: 'Physical', power: 120, accuracy: 100, pp: 8, description: 'Lowers user Def and Sp. Def by 1.' },
+              { name: 'Wide Guard', type: 'Rock', category: 'Status', power: null, accuracy: null, pp: 16, description: 'Protects allies from spread moves.' }
+            ]
+          }
+        ]
+      },
+      {
+        name: 'Cinnabar Blaze',
+        manager: 'marcus',
+        color: '#ef4444',
+        draftPos: 5,
+        budget: 100,
+        spent: 100,
+        rosterSize: 8,
+        picks: [
+          { round: 1, overall: 5, name: 'Flutter Mane', dex: 987, cost: 20, types: ['Ghost', 'Fairy'], abilities: ['Protosynthesis'], stats: { hp: 55, atk: 55, def: 55, spa: 135, spd: 135, spe: 135 }, megas: [], moves: [{ name: 'Moonblast', type: 'Fairy', category: 'Special', power: 95, accuracy: 100, pp: 24, description: '30% chance to lower target Sp. Atk by 1.' }, { name: 'Shadow Ball', type: 'Ghost', category: 'Special', power: 80, accuracy: 100, pp: 24, description: '20% chance to lower target Sp. Def by 1.' }] },
+          { round: 2, overall: 12, name: 'Ursaluna-Bloodmoon', dex: 901, cost: 18, types: ['Ground', 'Normal'], abilities: ['Minds Eye'], stats: { hp: 113, atk: 70, def: 120, spa: 135, spd: 65, spe: 52 }, megas: [], moves: [{ name: 'Blood Moon', type: 'Normal', category: 'Special', power: 140, accuracy: 100, pp: 8, description: 'Cannot be selected twice in a row.' }, { name: 'Earth Power', type: 'Ground', category: 'Special', power: 90, accuracy: 100, pp: 16, description: '10% chance to lower target Sp. Def by 1.' }] },
+          { round: 3, overall: 21, name: 'Ogerpon-Wellspring', dex: 1017, cost: 17, types: ['Grass', 'Water'], abilities: ['Water Absorb'], stats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 }, megas: [], moves: [{ name: 'Ivy Cudgel', type: 'Water', category: 'Physical', power: 100, accuracy: 100, pp: 16, description: 'High critical-hit ratio.' }, { name: 'Follow Me', type: 'Normal', category: 'Status', power: null, accuracy: null, pp: 32, description: 'Redirects single-target attacks to user.' }] },
+          { round: 4, overall: 28, name: 'Torkoal', dex: 324, cost: 14, types: ['Fire'], abilities: ['White Smoke', 'Drought', 'Shell Armor'], stats: { hp: 70, atk: 85, def: 140, spa: 85, spd: 70, spe: 20 }, megas: [], moves: [{ name: 'Eruption', type: 'Fire', category: 'Special', power: 150, accuracy: 100, pp: 8, description: 'Less power as user HP decreases.' }] },
+          { round: 5, overall: 37, name: 'Indeedee-F', dex: 876, cost: 12, types: ['Psychic', 'Normal'], abilities: ['Own Tempo', 'Synchronize', 'Psychic Surge'], stats: { hp: 70, atk: 55, def: 65, spa: 95, spd: 105, spe: 85 }, megas: [], moves: [{ name: 'Follow Me', type: 'Normal', category: 'Status', power: null, accuracy: null, pp: 32, description: 'Redirects attacks to user.' }, { name: 'Trick Room', type: 'Psychic', category: 'Status', power: null, accuracy: null, pp: 8, description: 'Slower Pokémon move first for 5 turns.' }] },
+          { round: 6, overall: 44, name: 'Armarouge', dex: 936, cost: 10, types: ['Fire', 'Psychic'], abilities: ['Flash Fire', 'Weak Armor'], stats: { hp: 85, atk: 60, def: 100, spa: 125, spd: 80, spe: 75 }, megas: [], moves: [{ name: 'Expanding Force', type: 'Psychic', category: 'Special', power: 80, accuracy: 100, pp: 16, description: '1.5x power and hits both foes on Psychic Terrain.' }, { name: 'Armor Cannon', type: 'Fire', category: 'Special', power: 120, accuracy: 100, pp: 8, description: 'Lowers user Def and Sp. Def by 1.' }] },
+          { round: 7, overall: 53, name: 'Venusaur', dex: 3, cost: 6, types: ['Grass', 'Poison'], abilities: ['Overgrow', 'Chlorophyll'], stats: { hp: 80, atk: 82, def: 83, spa: 100, spd: 100, spe: 80 }, megas: [{ name: 'Mega Venusaur', types: ['Grass', 'Poison'], abilities: ['Thick Fat'], stats: { hp: 80, atk: 100, def: 123, spa: 122, spd: 120, spe: 80 } }], moves: [{ name: 'Sleep Powder', type: 'Grass', category: 'Status', power: null, accuracy: 75, pp: 24, description: 'Puts the target to sleep.' }, { name: 'Sludge Bomb', type: 'Poison', category: 'Special', power: 90, accuracy: 100, pp: 16, description: '30% chance to poison target.' }] },
+          { round: 8, overall: 60, name: 'Murkrow', dex: 198, cost: 3, types: ['Dark', 'Flying'], abilities: ['Insomnia', 'Super Luck', 'Prankster'], stats: { hp: 60, atk: 85, def: 42, spa: 85, spd: 42, spe: 91 }, megas: [], moves: [{ name: 'Tailwind', type: 'Flying', category: 'Status', power: null, accuracy: null, pp: 24, description: 'Doubles allies Speed for 4 turns.' }] }
+        ]
+      },
+      {
+        name: 'Verdant Tacticians',
+        manager: 'elena',
+        color: '#10b981',
+        draftPos: 1,
+        budget: 100,
+        spent: 76,
+        rosterSize: 8,
+        picks: [
+          { round: 1, overall: 1, name: 'Sneasler', dex: 903, cost: 19, types: ['Fighting', 'Poison'], abilities: ['Pressure', 'Unburden', 'Poison Touch'], stats: { hp: 80, atk: 130, def: 60, spa: 40, spd: 80, spe: 120 }, megas: [], moves: [{ name: 'Dire Claw', type: 'Poison', category: 'Physical', power: 80, accuracy: 100, pp: 24, description: '50% chance to poison, paralyze, or sleep.' }, { name: 'Close Combat', type: 'Fighting', category: 'Physical', power: 120, accuracy: 100, pp: 8, description: 'Lowers user Def and Sp. Def by 1.' }] },
+          { round: 2, overall: 16, name: 'Gholdengo', dex: 1000, cost: 18, types: ['Steel', 'Ghost'], abilities: ['Good as Gold'], stats: { hp: 87, atk: 60, def: 95, spa: 133, spd: 91, spe: 84 }, megas: [], moves: [{ name: 'Make It Rain', type: 'Steel', category: 'Special', power: 120, accuracy: 100, pp: 8, description: 'Hits both foes; lowers user Sp. Atk by 1.' }] },
+          { round: 3, overall: 17, name: 'Garchomp', dex: 445, cost: 16, types: ['Dragon', 'Ground'], abilities: ['Sand Veil', 'Rough Skin'], stats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 }, megas: [{ name: 'Mega Garchomp', types: ['Dragon', 'Ground'], abilities: ['Sand Force'], stats: { hp: 108, atk: 170, def: 115, spa: 120, spd: 95, spe: 92 } }], moves: [{ name: 'Earthquake', type: 'Ground', category: 'Physical', power: 100, accuracy: 100, pp: 16, description: 'Hits all adjacent Pokémon.' }] },
+          { round: 4, overall: 32, name: 'Rotom-Wash', dex: 479, cost: 12, types: ['Electric', 'Water'], abilities: ['Levitate'], stats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 }, megas: [], moves: [{ name: 'Hydro Pump', type: 'Water', category: 'Special', power: 110, accuracy: 80, pp: 8, description: 'High-power Water attack.' }] },
+          { round: 5, overall: 33, name: 'Whimsicott', dex: 547, cost: 11, types: ['Grass', 'Fairy'], abilities: ['Prankster', 'Infiltrator', 'Chlorophyll'], stats: { hp: 60, atk: 67, def: 85, spa: 77, spd: 75, spe: 116 }, megas: [], moves: [{ name: 'Tailwind', type: 'Flying', category: 'Status', power: null, accuracy: null, pp: 24, description: 'Doubles allies Speed for 4 turns.' }] }
+        ]
+      }
+    ];
+
+    let activeTeamIdx = 0;
+    let selectedMonIdx = 0;
+    let selectedTabIdx = 0; // 0 = Base form, 1..n = Mega forms, last = Moves
+    let moveQuery = '';
+    let moveCatFilter = '';
+    let exportedByTeam = TEAMS.map(team => new Set(team.picks.slice(0, 6).map((_, idx) => idx)));
+    let showPastePreview = false;
+
+    function typePillsHtml(types) {
+      return `<span class="type-pills">${types.map(t =>
+        `<span class="type-pill" style="background:${TYPE_COLORS[t] || '#666'}">${t}</span>`
+      ).join('')}</span>`;
+    }
+
+    function renderHeader(team) {
+      const remaining = team.budget - team.spent;
+
+      document.getElementById('modalHeader').innerHTML = `
+        <div class="modal-team-id">
+          <div class="team-emblem" style="background: ${team.color}">
+            ${team.name.slice(0, 2).toUpperCase()}
+          </div>
+          <div class="team-title-block">
+            <h2 id="modalTeamName">
+              ${team.name}
+              <span style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--bg-surface); border:1px solid var(--border); color:var(--text-secondary);">
+                Manager: @${team.manager} · Slot #${team.draftPos}
+              </span>
+            </h2>
+            <div class="team-submeta">
+              <span>${team.picks.length} / ${team.rosterSize} Pokémon Drafted</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-header-right">
+          <div class="header-kpi-Group">
+            <div class="header-kpi">
+              <small>Points Spent</small>
+              <strong>${team.spent} <span style="color:var(--text-muted); font-weight:600;">/ ${team.budget}</span></strong>
+            </div>
+            <div class="header-kpi">
+              <small>Pts Remaining</small>
+              <strong style="color: ${remaining > 0 ? 'var(--emerald)' : 'var(--text-primary)'}">${remaining} pts</strong>
+            </div>
+          </div>
+          <button class="close-btn" title="Close modal">✕</button>
+        </div>
+      `;
+    }
+
+    function buildPokepaste(team, exportedSet) {
+      return [...exportedSet]
+        .sort((a, b) => a - b)
+        .map(idx => team.picks[idx])
+        .filter(Boolean)
+        .slice(0, 6)
+        .map(mon => `${mon.name}\nAbility: ${mon.abilities[0]}\nLevel: 50`)
+        .join('\n\n');
+    }
+
+    function renderWf1(team) {
+      if (selectedMonIdx >= team.picks.length) selectedMonIdx = 0;
+      const mon = team.picks[selectedMonIdx];
+      const slots = [...team.picks];
+      while (slots.length < team.rosterSize) slots.push(null);
+
+      const exportedSet = exportedByTeam[activeTeamIdx];
+      const exportCount = exportedSet.size;
+      const forms = [mon, ...(mon.megas || [])];
+      const movesTabIndex = forms.length;
+      const isMovesTab = selectedTabIdx === movesTabIndex;
+      const activeForm = isMovesTab ? mon : (forms[selectedTabIdx] || mon);
+      const isMega = !isMovesTab && selectedTabIdx > 0;
+      const bst = Object.values(activeForm.stats).reduce((a, b) => a + b, 0);
+      const baseBst = Object.values(mon.stats).reduce((a, b) => a + b, 0);
+
+      const filteredMoves = (mon.moves || []).filter(m =>
+        (!moveCatFilter || m.category === moveCatFilter) &&
+        (!moveQuery || m.name.toLowerCase().includes(moveQuery.toLowerCase()) || m.type.toLowerCase().includes(moveQuery.toLowerCase()))
+      );
+
+      const pokepasteText = buildPokepaste(team, exportedSet);
+
+      return `
+        <div class="wf1-layout">
+          <!-- LEFT COLUMN: VGC PARTY CARTRIDGES + 6-MON EXPORT CHECKBOXES -->
+          <div class="wf1-party-col">
+            <div>
+              <div class="wf1-section-head">
+                <h3>Drafted Party (${team.picks.length}/${team.rosterSize})</h3>
+                <span style="font-size:11px; color:var(--text-secondary); font-weight:700;">
+                  Showdown Export: <strong style="color:var(--purple-text);">${exportCount} / 6</strong> checked
+                </span>
+              </div>
+
+              <div class="wf1-party-grid">
+                ${slots.map((item, idx) => {
+                  if (!item) {
+                    return `<div class="wf1-slot empty-slot">+ Open Roster Slot #${idx + 1}</div>`;
+                  }
+                  const isSel = idx === selectedMonIdx;
+                  const isChecked = exportedSet.has(idx);
+                  const isDisabled = !isChecked && exportCount >= 6;
+                  return `
+                    <div class="wf1-slot ${isSel ? 'selected' : ''}" onclick="selectMon(${idx})">
+                      <div class="wf1-sprite-wrap">
+                        <span class="wf1-pick-tag">R${item.round}·#${item.overall}</span>
+                        <img src="${FALLBACK_SPRITE(item.dex)}" alt="${item.name}" />
+                      </div>
+                      <div class="wf1-slot-info">
+                        <div class="wf1-slot-top">
+                          <span class="wf1-slot-name">${item.name}</span>
+                          <span class="pts-badge">${item.cost} pts</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                          ${typePillsHtml(item.types)}
+                          ${item.megas?.length ? `<span class="wf1-mega-pill">MEGA</span>` : ''}
+                        </div>
+                      </div>
+                      <label
+                        class="wf1-export-check ${isChecked ? 'checked' : ''} ${isDisabled ? 'disabled' : ''}"
+                        title="${isDisabled ? 'Max 6 Pokémon per Showdown team' : 'Include in Showdown Pokepaste export'}"
+                        onclick="event.stopPropagation()"
+                      >
+                        <input
+                          type="checkbox"
+                          ${isChecked ? 'checked' : ''}
+                          ${isDisabled ? 'disabled' : ''}
+                          onchange="toggleExport(${idx})"
+                        />
+                        Export
+                      </label>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- SHOWDOWN EXPORT FOOTER -->
+            <div class="wf1-export-bar">
+              <div class="wf1-export-meta">
+                <span><strong>Showdown Pokepaste</strong> (max 6 Pokémon)</span>
+                <button
+                  style="font-size:11px; font-weight:700; color:var(--purple-text);"
+                  onclick="togglePastePreview()"
+                >
+                  ${showPastePreview ? 'Hide preview ▲' : 'Preview text ▼'}
+                </button>
+              </div>
+              ${showPastePreview ? `<pre class="wf1-paste-preview">${pokepasteText || 'No Pokémon selected for export.'}</pre>` : ''}
+              <div class="wf1-export-actions">
+                <button
+                  class="wf1-export-btn"
+                  ${exportCount === 0 ? 'disabled' : ''}
+                  onclick="copyPokepaste()"
+                  id="copyPasteBtn"
+                >
+                  📋 Copy Showdown Pokepaste (${exportCount})
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: POKEMONDETAILS CARD SPOTLIGHT -->
+          <div class="wf1-inspector-col">
+            <div class="wf1-pokemon-card">
+              <div class="pd-head">
+                <div class="pd-art">
+                  <img src="${FALLBACK_SPRITE(mon.dex)}" alt="${activeForm.name}" />
+                  <span class="pd-points-ribbon">${mon.cost} pts</span>
+                </div>
+                <div class="pd-title">
+                  <span class="pd-eyebrow">
+                    POKÉDEX #${String(mon.dex).padStart(3, '0')} · PICK #${mon.overall}
+                  </span>
+                  <h2>${activeForm.name}</h2>
+                  ${typePillsHtml(activeForm.types)}
+                </div>
+              </div>
+
+              <div class="pd-tabs" role="tablist">
+                ${forms.map((f, idx) => `
+                  <button
+                    class="pd-tab ${selectedTabIdx === idx ? 'selected' : ''}"
+                    onclick="selectTab(${idx})"
+                  >
+                    ${idx === 0 ? 'Base form' : f.name}
+                  </button>
+                `).join('')}
+                <button
+                  class="pd-tab moves-tab ${isMovesTab ? 'selected' : ''}"
+                  onclick="selectTab(${movesTabIndex})"
+                >
+                  Moves
+                </button>
+              </div>
+
+              ${isMovesTab ? `
+                <div class="pd-moves-panel">
+                  <div class="pd-move-search">
+                    <span>🔍</span>
+                    <input
+                      type="search"
+                      placeholder="Filter moves by name, type, or category..."
+                      value="${moveQuery}"
+                      oninput="updateMoveQuery(this.value)"
+                    />
+                  </div>
+                  <div class="pd-filter-chips">
+                    ${['', 'Physical', 'Special', 'Status'].map(cat => `
+                      <button
+                        class="pd-chip ${moveCatFilter === cat ? 'active' : ''}"
+                        onclick="setCategoryFilter('${cat}')"
+                      >
+                        ${cat || 'All categories'}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div class="pd-move-table-scroll">
+                    <table class="pd-move-table">
+                      <thead>
+                        <tr>
+                          <th>Move</th>
+                          <th>Type</th>
+                          <th>Cat.</th>
+                          <th style="text-align:right;">Power</th>
+                          <th style="text-align:right;">Acc.</th>
+                          <th style="text-align:right;">PP</th>
+                          <th>Description</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${filteredMoves.map(mv => `
+                          <tr>
+                            <td><strong>${mv.name}</strong></td>
+                            <td>${typePillsHtml([mv.type])}</td>
+                            <td><span class="cat-pill ${mv.category.toLowerCase()}">${mv.category}</span></td>
+                            <td style="text-align:right;">${mv.power ?? '—'}</td>
+                            <td style="text-align:right;">${mv.accuracy ? mv.accuracy + '%' : '—'}</td>
+                            <td style="text-align:right;">${mv.pp ?? '—'}</td>
+                            <td style="color:var(--text-secondary); font-size:11px;">${mv.description}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : `
+                <div class="pd-body">
+                  <section>
+                    <h3 class="pd-label">Abilities</h3>
+                    <ul class="pd-ability-list">
+                      ${activeForm.abilities.map(a => `<li>${a}</li>`).join('')}
+                    </ul>
+                  </section>
+                  <section>
+                    <h3 class="pd-label">Base stats</h3>
+                    <div class="pd-stat-table">
+                      ${[
+                        ['HP', 'hp'],
+                        ['Attack', 'atk'],
+                        ['Defense', 'def'],
+                        ['Sp. Atk', 'spa'],
+                        ['Sp. Def', 'spd'],
+                        ['Speed', 'spe']
+                      ].map(([label, key]) => {
+                        const val = activeForm.stats[key];
+                        const diff = isMega ? val - mon.stats[key] : 0;
+                        const barColor =
+                          val < 30 ? '#f05a5a' :
+                          val < 60 ? '#f98b32' :
+                          val < 90 ? '#f5cc3b' :
+                          val < 120 ? '#9be02e' :
+                          val < 150 ? '#2dd46f' : '#22d3cc';
+                        return `
+                          <div class="pd-stat-row">
+                            <span>${label}</span>
+                            <strong>${val}</strong>
+                            <span class="pd-stat-bar">
+                              <span style="width:${(val / 255) * 100}%; background:${barColor};"></span>
+                            </span>
+                            <span style="font-size:11px; font-weight:700; color:${diff > 0 ? 'var(--emerald)' : diff < 0 ? 'var(--crimson)' : 'transparent'}">
+                              ${diff > 0 ? '+' + diff : diff < 0 ? diff : ''}
+                            </span>
+                          </div>
+                        `;
+                      }).join('')}
+                      <div class="pd-stat-row total">
+                        <span>Total</span>
+                        <strong>${bst}</strong>
+                        <span></span>
+                        <span style="font-size:11px; font-weight:700; color:var(--emerald);">
+                          ${isMega && bst !== baseBst ? '+' + (bst - baseBst) : ''}
+                        </span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMon(idx) {
+      selectedMonIdx = idx;
+      selectedTabIdx = 0;
+      moveQuery = '';
+      moveCatFilter = '';
+      renderAll();
+    }
+
+    function selectTab(idx) {
+      selectedTabIdx = idx;
+      renderAll();
+    }
+
+    function toggleExport(idx) {
+      const set = exportedByTeam[activeTeamIdx];
+      if (set.has(idx)) {
+        set.delete(idx);
+      } else if (set.size < 6) {
+        set.add(idx);
+      }
+      renderAll();
+    }
+
+    function togglePastePreview() {
+      showPastePreview = !showPastePreview;
+      renderAll();
+    }
+
+    function updateMoveQuery(val) {
+      moveQuery = val;
+      renderAll();
+      const input = document.querySelector('.pd-move-search input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      moveCatFilter = cat;
+      renderAll();
+    }
+
+    function copyPokepaste() {
+      const team = TEAMS[activeTeamIdx];
+      const text = buildPokepaste(team, exportedByTeam[activeTeamIdx]);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const btn = document.getElementById('copyPasteBtn');
+      if (btn) {
+        btn.textContent = '✓ Copied to Clipboard!';
+        setTimeout(() => renderAll(), 1400);
+      }
+    }
+
+    function renderAll() {
+      const team = TEAMS[activeTeamIdx];
+      renderHeader(team);
+      document.getElementById('modalBody').innerHTML = renderWf1(team);
+    }
+
+    // Theme selector buttons
+    document.querySelectorAll('#themeSelector .proto-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#themeSelector .proto-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.setAttribute('data-theme', btn.dataset.themeVal);
+      });
+    });
+
+    // Team selector buttons
+    document.querySelectorAll('#teamSelector .team-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#teamSelector .team-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTeamIdx = Number(btn.dataset.team);
+        selectedMonIdx = 0;
+        selectedTabIdx = 0;
+        renderAll();
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

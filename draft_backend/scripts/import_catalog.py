@@ -12,9 +12,16 @@ from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
 import psycopg
+from psycopg.types.json import Jsonb
 
 COLUMNS = ("dex", "species", "form", "points", "image_path")
 STATS = ("hp", "attack", "defense", "special_attack", "special_defense", "speed")
+SP_KEYS = ("hp", "atk", "def", "spa", "spd", "spe")
+NATURES = frozenset((
+    "Adamant", "Bashful", "Bold", "Brave", "Calm", "Careful", "Docile", "Gentle", "Hardy",
+    "Hasty", "Impish", "Jolly", "Lax", "Lonely", "Mild", "Modest", "Naive", "Naughty",
+    "Quiet", "Quirky", "Rash", "Relaxed", "Sassy", "Serious", "Timid",
+))
 # The deployment initializer takes this same database-scoped transaction lock.
 CATALOG_LOCK = 0x444C434154414C4F
 
@@ -66,6 +73,7 @@ class Pokemon:
     details: Details | None = None
     megas: tuple[Mega, ...] = ()
     moves: tuple[Move, ...] = ()
+    default_set: dict | None = None
 
     @property
     def name(self) -> str:
@@ -134,6 +142,46 @@ def parse_move(entry: dict) -> Move:
     return Move(name, move_type, category, power, accuracy, pp, desc and desc.strip())
 
 
+def parse_default_set(entry, learned: set[str], megas: set[str]) -> dict | None:
+    """Validate a snapshot default set; moves must come from the Pokémon's learnset."""
+    if entry is None:
+        return None
+    if not isinstance(entry, dict):
+        raise ValueError("Default set must be an object or null")
+    species = names([entry.get("species")], "Default set species", 1)[0]
+    mega = entry.get("mega")
+    if mega is not None and mega not in megas:
+        raise ValueError(f"Default set Mega is not one of this Pokémon's Megas: {mega!r}")
+    optional = {}
+    for key in ("ability", "item"):
+        value = entry.get(key)
+        if value is not None and not (isinstance(value, str) and value.strip()):
+            raise ValueError(f"Default set {key} must be a name or null")
+        optional[key] = value and value.strip()
+    nature, sps = entry.get("nature"), entry.get("sps")
+    if nature is not None and nature not in NATURES:
+        raise ValueError(f"Default set nature is invalid: {nature!r}")
+    if sps is not None and not (
+        isinstance(sps, dict) and sorted(sps) == sorted(SP_KEYS)
+        and all(type(v) is int and 0 <= v <= 32 for v in sps.values())
+        and sum(sps.values()) <= 66
+    ):
+        raise ValueError("Default set stat points must be 0..32 each and at most 66 in total")
+    if (nature is None) != (sps is None):
+        raise ValueError("Default set nature and stat points must both be present or absent")
+    moves = entry.get("moves")
+    if (not isinstance(moves, list) or len(moves) > 4
+            or not all(isinstance(m, str) for m in moves) or len(set(moves)) != len(moves)):
+        raise ValueError("Default set moves must be a list of up to 4 different moves")
+    unknown = [m for m in moves if m not in learned]
+    if unknown:
+        raise ValueError(f"Default set move is not in the learnset: {unknown[0]!r}")
+    return {
+        "species": species, "mega": mega, **optional, "nature": nature,
+        "sps": sps and {k: sps[k] for k in SP_KEYS}, "moves": list(moves),
+    }
+
+
 def load_details(path: Path) -> tuple[dict[tuple[int, str], dict], dict[str, Move]]:
     """Index a snapshot_showdown.py file by the CSV's dex/form key and move name."""
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -182,7 +230,7 @@ def load_catalog(
                     raise ValueError(f"Duplicate dex/form: {key}")
                 seen.add(key)
                 digest = read_png(root, row["image_path"], images)
-                details, megas, moves = None, (), ()
+                details, megas, moves, default_set = None, (), (), None
                 if known is not None:
                     entry = known.get(key)
                     if entry is None:
@@ -216,7 +264,12 @@ def load_catalog(
                     if unknown:
                         raise ValueError(f"Unknown move: {unknown[0]}")
                     moves = tuple(move_defs[m] for m in move_names)
-                pokemon.append(Pokemon(dex, species, form, points, digest, details, megas, moves))
+                    default_set = parse_default_set(
+                        entry.get("default_set"), set(move_names), {m.name for m in megas}
+                    )
+                pokemon.append(
+                    Pokemon(dex, species, form, points, digest, details, megas, moves, default_set)
+                )
             except (OSError, ValueError) as exc:
                 raise ValueError(f"CSV line {reader.line_num}: {exc}") from exc
     if not pokemon:
@@ -256,9 +309,17 @@ def import_catalog_connection(
             detail_columns = ", ".join(("types", "abilities", "hidden_ability", *STATS))
             placeholders = ", ".join(["%s"] * (3 + len(STATS)))
             cursor.executemany(
-                f"UPDATE dl.draftable SET ({detail_columns}) = ROW({placeholders}) "
-                "WHERE dex = %s AND form = %s",
-                [(*p.details.values, p.dex, p.form) for p in detailed],
+                f"UPDATE dl.draftable SET ({detail_columns}, default_set) = "
+                f"ROW({placeholders}, %s) WHERE dex = %s AND form = %s",
+                [
+                    (
+                        *p.details.values,
+                        None if p.default_set is None else Jsonb(p.default_set),
+                        p.dex,
+                        p.form,
+                    )
+                    for p in detailed
+                ],
             )
             cursor.executemany(
                 "DELETE FROM dl.mega_evolution m USING dl.draftable d "
@@ -326,9 +387,11 @@ def main() -> None:
     action = "Validated" if args.dry_run else "Imported"
     megas = sum(len(p.megas) for p in pokemon)
     moves = len({m.name for p in pokemon for m in p.moves})
+    sets = sum(1 for p in pokemon if p.default_set)
     print(
         f"{action} {len(pokemon)} Pokémon, {megas} Mega Evolutions, {moves} moves, "
-        f"and {len(images)} unique PNG images ({sum(map(len, images.values())):,} bytes)."
+        f"{sets} default sets, and {len(images)} unique PNG images "
+        f"({sum(map(len, images.values())):,} bytes)."
     )
 
 

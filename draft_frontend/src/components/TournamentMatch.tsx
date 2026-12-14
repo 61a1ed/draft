@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { CalendarDays, ExternalLink, RefreshCw } from 'lucide-react'
+import { CalendarDays, ExternalLink, RefreshCw, Swords } from 'lucide-react'
 import { api, errorMessage } from '../lib/api'
 import { teamName } from '../lib/teamPresentation'
 import type { LeagueSnapshot, User } from '../lib/types'
@@ -25,6 +25,7 @@ interface TournamentMatchProps {
   run: (operation: () => Promise<unknown>) => Promise<boolean>
   onClose: () => void
   onCompareAvailability?: (teamId: number, compareTeamId: number, date?: string) => void
+  onOpenMatchup?: (teamAId: number, teamBId: number) => void
 }
 
 type Names = { a: string; b: string }
@@ -436,6 +437,7 @@ function TournamentMatchContent({
   run,
   onClose,
   onCompareAvailability,
+  onOpenMatchup,
 }: TournamentMatchProps) {
   const { match, loading, error, refresh } = useTournamentMatch({
     matchId,
@@ -568,27 +570,44 @@ function TournamentMatchContent({
         )}
         {match && (
           <>
-            {onCompareAvailability && (
+            {(onCompareAvailability || onOpenMatchup) && (
               <section className="tournament-match-section">
-                <button
-                  type="button"
-                  className="button secondary"
-                  disabled={busy || pending}
-                  onClick={() =>
-                    onCompareAvailability(
-                      match.team_a_id,
-                      match.team_b_id,
-                      round?.suggested_start_date ?? undefined,
-                    )
-                  }
-                >
-                  <CalendarDays size={16} />
-                  Compare availability
-                </button>
-                <p className="muted">
-                  Find shared free time for these teams. Suggested weeks are flexible; browse any
-                  dates and arrange the match together.
-                </p>
+                <div className="form-actions">
+                  {onOpenMatchup && (
+                    <button
+                      type="button"
+                      className="button secondary"
+                      disabled={busy || pending}
+                      onClick={() => onOpenMatchup(match.team_a_id, match.team_b_id)}
+                    >
+                      <Swords size={16} />
+                      Match up
+                    </button>
+                  )}
+                  {onCompareAvailability && (
+                    <button
+                      type="button"
+                      className="button secondary"
+                      disabled={busy || pending}
+                      onClick={() =>
+                        onCompareAvailability(
+                          match.team_a_id,
+                          match.team_b_id,
+                          round?.suggested_start_date ?? undefined,
+                        )
+                      }
+                    >
+                      <CalendarDays size={16} />
+                      Compare availability
+                    </button>
+                  )}
+                </div>
+                {onCompareAvailability && (
+                  <p className="muted">
+                    Find shared free time for these teams. Suggested weeks are flexible; browse any
+                    dates and arrange the match together.
+                  </p>
+                )}
               </section>
             )}
             <section className="tournament-match-section">

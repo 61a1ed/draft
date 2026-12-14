@@ -228,8 +228,16 @@ uv run python scripts/snapshot_showdown.py ../pokemon_catalog.csv ../pokemon_det
 uv run python scripts/import_catalog.py ../pokemon_catalog.csv --image-root ../showdown --details ../pokemon_details.json
 ```
 
+The snapshot also saves a default set per Pokémon: the most used ability, item,
+nature/stat-point spread, and four learnset moves from Smogon's newest monthly
+Showdown usage statistics for `[Gen 9 Champions] VGC 2026 Reg M-C` (rating cutoff
+1500). When a Mega is used more than its base form, the Mega's set is chosen. Pokémon
+with no usage get no set. Use `--usage-month 2026-11` or `--usage-cutoff 1760` to pick
+other statistics, or `--usage-source` for a downloaded chaos JSON file.
+
 With `--details`, every CSV row needs a dex/form entry in the snapshot, and each
-imported Pokémon's Megas and moves are replaced. Without it, stored details are kept.
+imported Pokémon's Megas, moves, and default set are replaced. Without it, stored
+details are kept.
 `scripts/dev.py` always imports the snapshot.
 
 The importer sends local image bytes to PostgreSQL. The destination needs no

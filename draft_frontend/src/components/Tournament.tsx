@@ -16,6 +16,7 @@ interface Props {
   busy: boolean
   mutate: (operation: () => Promise<unknown>) => Promise<boolean>
   onCompareAvailability?: (teamId: number, compareTeamId: number, date?: string) => void
+  onOpenMatchup?: (teamAId: number, teamBId: number) => void
 }
 type Run = Props['mutate']
 type Editor = {
@@ -463,6 +464,7 @@ export function Tournament({
   busy,
   mutate,
   onCompareAvailability,
+  onOpenMatchup,
 }: Props) {
   const { state, loading, error, readError, writeError, clearError, refresh, run } = useTournament({
     leagueId: snapshot.league_id,
@@ -797,28 +799,40 @@ export function Tournament({
                         : `${result.team_a_game_wins} – ${result.team_b_game_wins}`
                       : 'vs'
                     return (
-                      <button
-                        className="tournament-fixture"
-                        key={match.id}
-                        aria-label={
-                          result?.outcome_kind === 'forfeit'
-                            ? `${lookupTeamName(snapshot.teams, match.team_a_id)} vs ${lookupTeamName(snapshot.teams, match.team_b_id)}. ${lookupTeamName(snapshot.teams, result.winner_side === 'a' ? match.team_a_id : match.team_b_id)} wins by forfeit. ${status.label}`
-                            : undefined
-                        }
-                        onClick={() => setMatchId(match.id)}
-                      >
-                        <span className={result?.winner_side === 'a' ? 'tournament-winner' : ''}>
-                          {lookupTeamName(snapshot.teams, match.team_a_id)}
-                          {myTeam?.id === match.team_a_id && <small>Your team</small>}
-                        </span>
-                        <strong className="tournament-score">{score}</strong>
-                        <span className={result?.winner_side === 'b' ? 'tournament-winner' : ''}>
-                          {lookupTeamName(snapshot.teams, match.team_b_id)}
-                          {myTeam?.id === match.team_b_id && <small>Your team</small>}
-                        </span>
-                        <span className={`tournament-status ${status.tone}`}>{status.label}</span>
-                        <ArrowRight size={15} />
-                      </button>
+                      <div className="tournament-fixture-row" key={match.id}>
+                        <button
+                          className="tournament-fixture"
+                          aria-label={
+                            result?.outcome_kind === 'forfeit'
+                              ? `${lookupTeamName(snapshot.teams, match.team_a_id)} vs ${lookupTeamName(snapshot.teams, match.team_b_id)}. ${lookupTeamName(snapshot.teams, result.winner_side === 'a' ? match.team_a_id : match.team_b_id)} wins by forfeit. ${status.label}`
+                              : undefined
+                          }
+                          onClick={() => setMatchId(match.id)}
+                        >
+                          <span className={result?.winner_side === 'a' ? 'tournament-winner' : ''}>
+                            {lookupTeamName(snapshot.teams, match.team_a_id)}
+                            {myTeam?.id === match.team_a_id && <small>Your team</small>}
+                          </span>
+                          <strong className="tournament-score">{score}</strong>
+                          <span className={result?.winner_side === 'b' ? 'tournament-winner' : ''}>
+                            {lookupTeamName(snapshot.teams, match.team_b_id)}
+                            {myTeam?.id === match.team_b_id && <small>Your team</small>}
+                          </span>
+                          <span className={`tournament-status ${status.tone}`}>{status.label}</span>
+                          <ArrowRight size={15} />
+                        </button>
+                        {onOpenMatchup && (
+                          <button
+                            type="button"
+                            className="button secondary tournament-matchup-btn"
+                            aria-label={`Match up ${lookupTeamName(snapshot.teams, match.team_a_id)} vs ${lookupTeamName(snapshot.teams, match.team_b_id)}`}
+                            onClick={() => onOpenMatchup(match.team_a_id, match.team_b_id)}
+                          >
+                            <Swords size={14} />
+                            Match up
+                          </button>
+                        )}
+                      </div>
                     )
                   })}
                 </div>
@@ -882,6 +896,14 @@ export function Tournament({
           run={run}
           onClose={() => setMatchId(null)}
           onCompareAvailability={onCompareAvailability}
+          onOpenMatchup={
+            onOpenMatchup
+              ? (teamAId, teamBId) => {
+                  setMatchId(null)
+                  onOpenMatchup(teamAId, teamBId)
+                }
+              : undefined
+          }
         />
       )}
     </div>

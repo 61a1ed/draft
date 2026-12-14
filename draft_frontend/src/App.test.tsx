@@ -5,6 +5,8 @@ import App from './App'
 import { BigBoard } from './components/BigBoard'
 import { Catalog } from './components/Catalog'
 import { LeagueSetup } from './components/LeagueSetup'
+import { Matchups } from './components/Matchups'
+import { Tournament } from './components/Tournament'
 import { api } from './lib/api'
 import type { DraftStatus, LeagueSnapshot } from './lib/types'
 import { useDraft } from './lib/useDraft'
@@ -29,7 +31,12 @@ vi.mock('./components/Catalog', () => ({
 vi.mock('./components/BigBoard', () => ({
   BigBoard: vi.fn(() => <section data-testid="big-board">Draft Big Board</section>),
 }))
-vi.mock('./components/Tournament', () => ({ Tournament: () => <section>Tournament</section> }))
+vi.mock('./components/Tournament', () => ({
+  Tournament: vi.fn(() => <section>Tournament</section>),
+}))
+vi.mock('./components/Matchups', () => ({
+  Matchups: vi.fn(() => <section data-testid="matchups">Match ups</section>),
+}))
 vi.mock('./components/Availability', () => ({
   Availability: () => <section>Availability</section>,
 }))
@@ -569,6 +576,45 @@ describe('league navigation and team presentation', () => {
     })
   })
 
+  it('opens Match ups from the sidebar with default teams', async () => {
+    draft.snapshot = league('completed')
+    await render()
+    await navigate('Match ups')
+    expect(heading()).toBe('Match ups')
+    const props = vi.mocked(Matchups).mock.lastCall![0]
+    expect(props.initialTeamAId).toBeNull()
+    expect(props.initialTeamBId).toBeNull()
+  })
+
+  it("loads the user's team against an opponent from the roster Match up button", async () => {
+    draft.snapshot = league('completed')
+    await render()
+    await navigate('Rosters')
+    const matchupButtons = renderer!.root
+      .findAllByType('button')
+      .filter((node) => String(node.props['aria-label'] ?? '').startsWith('Match up against'))
+    expect(matchupButtons.map((node) => node.props['aria-label'])).toEqual([
+      'Match up against Blackbirds',
+    ])
+    await navigate('Match up against Blackbirds')
+    expect(heading()).toBe('Match ups')
+    const props = vi.mocked(Matchups).mock.lastCall![0]
+    expect(props.initialTeamAId).toBe(1)
+    expect(props.initialTeamBId).toBe(2)
+  })
+
+  it('loads both fixture teams when a tournament Match up is opened', async () => {
+    draft.snapshot = league('completed')
+    await render()
+    await navigate('Tournament')
+    const tournamentProps = vi.mocked(Tournament).mock.lastCall![0]
+    await act(async () => tournamentProps.onOpenMatchup!(2, 1))
+    expect(heading()).toBe('Match ups')
+    const props = vi.mocked(Matchups).mock.lastCall![0]
+    expect(props.initialTeamAId).toBe(2)
+    expect(props.initialTeamBId).toBe(1)
+  })
+
   it('places Draft board between Draft Pool and Pokedex & Favorites in the navigation and renders the snake grid', async () => {
     draft.snapshot = league('drafting')
     await render()
@@ -581,6 +627,7 @@ describe('league navigation and team presentation', () => {
       'Pokedex & Favorites',
       'Rosters',
       'Tournament',
+      'Match ups',
       'Availability',
       'League settings',
     ])
@@ -630,9 +677,7 @@ describe('league navigation and team presentation', () => {
     expect(tracker.props.className).not.toContain('is-minimized')
 
     // Clicking "Pick Now" returns to the Draft Pool
-    const cta = tracker
-      .findAllByType('button')
-      .find((btn) => text(btn).includes('Pick Now'))!
+    const cta = tracker.findAllByType('button').find((btn) => text(btn).includes('Pick Now'))!
     await act(async () => cta.props.onClick())
     expect(heading()).toBe('Draft Pool')
     expect(
@@ -693,7 +738,9 @@ describe('league navigation and team presentation', () => {
       .find((btn) => text(btn).includes('Go back'))!
     await act(async () => backBtn.props.onClick())
     expect(draft.draftAction).not.toHaveBeenCalled()
-    expect(renderer!.root.findByProps({ role: 'dialog', 'aria-label': 'Pick details' })).toBeDefined()
+    expect(
+      renderer!.root.findByProps({ role: 'dialog', 'aria-label': 'Pick details' }),
+    ).toBeDefined()
 
     // Open confirmation again and confirm the pick
     const draftBtnAgain = renderer!.root
@@ -824,9 +871,12 @@ describe('league navigation and team presentation', () => {
     const draftRoomRoster = renderer!.root
       .findAllByType('section')
       .find((node) => node.props.className?.includes('roster-panel'))!
-    expect(
-      draftRoomRoster.findAllByProps({ className: 'type-pill' }).map(text),
-    ).toEqual(['Normal', 'Flying', 'Electric', 'Water'])
+    expect(draftRoomRoster.findAllByProps({ className: 'type-pill' }).map(text)).toEqual([
+      'Normal',
+      'Flying',
+      'Electric',
+      'Water',
+    ])
 
     // Clicking a Pokémon in the Draft Pool's "Your team" panel opens its details modal
     const draftRoomSlots = draftRoomRoster
@@ -843,7 +893,7 @@ describe('league navigation and team presentation', () => {
     await act(async () =>
       renderer!.root
         .findAllByType('button')
-        .find((node) => text(node) === 'Pidgeot' || node.props.className?.includes('roster-slot'))
+        .find((node) => text(node) === 'Pidgeot' || node.props.className?.includes('roster-slot')),
     )
 
     const draftRoomLinks = renderer!.root
@@ -1153,7 +1203,7 @@ describe('league navigation and team presentation', () => {
     expect(text(profile)).toContain('Dave')
     expect(text(profile)).toContain('Spectator')
 
-    // Navigation shows Draft Pool, Draft board, Pokedex & Favorites, Rosters, and Tournament (hiding Availability and League settings)
+    // Navigation shows the read-only views, including Match ups for scouting (hiding Availability and League settings)
     const nav = renderer!.root.findByProps({ 'aria-label': 'Main navigation' })
     const labels = nav.findAllByType('button').map((btn) => btn.props['aria-label'])
     expect(labels).toEqual([
@@ -1162,6 +1212,7 @@ describe('league navigation and team presentation', () => {
       'Pokedex & Favorites',
       'Rosters',
       'Tournament',
+      'Match ups',
     ])
 
     // Sidebar roster automatically follows the on-the-clock team (Blackbirds)

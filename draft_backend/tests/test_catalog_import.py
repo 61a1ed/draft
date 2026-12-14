@@ -14,7 +14,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.import_catalog import COLUMNS, import_catalog, load_catalog  # noqa: E402
-from scripts.snapshot_showdown import build  # noqa: E402
+from scripts.snapshot_showdown import build, default_set_for, parse_item_names  # noqa: E402
 
 PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWQAAAABJRU5ErkJggg=="
@@ -81,6 +81,10 @@ def test_duplicate_keys_and_non_png_are_rejected(tmp_path):
 
 STATS = {"hp": 35, "attack": 55, "defense": 40, "special_attack": 50,
          "special_defense": 50, "speed": 90}
+SPS = {"hp": 2, "atk": 0, "def": 0, "spa": 32, "spd": 0, "spe": 32}
+DEFAULT_SET = {"species": "Pikachu-Mega", "mega": "Mega Pikachu", "ability": "Pixilate",
+               "item": "Pikachunite", "nature": "Timid", "sps": SPS,
+               "moves": ["Thunderbolt", "Light Screen"]}
 
 
 def details(tmp_path, dex=25, move_defs=None, **overrides):
@@ -91,6 +95,7 @@ def details(tmp_path, dex=25, move_defs=None, **overrides):
                    "abilities": ["Pixilate"], "hidden_ability": None,
                    "base_stats": {**STATS, "speed": 130}, "image_path": "pokemon.png"}],
         "moves": ["Light Screen", "Thunderbolt"],
+        "default_set": DEFAULT_SET,
         **overrides,
     }
     default_moves = [
@@ -120,7 +125,10 @@ def test_details_megas_and_moves_are_attached_by_dex_and_form(tmp_path):
     assert pokemon.megas[0].image_hash == pokemon.image_hash
     assert [m.name for m in pokemon.moves] == ["Light Screen", "Thunderbolt"]
     assert pokemon.moves[1].power == 90 and pokemon.moves[1].category == "Special"
+    assert pokemon.default_set == DEFAULT_SET
     assert load_catalog(*source(tmp_path))[0][0].details is None
+    no_set = load_catalog(*source(tmp_path), details(tmp_path, default_set=None))[0][0]
+    assert no_set.default_set is None
 
 
 @pytest.mark.parametrize(
@@ -137,6 +145,14 @@ def test_details_megas_and_moves_are_attached_by_dex_and_form(tmp_path):
                     "base_stats": STATS, "image_path": "missing.png"}]},
         {"moves": ["Unknown Move"]},
         {"moves": ["Light Screen", "Light Screen"]},
+        {"default_set": "Pikachu"},
+        {"default_set": {**DEFAULT_SET, "moves": ["Surf"]}},
+        {"default_set": {**DEFAULT_SET, "moves": ["Thunderbolt"] * 2}},
+        {"default_set": {**DEFAULT_SET, "mega": "Mega Raichu"}},
+        {"default_set": {**DEFAULT_SET, "nature": "Sleepy"}},
+        {"default_set": {**DEFAULT_SET, "sps": {**SPS, "spa": 33}}},
+        {"default_set": {**DEFAULT_SET, "sps": {**SPS, "hp": 32, "def": 32}}},
+        {"default_set": {**DEFAULT_SET, "sps": None}},
     ],
 )
 def test_invalid_details_fail_with_line_number(tmp_path, overrides):
@@ -184,6 +200,48 @@ def test_snapshot_assigns_megas_to_the_matching_form(tmp_path):
     assert male["base_stats"]["special_attack"] == 4
 
 
+def test_snapshot_default_set_uses_the_most_played_form_and_legal_choices():
+    pokedex = {
+        "charizard": {"abilities": {"0": "Blaze", "H": "Solar Power"}},
+        "charizardmegay": {"abilities": {"0": "Drought"}},
+    }
+    moves_index = {
+        "heatwave": {"name": "Heat Wave"}, "protect": {"name": "Protect"},
+        "solarbeam": {"name": "Solar Beam"}, "weatherball": {"name": "Weather Ball"},
+        "overheat": {"name": "Overheat"}, "terablast": {"name": "Tera Blast"},
+    }
+    usage = {
+        "Charizard": {"Raw count": 10, "Abilities": {"blaze": 1}, "Items": {}, "Spreads": {},
+                      "Moves": {"overheat": 1}},
+        "Charizard-Mega-Y": {
+            "Raw count": 900,
+            "Abilities": {"drought": 900},
+            "Items": {"nothing": 950, "charizarditey": 900},
+            "Spreads": {"Timid:0/0/0/40/0/26": 999, "Timid:2/0/0/32/0/32": 500},
+            "Moves": {"terablast": 999, "heatwave": 900, "protect": 800, "weatherball": 700,
+                      "solarbeam": 600, "overheat": 100},
+        },
+    }
+    entry = {"name": "Charizard"}
+    megas = [{"showdown_name": "Charizard-Mega-Y", "name": "Mega Charizard Y"}]
+    learnset = ["Heat Wave", "Overheat", "Protect", "Solar Beam", "Weather Ball"]
+    items = parse_item_names(
+        'exports.BattleItems = {charizarditey:{name:"Charizardite Y",megaStone:'
+        '{Charizard:"Charizard-Mega-Y"},num:679},lifeorb:{name:"Life Orb",num:270}};'
+    )
+    assert items == {"charizarditey": "Charizardite Y", "lifeorb": "Life Orb"}
+    built = default_set_for(entry, megas, learnset, usage, pokedex, moves_index, items)
+    # The illegal 40 SP spread, the unknown "nothing" item, and the non-learnset Tera
+    # Blast are skipped in favour of the next most used choices.
+    assert built == {
+        "species": "Charizard-Mega-Y", "mega": "Mega Charizard Y", "ability": "Drought",
+        "item": "Charizardite Y", "nature": "Timid",
+        "sps": {"hp": 2, "atk": 0, "def": 0, "spa": 32, "spd": 0, "spe": 32},
+        "moves": ["Heat Wave", "Protect", "Weather Ball", "Solar Beam"],
+    }
+    assert default_set_for({"name": "Pikachu"}, [], [], usage, pokedex, moves_index, items) is None
+
+
 @pytest.mark.integration
 def test_postgres_import_stores_and_replaces_details_and_megas(tmp_path, test_database):
     dex = 100000 + int(uuid4().hex[:6], 16)
@@ -203,9 +261,15 @@ def test_postgres_import_stores_and_replaces_details_and_megas(tmp_path, test_da
             ["Electric"], "Lightning Rod", 90, ["Mega Pikachu"],
             ["Light Screen", "Thunderbolt"],
         )
-        # A reimport replaces Megas and moves; an import without details keeps stored details.
-        import_catalog(test_database.admin, [replace(rows[0], megas=(), moves=())], images)
+        set_query = "SELECT default_set FROM dl.draftable WHERE dex = %s"
+        assert conn.execute(set_query, (dex,)).fetchone() == (DEFAULT_SET,)
+        # A reimport replaces Megas, moves, and the default set; an import without
+        # details keeps stored details.
+        import_catalog(
+            test_database.admin, [replace(rows[0], megas=(), moves=(), default_set=None)], images
+        )
         assert conn.execute(query, (dex,)).fetchone()[3:] == ([None], [None])
+        assert conn.execute(set_query, (dex,)).fetchone() == (None,)
         import_catalog(test_database.admin, [replace(rows[0], details=None)], images)
         assert conn.execute(query, (dex,)).fetchone()[:3] == (["Electric"], "Lightning Rod", 90)
         with pytest.raises(psycopg.errors.CheckViolation):

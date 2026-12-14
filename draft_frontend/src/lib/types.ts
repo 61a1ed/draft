@@ -42,6 +42,21 @@ export interface MegaEvolution {
   image_url: string | null
 }
 
+/** Most common VGC Reg M-C set, from Showdown usage statistics. */
+export interface DefaultSet {
+  /** Showdown form name, e.g. "Charizard-Mega-Y". */
+  species: string
+  /** Name of one of the draftable's Megas, or null for the base form. */
+  mega: string | null
+  ability: string | null
+  item: string | null
+  nature: string | null
+  /** Champions stat points, keyed like the calculator's stats. */
+  sps: { hp: number; atk: number; def: number; spa: number; spd: number; spe: number } | null
+  /** Up to four learnset moves. */
+  moves: string[]
+}
+
 export interface Draftable {
   id: number
   name: string
@@ -57,6 +72,7 @@ export interface Draftable {
   image_url: string | null
   megas: MegaEvolution[]
   moves?: Move[]
+  default_set?: DefaultSet | null
 }
 
 export interface League {

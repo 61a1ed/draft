@@ -1,4 +1,5 @@
-"""Save Showdown types, abilities, base stats, Megas, and Champions moves for the catalog CSV."""
+"""Save Showdown types, abilities, base stats, Megas, Champions moves, and default sets
+for the catalog CSV."""
 
 from __future__ import annotations
 
@@ -8,16 +9,26 @@ import json
 import re
 import sys
 from pathlib import Path, PurePosixPath
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 SOURCE_URL = "https://play.pokemonshowdown.com/data/pokedex.json"
 MOVES_URL = "https://play.pokemonshowdown.com/data/moves.json"
+ITEMS_URL = "https://play.pokemonshowdown.com/data/items.js"
 TABLES_URL = "https://play.pokemonshowdown.com/data/teambuilder-tables.js"
 MOVE_TEXT_URL = (
     "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/text/moves.ts"
 )
+# Smogon publishes monthly Showdown usage statistics per format and rating cutoff.
+USAGE_INDEX_URL = "https://www.smogon.com/stats/"
+USAGE_URL = "https://www.smogon.com/stats/{month}/chaos/{format}-{cutoff}.json"
+USAGE_FORMAT = "gen9championsvgc2026regmc"
+USAGE_CUTOFF = 1500
 STATS = {"hp": "hp", "atk": "attack", "def": "defense",
          "spa": "special_attack", "spd": "special_defense", "spe": "speed"}
+SP_KEYS = tuple(STATS)
+# Champions stat points: at most 32 in one stat and 66 in total.
+SP_MAX, SP_TOTAL = 32, 66
 
 
 def to_id(text: str) -> str:
@@ -139,6 +150,99 @@ def build_moves(
     return result
 
 
+def parse_item_names(js_source: str) -> dict[str, str]:
+    """Map Showdown item IDs to display names from items.js (an object literal)."""
+    return {
+        item_id: name
+        for item_id, name in re.findall(r'(?:^|[{,])([a-z0-9]+):\{name:"([^"\\]+)"', js_source)
+    }
+
+
+def usage_months(index_html: str) -> list[str]:
+    """Usage-stat months listed on Smogon's index, newest first."""
+    months = sorted(set(re.findall(r'href="(\d{4}-\d{2})/"', index_html)), reverse=True)
+    if not months:
+        raise ValueError("No usage-stat months found on the Smogon stats index")
+    return months
+
+
+def fetch_usage(fmt: str = USAGE_FORMAT, cutoff: int = USAGE_CUTOFF,
+                month: str | None = None) -> tuple[str, dict]:
+    """Fetch the newest (or the given) month's usage statistics for a format."""
+    months = [month] if month else usage_months(fetch_text(USAGE_INDEX_URL))
+    for candidate in months:
+        url = USAGE_URL.format(month=candidate, format=fmt, cutoff=cutoff)
+        try:
+            return url, json.loads(fetch_text(url))
+        except HTTPError as exc:
+            if exc.code != 404:
+                raise
+    raise ValueError(f"No usage statistics published for {fmt}-{cutoff}")
+
+
+def ranked(weights: dict[str, float]) -> list[str]:
+    """IDs from a usage table, most used first."""
+    return [key for key, _ in sorted(weights.items(), key=lambda kv: -kv[1])]
+
+
+def parse_spread(spread: str) -> tuple[str, dict[str, int]] | None:
+    """'Adamant:2/32/0/0/0/32' -> nature and stat points, if legal in Champions."""
+    nature, _, values = spread.partition(":")
+    parts = values.split("/")
+    if not nature or len(parts) != len(SP_KEYS) or not all(p.isdigit() for p in parts):
+        return None
+    sps = dict(zip(SP_KEYS, map(int, parts)))
+    if max(sps.values()) > SP_MAX or sum(sps.values()) > SP_TOTAL:
+        return None
+    return nature, sps
+
+
+def default_set_for(
+    entry: dict,
+    megas: list[dict],
+    learnset: list[str],
+    usage: dict[str, dict],
+    pokedex: dict,
+    moves_index: dict[str, dict],
+    item_names: dict[str, str],
+) -> dict | None:
+    """Most common Reg M-C set for the form (base or Mega) players actually use most."""
+    candidates = [(entry["name"], None)] + [(m["showdown_name"], m["name"]) for m in megas]
+    used = [(usage[name]["Raw count"], name, mega) for name, mega in candidates if name in usage]
+    if not used:
+        return None
+    _, species, mega = max(used, key=lambda u: u[0])
+    stats = usage[species]
+    form_abilities = {
+        to_id(name): name for name in pokedex[to_id(species)]["abilities"].values()
+    }
+    ability = next(
+        (form_abilities[a] for a in ranked(stats.get("Abilities", {})) if a in form_abilities),
+        None,
+    )
+    item = next(
+        (item_names[i] for i in ranked(stats.get("Items", {})) if i in item_names), None
+    )
+    spread = next(
+        filter(None, (parse_spread(s) for s in ranked(stats.get("Spreads", {})))), None
+    )
+    learned = set(learnset)
+    moves = [
+        moves_index[m]["name"]
+        for m in ranked(stats.get("Moves", {}))
+        if m in moves_index and moves_index[m]["name"] in learned
+    ][:4]
+    return {
+        "species": species,
+        "mega": mega,
+        "ability": ability,
+        "item": item,
+        "nature": spread[0] if spread else None,
+        "sps": spread[1] if spread else None,
+        "moves": moves,
+    }
+
+
 def battle_data(entry: dict) -> dict:
     abilities = entry["abilities"]
     return {
@@ -177,6 +281,8 @@ def build(
     image_root: Path,
     learnsets: dict[str, dict[str, str]] | None = None,
     moves_index: dict[str, dict] | None = None,
+    usage: dict[str, dict] | None = None,
+    item_names: dict[str, str] | None = None,
 ) -> list[dict]:
     entries = []
     with csv_path.open(encoding="utf-8-sig", newline="") as stream:
@@ -195,6 +301,11 @@ def build(
             }
             if learnsets is not None and moves_index is not None:
                 item["moves"] = learnset_for(entry, learnsets, moves_index)
+                if usage is not None:
+                    item["default_set"] = default_set_for(
+                        entry, item["megas"], item["moves"], usage, pokedex, moves_index,
+                        item_names or {},
+                    )
             entries.append(item)
     return entries
 
@@ -211,6 +322,17 @@ def main() -> None:
     )
     parser.add_argument(
         "--move-text-source", type=Path, help="Use a downloaded moves.ts text file instead"
+    )
+    parser.add_argument("--items-source", type=Path, help="Use a downloaded items.js instead")
+    parser.add_argument(
+        "--usage-source", type=Path, help="Use a downloaded Smogon chaos usage JSON instead"
+    )
+    parser.add_argument(
+        "--usage-month", help="Usage-stat month such as 2026-11 (default: newest published)"
+    )
+    parser.add_argument(
+        "--usage-cutoff", type=int, default=USAGE_CUTOFF,
+        help=f"Usage-stat rating cutoff: 0, 1500, 1630, or 1760 (default: {USAGE_CUTOFF})",
     )
     args = parser.parse_args()
     try:
@@ -234,11 +356,24 @@ def main() -> None:
             if args.move_text_source
             else fetch_text(MOVE_TEXT_URL)
         )
+        items_js = (
+            args.items_source.read_text(encoding="utf-8")
+            if args.items_source
+            else fetch_text(ITEMS_URL)
+        )
+        if args.usage_source:
+            usage_url = str(args.usage_source)
+            usage_data = json.loads(args.usage_source.read_text(encoding="utf-8"))
+        else:
+            usage_url, usage_data = fetch_usage(USAGE_FORMAT, args.usage_cutoff, args.usage_month)
         champions = parse_champions_table(tables_js)
         descriptions = parse_move_descriptions(move_text_ts)
         moves_index = build_moves(moves_data, champions, descriptions)
         learnsets = champions["learnsets"]
-        entries = build(args.csv, pokedex, args.image_root, learnsets, moves_index)
+        entries = build(
+            args.csv, pokedex, args.image_root, learnsets, moves_index,
+            usage_data["data"], parse_item_names(items_js),
+        )
         used_names = {move_name for entry in entries for move_name in entry.get("moves", [])}
         catalog_moves = sorted(
             (move for move in moves_index.values() if move["name"] in used_names),
@@ -247,13 +382,19 @@ def main() -> None:
     except (OSError, ValueError, KeyError) as exc:
         print(f"Snapshot failed: {exc}", file=sys.stderr)
         raise SystemExit(1) from None
-    snapshot = {"source": SOURCE_URL, "moves": catalog_moves, "pokemon": entries}
+    snapshot = {
+        "source": SOURCE_URL,
+        "usage_source": usage_url,
+        "moves": catalog_moves,
+        "pokemon": entries,
+    }
     args.output.write_text(json.dumps(snapshot, indent=1, ensure_ascii=False) + "\n",
                            encoding="utf-8")
     megas = sum(len(e["megas"]) for e in entries)
+    sets = sum(1 for e in entries if e.get("default_set"))
     print(
         f"Saved details for {len(entries)} Pokémon, {megas} Mega Evolutions, "
-        f"and {len(catalog_moves)} moves."
+        f"{len(catalog_moves)} moves, and {sets} default sets from {usage_url}."
     )
 
 

@@ -366,7 +366,7 @@ def create_app(settings: Settings | None = None):
             "coalesce((SELECT json_agg(mv ORDER BY lower(mv.name), mv.name) FROM ("
             "SELECT m.name, m.type, m.category, m.power, m.accuracy, m.pp, m.description "
             "FROM dl.draftable_move dm JOIN dl.move m ON m.name = dm.move_name "
-            "WHERE dm.draftable_id = d.id) mv), '[]') AS moves "
+            "WHERE dm.draftable_id = d.id) mv), '[]') AS moves, d.default_set "
             "FROM dl.draftable d ORDER BY d.id",
         )
 

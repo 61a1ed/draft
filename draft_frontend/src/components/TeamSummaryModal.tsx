@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Check, ClipboardCopy, Plus, Users } from 'lucide-react'
+import { Check, ClipboardCopy, Plus, Swords, Users } from 'lucide-react'
 import type { Draftable, LeagueSnapshot, RosterPick, Team, User } from '../lib/types'
 import { teamAvatarStyle, teamName } from '../lib/teamPresentation'
 import { PokemonImage } from './Catalog'
@@ -80,6 +80,7 @@ export function TeamSummaryModal({
   users = [],
   userId,
   onClose,
+  onMatchupTeam,
 }: {
   team: Team
   snapshot: LeagueSnapshot
@@ -87,6 +88,7 @@ export function TeamSummaryModal({
   users?: User[]
   userId?: number
   onClose: () => void
+  onMatchupTeam?: (team: Team) => void
 }) {
   const catalogById = useMemo(() => new Map(catalog.map((entry) => [entry.id, entry])), [catalog])
 
@@ -98,7 +100,9 @@ export function TeamSummaryModal({
     [snapshot.rosters, team.id],
   )
 
-  const [selectedPickId, setSelectedPickId] = useState<number | null>(() => picks[0]?.pick_id ?? null)
+  const [selectedPickId, setSelectedPickId] = useState<number | null>(
+    () => picks[0]?.pick_id ?? null,
+  )
   const [exportedPickIds, setExportedPickIds] = useState<number[]>(() =>
     picks.slice(0, MAX_SHOWDOWN_EXPORT).map((pick) => pick.pick_id),
   )
@@ -114,7 +118,7 @@ export function TeamSummaryModal({
 
   const activePick: RosterPick | undefined =
     picks.find((pick) => pick.pick_id === selectedPickId) ?? picks[0]
-  const activeItem = activePick ? catalogById.get(activePick.draftable_id) ?? null : null
+  const activeItem = activePick ? (catalogById.get(activePick.draftable_id) ?? null) : null
 
   const exportedSet = useMemo(() => new Set(exportedPickIds), [exportedPickIds])
   const exportedItems = useMemo(
@@ -170,7 +174,9 @@ export function TeamSummaryModal({
                 <h3>{displayTitle}</h3>
                 {isMyTeam && <span className="you-label">Your team</span>}
                 {team.draft_position !== null && (
-                  <span className="mini-pill">Slot #{String(team.draft_position).padStart(2, '0')}</span>
+                  <span className="mini-pill">
+                    Slot #{String(team.draft_position).padStart(2, '0')}
+                  </span>
                 )}
               </div>
               <p className="muted">
@@ -191,6 +197,17 @@ export function TeamSummaryModal({
               <small>Points left</small>
               <strong>{team.points_remaining} pts</strong>
             </div>
+            {!isMyTeam && onMatchupTeam && (
+              <button
+                type="button"
+                className="button secondary"
+                aria-label={`Match up against ${displayTitle}`}
+                onClick={() => onMatchupTeam(team)}
+              >
+                <Swords size={15} />
+                Match up
+              </button>
+            )}
           </div>
         </div>
 
@@ -207,11 +224,7 @@ export function TeamSummaryModal({
                 const pick = picks[index]
                 if (!pick) {
                   return (
-                    <div
-                      className="team-party-slot empty"
-                      key={`empty-${index}`}
-                      role="listitem"
-                    >
+                    <div className="team-party-slot empty" key={`empty-${index}`} role="listitem">
                       <span className="slot-placeholder">
                         <Plus size={16} />
                       </span>

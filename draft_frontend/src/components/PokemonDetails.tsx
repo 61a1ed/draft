@@ -66,7 +66,28 @@ function StatTable({ stats, base }: { stats: BaseStats; base: BaseStats | null }
 type MoveFilter = { kind: 'type' | 'category'; value: string; label: string }
 const moveFilterKey = (filter: MoveFilter) => `${filter.kind}:${filter.value}`
 
-function MovePanel({ moves, idPrefix }: { moves: Move[]; idPrefix: number }) {
+export interface MovePanelProps {
+  moves: Move[]
+  idPrefix: number | string
+  /** Picker mode: rows become clickable and choosing one calls this. */
+  onSelectMove?: (move: Move) => void
+  /** Escape with no open suggestions (picker mode). */
+  onClose?: () => void
+  selectedMoveName?: string
+  /** Hides the description column for narrow layouts. */
+  compact?: boolean
+  autoFocus?: boolean
+}
+
+export function MovePanel({
+  moves,
+  idPrefix,
+  onSelectMove,
+  onClose,
+  selectedMoveName,
+  compact = false,
+  autoFocus = false,
+}: MovePanelProps) {
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState<MoveFilter[]>([])
   const [suggestOpen, setSuggestOpen] = useState(false)
@@ -138,7 +159,7 @@ function MovePanel({ moves, idPrefix }: { moves: Move[]; idPrefix: number }) {
   const listId = `pokemon-move-suggestions-${idPrefix}`
 
   return (
-    <div className="pokemon-moves-panel">
+    <div className={`pokemon-moves-panel ${compact ? 'compact' : ''}`.trim()}>
       <div className="move-search-controls">
         <div className="search-field">
           <Search size={18} />
@@ -159,13 +180,20 @@ function MovePanel({ moves, idPrefix }: { moves: Move[]; idPrefix: number }) {
               setSuggestOpen(true)
               setHighlight(0)
             }}
+            autoFocus={autoFocus}
             onFocus={() => setSuggestOpen(true)}
             onBlur={() => setSuggestOpen(false)}
             onKeyDown={(event) => {
               if (event.key === 'Backspace' && !search && filters.length) {
                 removeFilter(filters[filters.length - 1])
               } else if (!showSuggestions) {
-                return
+                if (event.key === 'Enter' && onSelectMove && filteredMoves.length > 0) {
+                  event.preventDefault()
+                  onSelectMove(filteredMoves[0])
+                } else if (event.key === 'Escape' && onClose) {
+                  event.preventDefault()
+                  onClose()
+                }
               } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 event.preventDefault()
                 const step = event.key === 'ArrowDown' ? 1 : -1
@@ -247,12 +275,35 @@ function MovePanel({ moves, idPrefix }: { moves: Move[]; idPrefix: number }) {
                 <th scope="col" className="num-col">
                   PP
                 </th>
-                <th scope="col">Description</th>
+                {!compact && <th scope="col">Description</th>}
               </tr>
             </thead>
             <tbody>
               {filteredMoves.map((move) => (
-                <tr key={move.name}>
+                <tr
+                  key={move.name}
+                  className={
+                    onSelectMove
+                      ? `selectable ${move.name === selectedMoveName ? 'current' : ''}`.trim()
+                      : undefined
+                  }
+                  title={onSelectMove ? (move.description ?? undefined) : undefined}
+                  tabIndex={onSelectMove ? 0 : undefined}
+                  aria-selected={onSelectMove ? move.name === selectedMoveName : undefined}
+                  onClick={onSelectMove ? () => onSelectMove(move) : undefined}
+                  onKeyDown={
+                    onSelectMove
+                      ? (event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            onSelectMove(move)
+                          } else if (event.key === 'Escape') {
+                            onClose?.()
+                          }
+                        }
+                      : undefined
+                  }
+                >
                   <td className="move-name-cell">
                     <strong>{move.name}</strong>
                   </td>
@@ -267,7 +318,7 @@ function MovePanel({ moves, idPrefix }: { moves: Move[]; idPrefix: number }) {
                   <td className="num-col">{move.power ?? '—'}</td>
                   <td className="num-col">{move.accuracy ? `${move.accuracy}%` : '—'}</td>
                   <td className="num-col">{move.pp ?? '—'}</td>
-                  <td className="move-desc-cell">{move.description ?? ''}</td>
+                  {!compact && <td className="move-desc-cell">{move.description ?? ''}</td>}
                 </tr>
               ))}
             </tbody>

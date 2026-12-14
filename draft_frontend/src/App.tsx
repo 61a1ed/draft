@@ -22,6 +22,7 @@ import {
   RefreshCw,
   Settings2,
   ShieldCheck,
+  Swords,
   Table2,
   Target,
   Trash2,
@@ -47,10 +48,18 @@ import { TeamSummaryModal } from './components/TeamSummaryModal'
 import { LeagueSetup } from './components/LeagueSetup'
 import { Tournament } from './components/Tournament'
 import { Availability } from './components/Availability'
+import { Matchups } from './components/Matchups'
 import { ThemeToggle } from './components/ThemeToggle'
 
 type View =
-  'draft' | 'board' | 'catalog' | 'tournament' | 'availability' | 'teams' | 'settings'
+  'draft' | 'board' | 'catalog' | 'tournament' | 'matchups' | 'availability' | 'teams' | 'settings'
+
+type MatchupContext = {
+  owner: string
+  teamAId: number | null
+  teamBId: number | null
+  nonce: number
+}
 
 type AvailabilityContext = {
   owner: string
@@ -65,6 +74,7 @@ const navItems = [
   { id: 'catalog', label: 'Pokedex & Favorites', icon: Bookmark },
   { id: 'teams', label: 'Rosters', icon: Users },
   { id: 'tournament', label: 'Tournament', icon: Trophy },
+  { id: 'matchups', label: 'Match ups', icon: Swords },
   { id: 'availability', label: 'Availability', icon: CalendarDays },
   { id: 'settings', label: 'League settings', icon: Settings2 },
 ] as const
@@ -112,6 +122,7 @@ function TeamRoster({
   busy = false,
   onSelect,
   onSelectTeam,
+  onMatchupTeam,
   onSetRosterLock,
   compact = false,
   planEntries = [],
@@ -129,6 +140,7 @@ function TeamRoster({
   busy?: boolean
   onSelect: (item: Draftable) => void
   onSelectTeam?: (team: Team) => void
+  onMatchupTeam?: (team: Team) => void
   onSetRosterLock?: (teamId: number, locked: boolean) => void
   compact?: boolean
   planEntries?: DraftPlanSlotEntry[]
@@ -153,9 +165,7 @@ function TeamRoster({
   const plannedCost = activePlannedItems.reduce((sum, item) => sum + item.point_cost, 0)
   const projectedRemaining = team.points_remaining - plannedCost
   const hasPlan = isMyTeam && visiblePlanEntries.length > 0
-  const defenseUrl = isMyTeam
-    ? buildTeamDefenseUrl([...pickedItems, ...activePlannedItems])
-    : null
+  const defenseUrl = isMyTeam ? buildTeamDefenseUrl([...pickedItems, ...activePlannedItems]) : null
   const [showAbilityNote, setShowAbilityNote] = useState(false)
   const replacingItem =
     replacingDraftableId !== null
@@ -181,6 +191,17 @@ function TeamRoster({
             onClick={() => onSelectTeam(team)}
           >
             Summary
+          </button>
+        )}
+        {onMatchupTeam && !isMyTeam && (
+          <button
+            type="button"
+            className="button secondary roster-summary-button"
+            aria-label={`Match up against ${teamName(team)}`}
+            onClick={() => onMatchupTeam(team)}
+          >
+            <Swords size={14} />
+            Match up
           </button>
         )}
       </div>
@@ -212,7 +233,9 @@ function TeamRoster({
           </span>
         </div>
       )}
-      <div className={`budget-track ${hasPlan ? 'has-plan' : ''} ${projectedRemaining < 0 ? 'over-budget' : ''}`}>
+      <div
+        className={`budget-track ${hasPlan ? 'has-plan' : ''} ${projectedRemaining < 0 ? 'over-budget' : ''}`}
+      >
         <span
           className="budget-fill-remaining"
           style={{
@@ -345,11 +368,7 @@ function TeamRoster({
                       <span
                         className={`plan-badge ${planned.takenByOther ? 'taken' : isReplacing ? 'replacing' : ''}`}
                       >
-                        {planned.takenByOther
-                          ? 'Taken!'
-                          : isReplacing
-                            ? 'Replacing…'
-                            : 'Planned'}
+                        {planned.takenByOther ? 'Taken!' : isReplacing ? 'Replacing…' : 'Planned'}
                       </span>
                       {planned.item.types && planned.item.types.length > 0 && (
                         <TypePills types={planned.item.types} small />
@@ -394,9 +413,7 @@ function TeamRoster({
                       title={isReplacing ? 'Cancel replace' : 'Replace in plan'}
                       disabled={planBusy}
                       onClick={() =>
-                        isReplacing
-                          ? onCancelReplace?.()
-                          : onStartReplace(planned.draftableId)
+                        isReplacing ? onCancelReplace?.() : onStartReplace(planned.draftableId)
                       }
                     >
                       <RefreshCw size={13} />
@@ -606,6 +623,19 @@ export default function App() {
   const availabilityOwner = `${session?.user.id ?? 0}:${draft.leagueId ?? 0}`
   const availabilityNavigation =
     availabilityContext?.owner === availabilityOwner ? availabilityContext : null
+  const [matchupContext, setMatchupContext] = useState<MatchupContext | null>(null)
+  const matchupNavigation = matchupContext?.owner === availabilityOwner ? matchupContext : null
+  const openMatchup = (teamAId: number | null, teamBId: number | null) => {
+    setMatchupContext((previous) => ({
+      owner: availabilityOwner,
+      teamAId,
+      teamBId,
+      nonce: (previous?.nonce ?? 0) + 1,
+    }))
+    setSummaryTeamId(null)
+    setView('matchups')
+  }
+  const matchupAgainst = (team: Team) => openMatchup(myTeam?.id ?? null, team.id)
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [view])
@@ -645,6 +675,7 @@ export default function App() {
     setConfirmAction(null)
     setConfirmRosterLock(null)
     setAvailabilityContext(null)
+    setMatchupContext(null)
     setReplacingDraftableId(null)
   }, [draft.leagueId, mode, session?.user.id])
   useEffect(() => {
@@ -709,10 +740,7 @@ export default function App() {
       : null
   const canAddMorePlans = visiblePlanEntries.length < myOpenSlots
   const planLocked =
-    workspaceBusy ||
-    Boolean(favorites.planLoading) ||
-    !!favorites.readError ||
-    !myTeam
+    workspaceBusy || Boolean(favorites.planLoading) || !!favorites.readError || !myTeam
   const handleAddOrSwapPlan = (draftableId: number) => {
     if (planLocked) return
     if (effectiveReplacingId !== null) {
@@ -830,9 +858,9 @@ export default function App() {
   const can = (kind: string) => snapshot?.actions.some((action) => action.kind === kind) ?? false
   const pickingForOther = Boolean(
     snapshot?.state.status === 'drafting' &&
-      commissioner &&
-      activeTeam &&
-      activeTeam.manager_user_id !== session?.user.id,
+    commissioner &&
+    activeTeam &&
+    activeTeam.manager_user_id !== session?.user.id,
   )
   const activeManager = draft.users.find((user) => user.id === activeTeam?.manager_user_id)
   const selectedTaken =
@@ -1008,6 +1036,7 @@ export default function App() {
               aria-current={view === id ? 'page' : undefined}
               onClick={() => {
                 if (id === 'availability') setAvailabilityContext(null)
+                if (id === 'matchups') setMatchupContext(null)
                 setView(id)
               }}
             >
@@ -1392,6 +1421,7 @@ export default function App() {
                         busy={workspaceBusy}
                         onSelect={openPick}
                         onSelectTeam={(selectedTeam) => setSummaryTeamId(selectedTeam.id)}
+                        onMatchupTeam={matchupAgainst}
                         onSetRosterLock={setTeamRosterLock}
                         planEntries={planEntries}
                         planBusy={planLocked}
@@ -1441,6 +1471,23 @@ export default function App() {
                           setView('availability')
                         }
                   }
+                  onOpenMatchup={(teamAId, teamBId) => openMatchup(teamAId, teamBId)}
+                />
+              )}
+              {view === 'matchups' && (
+                <Matchups
+                  key={JSON.stringify([
+                    availabilityOwner,
+                    matchupNavigation?.teamAId ?? null,
+                    matchupNavigation?.teamBId ?? null,
+                    matchupNavigation?.nonce ?? 0,
+                  ])}
+                  snapshot={snapshot}
+                  catalog={catalog}
+                  userId={session!.user.id}
+                  users={draft.users}
+                  initialTeamAId={matchupNavigation?.teamAId ?? null}
+                  initialTeamBId={matchupNavigation?.teamBId ?? null}
                 />
               )}
               {view === 'availability' && (
@@ -1498,6 +1545,7 @@ export default function App() {
           users={draft.users}
           userId={session?.user.id}
           onClose={() => setSummaryTeamId(null)}
+          onMatchupTeam={matchupAgainst}
         />
       )}
       {help && (
@@ -1728,10 +1776,7 @@ export default function App() {
         </Modal>
       )}
       {selected && confirmPick && snapshot && (
-        <Modal
-          title="Are you sure?"
-          onClose={() => setConfirmPick(false)}
-        >
+        <Modal title="Are you sure?" onClose={() => setConfirmPick(false)}>
           <div className="commissioner-pick-warning" role="alert">
             <AlertTriangle size={18} />
             <div>

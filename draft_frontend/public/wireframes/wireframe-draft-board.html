@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wireframe — Fantasy Football Style Snake Draft Board (Light &amp; Dark Mode)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       HIGH-CONTRAST LIGHT & DARK THEME TOKENS
+       Every surface, border, badge, and text token is tuned for readability
+       in both Light Mode and Dark Mode.
+       ========================================================================== */
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #f4f5fa;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8f7fc;
+      --bg-subtle: #eeeaf8;
+      --bg-empty-cell: #faf9fd;
+      --bg-user-col: #ede6ff;
+      --bg-user-header: #e4daff;
+      --bg-user-empty-slot: #f6f2ff;
+      --bg-user-completed-slot: #ffffff;
+      --border-user-col: #8b72ff;
+      --border-user-slot: #9f88ff;
+      --bg-active-col: rgba(119, 97, 217, 0.14);
+      --bg-active-cell: #f2edff;
+      --bg-ondeck-cell: #fff9eb;
+
+      --text-primary: #1e1b2e;
+      --text-secondary: #4a445d;
+      --text-muted: #6e6882;
+      --text-pick-num: #5b5370;
+
+      --border-subtle: #e2ddf0;
+      --border-strong: #c8bfe0;
+      --border-empty: #d6cee8;
+      --border-active: #6246ea;
+      --border-ondeck: #d9822b;
+
+      --accent-purple: #6246ea;
+      --accent-purple-soft: #e6e0ff;
+      --accent-purple-text: #3f24b8;
+
+      --accent-amber: #b85d00;
+      --accent-amber-bg: #fff0d6;
+      --accent-amber-border: #e5a95c;
+
+      --accent-green: #18794e;
+      --accent-green-bg: #dff3e8;
+
+      --cost-pill-bg: #282338;
+      --cost-pill-text: #ffffff;
+
+      --shadow-card: 0 4px 16px rgba(30, 27, 46, 0.06);
+      --shadow-active: 0 0 0 3px rgba(98, 70, 234, 0.25), 0 8px 20px rgba(98, 70, 234, 0.18);
+      --snake-arrow: #7c7296;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0f0e14;
+      --bg-surface: #171520;
+      --bg-elevated: #201d2b;
+      --bg-subtle: #282338;
+      --bg-empty-cell: #14121c;
+      --bg-user-col: #211938;
+      --bg-user-header: #2a2048;
+      --bg-user-empty-slot: #291f45;
+      --bg-user-completed-slot: #2c2249;
+      --border-user-col: #7c63e8;
+      --border-user-slot: #6e56d1;
+      --bg-active-col: rgba(149, 128, 255, 0.18);
+      --bg-active-cell: #261e42;
+      --bg-ondeck-cell: #292116;
+
+      --text-primary: #f2f0fa;
+      --text-secondary: #c9c3dc;
+      --text-muted: #9890b0;
+      --text-pick-num: #a89fc2;
+
+      --border-subtle: #2d283e;
+      --border-strong: #433b5c;
+      --border-empty: #322c45;
+      --border-active: #a48fff;
+      --border-ondeck: #f2a950;
+
+      --accent-purple: #8b72ff;
+      --accent-purple-soft: #2e2452;
+      --accent-purple-text: #d6cbff;
+
+      --accent-amber: #f5b864;
+      --accent-amber: #f7b955;
+      --accent-amber-bg: #382914;
+      --accent-amber-border: #8a6128;
+
+      --accent-green: #5cd69c;
+      --accent-green-bg: #173326;
+
+      --cost-pill-bg: #ede9fa;
+      --cost-pill-text: #171520;
+
+      --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.35);
+      --shadow-active: 0 0 0 3px rgba(164, 143, 255, 0.32), 0 8px 24px rgba(0, 0, 0, 0.5);
+      --snake-arrow: #8a80a8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      padding: 20px 28px 48px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    h1, h2, h3, h4, strong {
+      font-family: 'Manrope', system-ui, sans-serif;
+    }
+
+    /* ==========================================================================
+       WIREFRAME TOOLBAR (THEME TOGGLE + PICK SIMULATOR)
+       ========================================================================== */
+    .wf-toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .wf-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wf-back {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-purple-text);
+      background: var(--accent-purple-soft);
+      padding: 6px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .wf-title-group h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .wf-title-group small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .wf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sim-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    .sim-control label {
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .sim-control input[type="range"] {
+      width: 140px;
+      accent-color: var(--accent-purple);
+      cursor: pointer;
+    }
+
+    .step-btn {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent-purple);
+    }
+
+    .theme-switch-group {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .theme-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .theme-btn.active {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       1. "ON THE CLOCK" LIVE TRACKER BANNER + UPCOMING PICK STREAM
+       ========================================================================== */
+    .clock-banner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-active);
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .clock-current {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 20px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .clock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-purple);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .clock-team-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+    }
+
+    .clock-details h2 {
+      margin: 4px 0 2px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .clock-details p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Upcoming Picks Stream ("On Deck" / "In the Hole") */
+    .upcoming-stream {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .stream-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .stream-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 7px 11px;
+      min-width: 148px;
+      flex-shrink: 0;
+    }
+
+    .stream-chip.is-you {
+      border-color: var(--border-active);
+      background: var(--bg-active-cell);
+    }
+
+    .stream-pick-code {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-purple-text);
+      background: var(--accent-purple-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .stream-chip-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stream-chip-info strong {
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stream-chip-info small {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .clock-timer {
+      text-align: right;
+      padding-left: 16px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .clock-timer span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .clock-timer strong {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-purple-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. FANTASY FOOTBALL SNAKE DRAFT BOARD GRID
+       Columns = Teams (1..6), Rows = Rounds (1..6)
+       ========================================================================== */
+    .board-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .board-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .board-header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .board-header-title h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .board-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--accent-purple-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .board-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-swatch.completed {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+    }
+
+    .legend-swatch.active {
+      background: var(--bg-active-cell);
+      border: 2px solid var(--border-active);
+    }
+
+    .legend-swatch.ondeck {
+      background: var(--bg-ondeck-cell);
+      border: 2px dashed var(--border-ondeck);
+    }
+
+    .legend-swatch.you {
+      background: var(--bg-user-col);
+      border: 2px solid var(--border-user-col);
+    }
+
+    .board-scroll-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--bg-page);
+    }
+
+    .draft-board-table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+
+    .draft-board-table th,
+    .draft-board-table td {
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .draft-board-table tr > *:last-child {
+      border-right: 0;
+    }
+
+    .draft-board-table tbody tr:last-child td,
+    .draft-board-table tbody tr:last-child th {
+      border-bottom: 0;
+    }
+
+    /* Sticky Round Column */
+    .round-col-header,
+    .round-row-header {
+      width: 78px;
+      min-width: 78px;
+      max-width: 78px;
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: var(--bg-elevated);
+      text-align: center;
+      vertical-align: middle;
+      padding: 10px 6px;
+      border-right: 2px solid var(--border-strong) !important;
+    }
+
+    .round-col-header {
+      z-index: 20;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .round-num {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .round-dir {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-purple-text);
+      background: var(--accent-purple-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Team Column Headers */
+    .team-col-header {
+      background: var(--bg-surface);
+      padding: 10px 10px 9px;
+      vertical-align: top;
+      text-align: left;
+      position: relative;
+      transition: background 0.15s;
+    }
+
+    .team-col-header.is-user {
+      background: var(--bg-user-header);
+      box-shadow:
+        inset 2px 0 0 var(--border-user-col),
+        inset -2px 0 0 var(--border-user-col),
+        inset 0 -2px 0 var(--border-user-col);
+    }
+
+    .team-col-header.is-active {
+      background: var(--bg-active-col);
+      box-shadow: inset 0 -3px 0 var(--border-active);
+    }
+
+    .team-col-header.is-user.is-active {
+      box-shadow:
+        inset 2px 0 0 var(--border-user-col),
+        inset -2px 0 0 var(--border-user-col),
+        inset 0 -3px 0 var(--border-active);
+    }
+
+    .team-color-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .team-header-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .team-mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+    }
+
+    .team-header-name {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .team-header-name strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-header-name small {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .role-tag {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .role-tag.you {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .role-tag.clock {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .team-budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .team-budget-track {
+      height: 4px;
+      border-radius: 3px;
+      background: var(--border-subtle);
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .team-budget-track > span {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       PICK CELLS (FILLED, ON THE CLOCK, ON DECK, FUTURE EMPTY)
+       ========================================================================== */
+    .pick-cell {
+      padding: 6px;
+      vertical-align: stretch;
+      height: 92px;
+      background: var(--bg-surface);
+      transition: background 0.15s;
+    }
+
+    .pick-cell.is-user-col {
+      background: var(--bg-user-col);
+      box-shadow:
+        inset 2px 0 0 var(--border-user-col),
+        inset -2px 0 0 var(--border-user-col);
+    }
+
+    .pick-cell.is-user-col .pick-slot.empty {
+      background: var(--bg-user-empty-slot);
+      border: 1px dashed var(--border-user-slot);
+    }
+
+    .pick-cell.is-user-col .pick-slot.completed {
+      background: var(--bg-user-completed-slot);
+      border-color: var(--border-user-slot);
+    }
+
+    .pick-slot {
+      height: 100%;
+      border-radius: 8px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    /* 1. COMPLETED PICK */
+    .pick-slot.completed {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-left-width: 4px;
+      cursor: pointer;
+    }
+
+    .pick-slot.completed:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-purple);
+    }
+
+    .pick-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .pick-coord {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-pick-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pick-cost-badge {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--cost-pill-bg);
+      color: var(--cost-pill-text);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pick-pokemon-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 3px 0;
+      min-width: 0;
+    }
+
+    .pick-sprite {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .pick-poke-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pick-poke-meta strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .pick-poke-type {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* 2. CURRENT PICK ("ON THE CLOCK") */
+    .pick-slot.active {
+      background: var(--bg-active-cell);
+      border: 2px solid var(--border-active);
+      box-shadow: var(--shadow-active);
+    }
+
+    .active-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: var(--accent-purple);
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .active-center {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .active-team-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .active-timer-pill {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-purple-text);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-active);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .active-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-purple-text);
+    }
+
+    /* 3. ON DECK PICK (NEXT UP) */
+    .pick-slot.ondeck {
+      background: var(--bg-ondeck-cell);
+      border: 2px dashed var(--border-ondeck);
+    }
+
+    .ondeck-tag {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-amber);
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .ondeck-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* 4. FUTURE EMPTY PICK */
+    .pick-slot.empty {
+      background: var(--bg-empty-cell);
+      border: 1px dashed var(--border-empty);
+    }
+
+    .snake-flow-arrow {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--snake-arrow);
+    }
+
+    .empty-center {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .your-turn-pill {
+      font-size: 9px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent-purple);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .empty-slot-hint {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       ANNOTATIONS / WIREFRAME CALLOUT CARDS
+       ========================================================================== */
+    .wf-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .wf-note-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+
+    .wf-note-card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wf-note-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 860px) {
+      .clock-banner {
+        grid-template-columns: 1fr;
+      }
+      .clock-current {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-subtle);
+        padding-right: 0;
+        padding-bottom: 12px;
+      }
+      .clock-timer {
+        border-left: 0;
+        padding-left: 0;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WIREFRAME INTERACTIVE BAR -->
+  <header class="wf-toolbar" aria-label="Wireframe interactive controls">
+    <div class="wf-title-group">
+      <a class="wf-back" href="index.html">← All Wireframes</a>
+      <div>
+        <h1>Fantasy Football Style Snake Draft Board — Interactive Wireframe</h1>
+        <small>Test the snake pick progression and verify high-contrast readability in Light &amp; Dark mode</small>
+      </div>
+    </div>
+
+    <div class="wf-controls">
+      <div class="sim-control">
+        <button type="button" class="step-btn" id="prevPickBtn" aria-label="Previous pick">◀ Prev</button>
+        <label for="pickSlider" id="sliderLabel">Pick #10 (R2 · 2.04)</label>
+        <input id="pickSlider" type="range" min="1" max="24" value="10" />
+        <button type="button" class="step-btn" id="nextPickBtn" aria-label="Next pick">Next ▶</button>
+      </div>
+
+      <div class="theme-switch-group" role="group" aria-label="Color theme mode">
+        <button type="button" class="theme-btn" id="lightBtn" onclick="setTheme('light')">☀️ Light Mode</button>
+        <button type="button" class="theme-btn active" id="darkBtn" onclick="setTheme('dark')">🌙 Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. LIVE "ON THE CLOCK" BANNER + UPCOMING PICKS STREAM -->
+  <section class="clock-banner" aria-label="On the clock status banner">
+    <div class="clock-current" id="clockCurrent"></div>
+    <div class="upcoming-stream" id="upcomingStream" aria-label="Upcoming picks"></div>
+    <div class="clock-timer">
+      <span>Pick Timer</span>
+      <strong id="clockTimer">01:14</strong>
+    </div>
+  </section>
+
+  <!-- 2. MAIN SNAKE DRAFT BOARD GRID -->
+  <section class="board-card" aria-label="Snake Draft Board Grid">
+    <div class="board-header-bar">
+      <div class="board-header-title">
+        <h3>Draft Board</h3>
+        <span class="board-pill" id="boardProgressPill">9 / 24 Picks Made · Round 2 of 4</span>
+      </div>
+      <div class="board-legend" aria-label="Cell state legend">
+        <span class="legend-item"><i class="legend-swatch completed"></i> Completed Pick</span>
+        <span class="legend-item"><i class="legend-swatch active"></i> On The Clock (Current)</span>
+        <span class="legend-item"><i class="legend-swatch ondeck"></i> On Deck (Next Pick)</span>
+        <span class="legend-item"><i class="legend-swatch you"></i> Your Team Column</span>
+      </div>
+    </div>
+
+    <div class="board-scroll-container">
+      <table class="draft-board-table" aria-label="Draft picks by round and team">
+        <thead id="boardThead"></thead>
+        <tbody id="boardTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="wf-notes-grid">
+      <div class="wf-note-card">
+        <h4>🧭 Easy Snake Tracking</h4>
+        <p>Odd rounds flow <strong>Left → Right (1 to 6)</strong> and even rounds reverse <strong>Right ← Left (6 to 1)</strong>. Every cell shows its exact <code>Round.Pick</code> (e.g. <code>2.04</code>), overall pick number (<code>#10</code>), and directional arrow.</p>
+      </div>
+      <div class="wf-note-card">
+        <h4>🎯 Instant "Whose Pick Is It?"</h4>
+        <p>The active cell glows with an <strong>ON THE CLOCK</strong> badge and live timer, the active team’s column header highlights at the top, and the <strong>On Deck</strong> dashed border shows who is up next.</p>
+      </div>
+      <div class="wf-note-card">
+        <h4>☀️/🌙 Light &amp; Dark Mode Ready</h4>
+        <p>Uses dedicated high-contrast surface, border, and badge tokens so empty slots, pick numbers, team colors, and point costs remain crisp and legible in both Light and Dark mode.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const TEAMS = [
+      { id: 1, pos: 1, name: "Cerulean Surge", initials: "CS", color: "#3b82f6", textColor: "#ffffff", budget: 100, isYou: false },
+      { id: 2, pos: 2, name: "Vermilion Volt", initials: "VV", color: "#eab308", textColor: "#171520", budget: 100, isYou: true },
+      { id: 3, pos: 3, name: "Celadon Bloom", initials: "CB", color: "#22c55e", textColor: "#171520", budget: 100, isYou: false },
+      { id: 4, pos: 4, name: "Saffron Psychics", initials: "SP", color: "#ec4899", textColor: "#ffffff", budget: 100, isYou: false },
+      { id: 5, pos: 5, name: "Fuchsia Ninjas", initials: "FN", color: "#a855f7", textColor: "#ffffff", budget: 100, isYou: false },
+      { id: 6, pos: 6, name: "Cinnabar Flare", initials: "CF", color: "#ef4444", textColor: "#ffffff", budget: 100, isYou: false },
+    ];
+
+    const MOCK_PICKS = [
+      { name: "Garchomp", cost: 19, types: "Dragon · Ground", icon: "🦈" },
+      { name: "Dragapult", cost: 19, types: "Dragon · Ghost", icon: "👻" },
+      { name: "Kingambit", cost: 18, types: "Dark · Steel", icon: "⚔️" },
+      { name: "Great Tusk", cost: 18, types: "Ground · Fighting", icon: "🦣" },
+      { name: "Gholdengo", cost: 18, types: "Steel · Ghost", icon: "🪙" },
+      { name: "Roaring Moon", cost: 17, types: "Dragon · Dark", icon: "🌙" },
+      { name: "Iron Valiant", cost: 17, types: "Fairy · Fighting", icon: "🤖" },
+      { name: "Heatran", cost: 16, types: "Fire · Steel", icon: "🌋" },
+      { name: "Toxapex", cost: 15, types: "Poison · Water", icon: "🪸" },
+      { name: "Corviknight", cost: 15, types: "Flying · Steel", icon: "🐦‍⬛" },
+      { name: "Gliscor", cost: 16, types: "Ground · Flying", icon: "🦇" },
+      { name: "Rotom-Wash", cost: 14, types: "Electric · Water", icon: "🫧" },
+      { name: "Volcarona", cost: 16, types: "Bug · Fire", icon: "🦋" },
+      { name: "Clefable", cost: 15, types: "Fairy", icon: "🧚" },
+      { name: "Ting-Lu", cost: 15, types: "Dark · Ground", icon: "🦌" },
+      { name: "Zapdos", cost: 16, types: "Electric · Flying", icon: "⚡" },
+      { name: "Ogerpon-Wellspring", cost: 17, types: "Grass · Water", icon: "🎭" },
+      { name: "Slowking-Galar", cost: 14, types: "Poison · Psychic", icon: "👑" },
+      { name: "Rillaboom", cost: 15, types: "Grass", icon: "🥁" },
+      { name: "excadrill", cost: 13, types: "Ground · Steel", icon: "🔩" },
+      { name: "Pelipper", cost: 11, types: "Water · Flying", icon: "🦤" },
+      { name: "Archaludon", cost: 14, types: "Steel · Dragon", icon: "🌉" },
+      { name: "Primarina", cost: 13, types: "Water · Fairy", icon: "🧜‍♀️" },
+      { name: "Weavile", cost: 14, types: "Dark · Ice", icon: "🐾" },
+    ];
+
+    const ROUNDS = 4;
+    const TEAM_COUNT = TEAMS.length;
+    const TOTAL_PICKS = ROUNDS * TEAM_COUNT;
+
+    function getPickMeta(roundIndex, colIndex) {
+      const isEvenRound = roundIndex % 2 === 1;
+      const pickInRound = isEvenRound ? (TEAM_COUNT - colIndex) : (colIndex + 1);
+      const overallPick = roundIndex * TEAM_COUNT + pickInRound;
+      const coord = `${roundIndex + 1}.${String(pickInRound).padStart(2, '0')}`;
+      // Flow arrow shows where the snake goes AFTER this pick
+      let flowArrow = isEvenRound ? '←' : '→';
+      if ((!isEvenRound && colIndex === TEAM_COUNT - 1) || (isEvenRound && colIndex === 0)) {
+        flowArrow = roundIndex === ROUNDS - 1 ? '🏁' : '↓ Turn';
+      }
+      return { overallPick, pickInRound, coord, flowArrow };
+    }
+
+    function getTeamForPick(overallPick) {
+      const roundIndex = Math.floor((overallPick - 1) / TEAM_COUNT);
+      const offset = (overallPick - 1) % TEAM_COUNT;
+      const colIndex = roundIndex % 2 === 0 ? offset : (TEAM_COUNT - 1 - offset);
+      return { team: TEAMS[colIndex], roundIndex, colIndex, pickInRound: offset + 1 };
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('lightBtn').classList.toggle('active', theme === 'light');
+      document.getElementById('darkBtn').classList.toggle('active', theme === 'dark');
+    }
+
+    function renderBoard(activePickNumber) {
+      const sliderLabel = document.getElementById('sliderLabel');
+      const activeMeta = getTeamForPick(activePickNumber);
+      const activeCoord = `${activeMeta.roundIndex + 1}.${String(activeMeta.pickInRound).padStart(2, '0')}`;
+      sliderLabel.textContent = `Pick #${activePickNumber} (R${activeMeta.roundIndex + 1} · ${activeCoord})`;
+
+      document.getElementById('boardProgressPill').textContent =
+        `${activePickNumber - 1} / ${TOTAL_PICKS} Picks Made · Round ${activeMeta.roundIndex + 1} of ${ROUNDS}`;
+
+      // Calculate points spent per team prior to activePickNumber
+      const pointsSpent = new Map(TEAMS.map(t => [t.id, 0]));
+      for (let p = 1; p < activePickNumber; p++) {
+        const { team } = getTeamForPick(p);
+        const mock = MOCK_PICKS[p - 1];
+        if (mock) {
+          pointsSpent.set(team.id, (pointsSpent.get(team.id) || 0) + mock.cost);
+        }
+      }
+
+      // 1. Render Top Clock Banner
+      const clockCurrent = document.getElementById('clockCurrent');
+      clockCurrent.innerHTML = `
+        <div class="clock-team-avatar" style="background:${activeMeta.team.color};color:${activeMeta.team.textColor}">
+          ${activeMeta.team.initials}
+        </div>
+        <div class="clock-details">
+          <span class="clock-badge">
+            <span class="pulse-dot"></span>
+            ${activeMeta.team.isYou ? 'YOUR TURN — ON THE CLOCK' : 'ON THE CLOCK'}
+          </span>
+          <h2>${activeMeta.team.name}</h2>
+          <p>Round ${activeMeta.roundIndex + 1} · Pick ${activeCoord} (#${activePickNumber} of ${TOTAL_PICKS})</p>
+        </div>
+      `;
+
+      // Render Upcoming Stream (next 4 picks)
+      const streamEl = document.getElementById('upcomingStream');
+      let streamHtml = `<span class="stream-label">Up Next:</span>`;
+      for (let nextP = activePickNumber + 1; nextP <= Math.min(TOTAL_PICKS, activePickNumber + 4); nextP++) {
+        const nextInfo = getTeamForPick(nextP);
+        const nextCoord = `${nextInfo.roundIndex + 1}.${String(nextInfo.pickInRound).padStart(2, '0')}`;
+        const label = nextP === activePickNumber + 1 ? 'On Deck' : `In ${nextP - activePickNumber} picks`;
+        streamHtml += `
+          <div class="stream-chip ${nextInfo.team.isYou ? 'is-you' : ''}">
+            <span class="stream-pick-code">${nextCoord}</span>
+            <div class="stream-chip-info">
+              <strong>${nextInfo.team.name} ${nextInfo.team.isYou ? '(You)' : ''}</strong>
+              <small>${label} · #${nextP}</small>
+            </div>
+          </div>
+        `;
+      }
+      streamEl.innerHTML = streamHtml;
+
+      // 2. Render Table Header (Team Columns)
+      const thead = document.getElementById('boardThead');
+      let headHtml = `<tr><th class="round-col-header">Round<br/>Snake</th>`;
+      TEAMS.forEach((team) => {
+        const spent = pointsSpent.get(team.id) || 0;
+        const remaining = team.budget - spent;
+        const pct = Math.max(0, Math.round((remaining / team.budget) * 100));
+        const isCurrentTeam = team.id === activeMeta.team.id;
+        headHtml += `
+          <th class="team-col-header ${team.isYou ? 'is-user' : ''} ${isCurrentTeam ? 'is-active' : ''}">
+            <div class="team-color-bar" style="background:${team.color}"></div>
+            <div class="team-header-top">
+              <span class="team-mini-avatar" style="background:${team.color};color:${team.textColor}">${team.initials}</span>
+              <div class="team-header-name">
+                <strong>${team.name}</strong>
+                <small>Slot #0${team.pos}</small>
+              </div>
+              ${isCurrentTeam
+                ? `<span class="role-tag clock">On Clock</span>`
+                : team.isYou
+                  ? `<span class="role-tag you">You</span>`
+                  : ''}
+            </div>
+            <div class="team-budget-row">
+              <span>Pts Left</span>
+              <strong>${remaining} / ${team.budget}</strong>
+            </div>
+            <div class="team-budget-track">
+              <span style="width:${pct}%;background:${team.color}"></span>
+            </div>
+          </th>
+        `;
+      });
+      headHtml += `</tr>`;
+      thead.innerHTML = headHtml;
+
+      // 3. Render Table Body (Rounds x Teams)
+      const tbody = document.getElementById('boardTbody');
+      let bodyHtml = '';
+      for (let r = 0; r < ROUNDS; r++) {
+        const isEven = r % 2 === 1;
+        bodyHtml += `
+          <tr>
+            <th class="round-row-header">
+              <span class="round-num">R${r + 1}</span>
+              <span class="round-dir" title="${isEven ? 'Even round: picks go Right to Left' : 'Odd round: picks go Left to Right'}">
+                ${isEven ? '← R-L' : '→ L-R'}
+              </span>
+            </th>
+        `;
+
+        for (let c = 0; c < TEAM_COUNT; c++) {
+          const team = TEAMS[c];
+          const { overallPick, coord, flowArrow } = getPickMeta(r, c);
+          let cellInner = '';
+
+          if (overallPick < activePickNumber) {
+            // Completed Pick
+            const poke = MOCK_PICKS[overallPick - 1];
+            cellInner = `
+              <div class="pick-slot completed" style="border-left-color:${team.color}" title="Pick ${coord} (#${overallPick}) — ${poke.name} (${poke.cost} pts)">
+                <div class="pick-slot-top">
+                  <span class="pick-coord">${coord} · #${overallPick}</span>
+                  <span class="pick-cost-badge">${poke.cost} pts</span>
+                </div>
+                <div class="pick-pokemon-row">
+                  <span class="pick-sprite" aria-hidden="true">${poke.icon}</span>
+                  <div class="pick-poke-meta">
+                    <strong>${poke.name}</strong>
+                    <span class="pick-poke-type">${poke.types}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (overallPick === activePickNumber) {
+            // Current Active Pick ("On the Clock")
+            cellInner = `
+              <div class="pick-slot active" aria-current="step">
+                <div class="pick-slot-top">
+                  <span class="pick-coord">${coord} · #${overallPick}</span>
+                  <span class="active-tag"><span class="pulse-dot"></span>On Clock</span>
+                </div>
+                <div class="active-center">
+                  <span class="active-team-label">${team.isYou ? 'Your Pick!' : team.name}</span>
+                  <span class="active-timer-pill">01:14</span>
+                </div>
+                <div class="active-sub">Snake ${flowArrow}</div>
+              </div>
+            `;
+          } else if (overallPick === activePickNumber + 1) {
+            // On Deck Pick
+            cellInner = `
+              <div class="pick-slot ondeck">
+                <div class="pick-slot-top">
+                  <span class="pick-coord">${coord} · #${overallPick}</span>
+                  <span class="ondeck-tag">On Deck</span>
+                </div>
+                <div class="ondeck-label">${team.isYou ? '★ You’re Up Next!' : `Next: ${team.name}`}</div>
+                <div class="empty-center">
+                  <span class="empty-slot-hint">In 1 pick</span>
+                  <span class="snake-flow-arrow">${flowArrow}</span>
+                </div>
+              </div>
+            `;
+          } else {
+            // Future Empty Pick
+            const turnsAway = overallPick - activePickNumber;
+            cellInner = `
+              <div class="pick-slot empty">
+                <div class="pick-slot-top">
+                  <span class="pick-coord">${coord} · #${overallPick}</span>
+                  <span class="snake-flow-arrow">${flowArrow}</span>
+                </div>
+                <div class="empty-center">
+                  ${team.isYou
+                    ? `<span class="your-turn-pill">★ Your pick · in ${turnsAway}</span>`
+                    : `<span class="empty-slot-hint">In ${turnsAway} picks</span>`}
+                </div>
+              </div>
+            `;
+          }
+
+          bodyHtml += `<td class="pick-cell ${team.isYou ? 'is-user-col' : ''}">${cellInner}</td>`;
+        }
+
+        bodyHtml += `</tr>`;
+      }
+      tbody.innerHTML = bodyHtml;
+    }
+
+    const pickSlider = document.getElementById('pickSlider');
+    pickSlider.addEventListener('input', (e) => renderBoard(Number(e.target.value)));
+
+    document.getElementById('prevPickBtn').addEventListener('click', () => {
+      const nextVal = Math.max(1, Number(pickSlider.value) - 1);
+      pickSlider.value = String(nextVal);
+      renderBoard(nextVal);
+    });
+
+    document.getElementById('nextPickBtn').addEventListener('click', () => {
+      const nextVal = Math.min(TOTAL_PICKS, Number(pickSlider.value) + 1);
+      pickSlider.value = String(nextVal);
+      renderBoard(nextVal);
+    });
+
+    renderBoard(10);
+  </script>
+</body>
+</html>

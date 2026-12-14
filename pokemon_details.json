@@ -1,5 +1,6 @@
 {
  "source": "https://play.pokemonshowdown.com/data/pokedex.json",
+ "usage_source": "https://www.smogon.com/stats/2026-11/chaos/gen9championsvgc2026regmc-1500.json",
  "moves": [
   {
    "name": "Accelerock",
@@ -1608,7 +1609,7 @@
    "type": "Ice",
    "category": "Special",
    "power": 60,
-   "accuracy": 90,
+   "accuracy": 100,
    "pp": 12,
    "description": "Always results in a critical hit."
   },
@@ -2463,7 +2464,7 @@
    "type": "Steel",
    "category": "Status",
    "power": null,
-   "accuracy": 85,
+   "accuracy": 100,
    "pp": 20,
    "description": "Lowers the target's Sp. Def by 2."
   },
@@ -3228,7 +3229,7 @@
    "type": "Rock",
    "category": "Physical",
    "power": 75,
-   "accuracy": 90,
+   "accuracy": 95,
    "pp": 12,
    "description": "30% chance to make the foe(s) flinch."
   },
@@ -3363,7 +3364,7 @@
    "type": "Normal",
    "category": "Status",
    "power": null,
-   "accuracy": 85,
+   "accuracy": 100,
    "pp": 20,
    "description": "Lowers the target's Defense by 2."
   },
@@ -3786,7 +3787,7 @@
    "type": "Steel",
    "category": "Physical",
    "power": 70,
-   "accuracy": 90,
+   "accuracy": 100,
    "pp": 20,
    "description": "10% chance to raise the user's Defense by 1."
   },
@@ -4694,7 +4695,28 @@
     "Venoshock",
     "Weather Ball",
     "Worry Seed"
-   ]
+   ],
+   "default_set": {
+    "species": "Venusaur",
+    "mega": null,
+    "ability": "Chlorophyll",
+    "item": "Focus Sash",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Sludge Bomb",
+     "Protect",
+     "Sleep Powder",
+     "Leaf Storm"
+    ]
+   }
   },
   {
    "dex": 6,
@@ -4834,7 +4856,28 @@
     "Thunder Punch",
     "Weather Ball",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Charizard-Mega-Y",
+    "mega": "Mega Charizard Y",
+    "ability": "Drought",
+    "item": "Charizardite Y",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Heat Wave",
+     "Weather Ball",
+     "Solar Beam"
+    ]
+   }
   },
   {
    "dex": 9,
@@ -4951,7 +4994,28 @@
     "Whirlpool",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Blastoise-Mega",
+    "mega": "Mega Blastoise",
+    "ability": "Mega Launcher",
+    "item": "Blastoisinite",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Water Spout",
+     "Protect",
+     "Shell Smash",
+     "Dark Pulse"
+    ]
+   }
   },
   {
    "dex": 15,
@@ -5032,6 +5096,7 @@
     "Pounce",
     "Protect",
     "Rest",
+    "Roost",
     "Round",
     "Screech",
     "Skitter Smack",
@@ -5050,7 +5115,28 @@
     "U-turn",
     "Venoshock",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Beedrill-Mega",
+    "mega": "Mega Beedrill",
+    "ability": "Adaptability",
+    "item": "Beedrillite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Poison Jab",
+     "Protect",
+     "U-turn",
+     "String Shot"
+    ]
+   }
   },
   {
    "dex": 18,
@@ -5128,7 +5214,28 @@
     "U-turn",
     "Uproar",
     "Whirlwind"
-   ]
+   ],
+   "default_set": {
+    "species": "Pidgeot-Mega",
+    "mega": "Mega Pidgeot",
+    "ability": "No Guard",
+    "item": "Pidgeotite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Hurricane",
+     "Protect",
+     "Heat Wave",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 24,
@@ -5222,7 +5329,28 @@
     "Trailblaze",
     "Venoshock",
     "Wrap"
-   ]
+   ],
+   "default_set": {
+    "species": "Arbok",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Leftovers",
+    "nature": "Impish",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 21,
+     "spa": 0,
+     "spd": 13,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Gunk Shot",
+     "Glare",
+     "Knock Off"
+    ]
+   }
   },
   {
    "dex": 25,
@@ -5305,7 +5433,28 @@
     "Wild Charge",
     "Wish",
     "Zap Cannon"
-   ]
+   ],
+   "default_set": {
+    "species": "Pikachu",
+    "mega": null,
+    "ability": "Lightning Rod",
+    "item": "Light Ball",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 0,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Nuzzle",
+     "Protect",
+     "Helping Hand"
+    ]
+   }
   },
   {
    "dex": 26,
@@ -5435,7 +5584,28 @@
     "Wild Charge",
     "Wish",
     "Zap Cannon"
-   ]
+   ],
+   "default_set": {
+    "species": "Raichu-Mega-Y",
+    "mega": "Mega Raichu Y",
+    "ability": "No Guard",
+    "item": "Raichunite Y",
+    "nature": "Timid",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 11,
+     "spa": 0,
+     "spd": 0,
+     "spe": 23
+    },
+    "moves": [
+     "Zap Cannon",
+     "Focus Blast",
+     "Protect",
+     "Fake Out"
+    ]
+   }
   },
   {
    "dex": 26,
@@ -5533,7 +5703,28 @@
     "Wild Charge",
     "Wish",
     "Zap Cannon"
-   ]
+   ],
+   "default_set": {
+    "species": "Raichu-Alola",
+    "mega": null,
+    "ability": "Surge Surfer",
+    "item": "Life Orb",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Rising Voltage",
+     "Protect",
+     "Expanding Force",
+     "Fake Out"
+    ]
+   }
   },
   {
    "dex": 36,
@@ -5670,7 +5861,28 @@
     "Wish",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Clefable",
+    "mega": null,
+    "ability": "Unaware",
+    "item": "Sitrus Berry",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Follow Me",
+     "Moonblast",
+     "Protect",
+     "Helping Hand"
+    ]
+   }
   },
   {
    "dex": 38,
@@ -5760,7 +5972,28 @@
     "Weather Ball",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Ninetales",
+    "mega": null,
+    "ability": "Drought",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Heat Wave",
+     "Protect",
+     "Solar Beam",
+     "Overheat"
+    ]
+   }
   },
   {
    "dex": 38,
@@ -5848,7 +6081,28 @@
     "Weather Ball",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Ninetales-Alola",
+    "mega": null,
+    "ability": "Snow Warning",
+    "item": "Light Clay",
+    "nature": "Timid",
+    "sps": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Blizzard",
+     "Aurora Veil",
+     "Protect",
+     "Freeze-Dry"
+    ]
+   }
   },
   {
    "dex": 40,
@@ -5971,7 +6225,28 @@
     "Wild Charge",
     "Wish",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Wigglytuff",
+    "mega": null,
+    "ability": "Competitive",
+    "item": "Life Orb",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Moonblast",
+     "Dazzling Gleam",
+     "Flamethrower"
+    ]
+   }
   },
   {
    "dex": 45,
@@ -6049,7 +6324,28 @@
     "Trailblaze",
     "Venoshock",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Vileplume",
+    "mega": null,
+    "ability": "Chlorophyll",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "After You",
+     "Sludge Bomb",
+     "Sleep Powder",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 53,
@@ -6139,7 +6435,28 @@
     "U-turn",
     "Uproar",
     "Water Pulse"
-   ]
+   ],
+   "default_set": {
+    "species": "Persian",
+    "mega": null,
+    "ability": "Technician",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Protect",
+     "Icy Wind",
+     "Round"
+    ]
+   }
   },
   {
    "dex": 53,
@@ -6236,7 +6553,28 @@
     "U-turn",
     "Uproar",
     "Water Pulse"
-   ]
+   ],
+   "default_set": {
+    "species": "Persian-Alola",
+    "mega": null,
+    "ability": "Fur Coat",
+    "item": "Sitrus Berry",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Parting Shot",
+     "Snarl",
+     "Foul Play"
+    ]
+   }
   },
   {
    "dex": 59,
@@ -6317,7 +6655,28 @@
     "Thunder Fang",
     "Wild Charge",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Arcanine",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Sitrus Berry",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 31,
+     "atk": 3,
+     "def": 3,
+     "spa": 0,
+     "spd": 29,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Flare Blitz",
+     "Snarl",
+     "Will-O-Wisp"
+    ]
+   }
   },
   {
    "dex": 59,
@@ -6406,7 +6765,28 @@
     "Thunder Fang",
     "Wild Charge",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Arcanine-Hisui",
+    "mega": null,
+    "ability": "Rock Head",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Flare Blitz",
+     "Protect",
+     "Head Smash",
+     "Extreme Speed"
+    ]
+   }
   },
   {
    "dex": 65,
@@ -6483,6 +6863,7 @@
     "Nasty Plot",
     "Power Swap",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Psychic Terrain",
     "Psycho Cut",
@@ -6511,7 +6892,28 @@
     "Trick Room",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Alakazam-Mega",
+    "mega": "Mega Alakazam",
+    "ability": "Trace",
+    "item": "Alakazite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Expanding Force",
+     "Protect",
+     "Focus Blast",
+     "Speed Swap"
+    ]
+   }
   },
   {
    "dex": 68,
@@ -6601,7 +7003,28 @@
     "Thunder Punch",
     "Tickle",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Machamp",
+    "mega": null,
+    "ability": "No Guard",
+    "item": "Scope Lens",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Wide Guard",
+     "Dynamic Punch",
+     "Stone Edge",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 71,
@@ -6706,7 +7129,28 @@
     "Weather Ball",
     "Worry Seed",
     "Wrap"
-   ]
+   ],
+   "default_set": {
+    "species": "Victreebel-Mega",
+    "mega": "Mega Victreebel",
+    "ability": "Innards Out",
+    "item": "Victreebelite",
+    "nature": "Rash",
+    "sps": {
+     "hp": 30,
+     "atk": 0,
+     "def": 0,
+     "spa": 17,
+     "spd": 0,
+     "spe": 19
+    },
+    "moves": [
+     "Sludge Bomb",
+     "Giga Drain",
+     "Protect",
+     "Strength Sap"
+    ]
+   }
   },
   {
    "dex": 80,
@@ -6831,7 +7275,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Slowbro-Mega",
+    "mega": "Mega Slowbro",
+    "ability": "Shell Armor",
+    "item": "Slowbronite",
+    "nature": "Sassy",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Slack Off",
+     "Expanding Force",
+     "Scald"
+    ]
+   }
   },
   {
    "dex": 80,
@@ -6948,7 +7413,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Slowbro-Galar",
+    "mega": null,
+    "ability": "Quick Draw",
+    "item": "Sitrus Berry",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Shell Side Arm",
+     "Expanding Force",
+     "Protect",
+     "Trick Room"
+    ]
+   }
   },
   {
    "dex": 83,
@@ -7023,7 +7509,8 @@
     "Trailblaze",
     "U-turn",
     "Uproar"
-   ]
+   ],
+   "default_set": null
   },
   {
    "dex": 94,
@@ -7145,7 +7632,28 @@
     "Venoshock",
     "Will-O-Wisp",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Gengar-Mega",
+    "mega": "Mega Gengar",
+    "ability": "Shadow Tag",
+    "item": "Gengarite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Shadow Ball",
+     "Protect",
+     "Sludge Bomb",
+     "Perish Song"
+    ]
+   }
   },
   {
    "dex": 115,
@@ -7257,7 +7765,28 @@
     "Thunderbolt",
     "Uproar",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Kangaskhan",
+    "mega": null,
+    "ability": "Scrappy",
+    "item": "Silk Scarf",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Fake Out",
+     "Last Resort",
+     "Double-Edge",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 121,
@@ -7338,6 +7867,7 @@
     "Minimize",
     "Power Gem",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Psycho Cut",
     "Psyshock",
@@ -7366,7 +7896,28 @@
     "Whirlpool",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Starmie-Mega",
+    "mega": "Mega Starmie",
+    "ability": "Huge Power",
+    "item": "Starminite",
+    "nature": "Hasty",
+    "sps": {
+     "hp": 0,
+     "atk": 32,
+     "def": 0,
+     "spa": 16,
+     "spd": 0,
+     "spe": 18
+    },
+    "moves": [
+     "Liquidation",
+     "Protect",
+     "Expanding Force",
+     "Ice Beam"
+    ]
+   }
   },
   {
    "dex": 122,
@@ -7433,6 +7984,7 @@
     "Power Split",
     "Power Swap",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Psychic Terrain",
     "Psyshock",
@@ -7468,7 +8020,28 @@
     "Wide Guard",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Mr. Mime",
+    "mega": null,
+    "ability": "Soundproof",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 0,
+     "atk": 0,
+     "def": 17,
+     "spa": 17,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Wide Guard",
+     "Fake Out",
+     "Dazzling Gleam",
+     "Expanding Force"
+    ]
+   }
   },
   {
    "dex": 127,
@@ -7568,7 +8141,28 @@
     "Thrash",
     "Throat Chop",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Pinsir-Mega",
+    "mega": "Mega Pinsir",
+    "ability": "Aerilate",
+    "item": "Pinsirite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Body Slam",
+     "Feint",
+     "Protect",
+     "Close Combat"
+    ]
+   }
   },
   {
    "dex": 128,
@@ -7649,7 +8243,28 @@
     "Whirlpool",
     "Wild Charge",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Tauros",
+    "mega": null,
+    "ability": "Sheer Force",
+    "item": "Life Orb",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Rock Slide",
+     "Close Combat",
+     "Body Slam"
+    ]
+   }
   },
   {
    "dex": 128,
@@ -7726,7 +8341,28 @@
     "Whirlpool",
     "Wild Charge",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Tauros-Paldea-Aqua",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Life Orb",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Protect",
+     "Aqua Jet",
+     "Raging Bull"
+    ]
+   }
   },
   {
    "dex": 128,
@@ -7804,7 +8440,28 @@
     "Wild Charge",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Tauros-Paldea-Blaze",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Life Orb",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Protect",
+     "Raging Bull",
+     "Rock Slide"
+    ]
+   }
   },
   {
    "dex": 128,
@@ -7876,7 +8533,8 @@
     "Uproar",
     "Wild Charge",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": null
   },
   {
    "dex": 130,
@@ -7989,7 +8647,28 @@
     "Water Pulse",
     "Waterfall",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Gyarados-Mega",
+    "mega": "Mega Gyarados",
+    "ability": "Mold Breaker",
+    "item": "Gyaradosite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Waterfall",
+     "Protect",
+     "Dragon Dance",
+     "Crunch"
+    ]
+   }
   },
   {
    "dex": 132,
@@ -8013,7 +8692,25 @@
    "megas": [],
    "moves": [
     "Transform"
-   ]
+   ],
+   "default_set": {
+    "species": "Ditto",
+    "mega": null,
+    "ability": "Imposter",
+    "item": "Choice Scarf",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Transform"
+    ]
+   }
   },
   {
    "dex": 134,
@@ -8073,6 +8770,7 @@
     "Liquidation",
     "Mud-Slap",
     "Muddy Water",
+    "Play Rough",
     "Protect",
     "Quick Attack",
     "Rain Dance",
@@ -8095,7 +8793,28 @@
     "Whirlpool",
     "Wish",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Vaporeon",
+    "mega": null,
+    "ability": "Water Absorb",
+    "item": "Leftovers",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Scald",
+     "Protect",
+     "Calm Mind",
+     "Ice Beam"
+    ]
+   }
   },
   {
    "dex": 135,
@@ -8153,6 +8872,7 @@
     "Metal Sound",
     "Mud-Slap",
     "Pin Missile",
+    "Play Rough",
     "Protect",
     "Quick Attack",
     "Rain Dance",
@@ -8177,7 +8897,28 @@
     "Wild Charge",
     "Wish",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Jolteon",
+    "mega": null,
+    "ability": "Volt Absorb",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Electroweb",
+     "Thunderbolt",
+     "Volt Switch",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 136,
@@ -8235,6 +8976,7 @@
     "Lava Plume",
     "Mud-Slap",
     "Overheat",
+    "Play Rough",
     "Protect",
     "Quick Attack",
     "Rain Dance",
@@ -8257,7 +8999,28 @@
     "Will-O-Wisp",
     "Wish",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Flareon",
+    "mega": null,
+    "ability": "Flash Fire",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 27,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 6
+    },
+    "moves": [
+     "Flare Blitz",
+     "Superpower",
+     "Detect",
+     "Quick Attack"
+    ]
+   }
   },
   {
    "dex": 142,
@@ -8362,7 +9125,28 @@
     "Thunder Fang",
     "Whirlwind",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Aerodactyl",
+    "mega": null,
+    "ability": "Unnerve",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Rock Slide",
+     "Tailwind",
+     "Dual Wingbeat",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 143,
@@ -8469,7 +9253,28 @@
     "Wild Charge",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Snorlax",
+    "mega": null,
+    "ability": "Thick Fat",
+    "item": "Leftovers",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 21,
+     "atk": 0,
+     "def": 30,
+     "spa": 0,
+     "spd": 15,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Fissure",
+     "Yawn",
+     "Double-Edge"
+    ]
+   }
   },
   {
    "dex": 149,
@@ -8598,7 +9403,28 @@
     "Weather Ball",
     "Whirlwind",
     "Wrap"
-   ]
+   ],
+   "default_set": {
+    "species": "Dragonite-Mega",
+    "mega": "Mega Dragonite",
+    "ability": "Multiscale",
+    "item": "Dragoninite",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Dragon Pulse",
+     "Tailwind",
+     "Heat Wave"
+    ]
+   }
   },
   {
    "dex": 154,
@@ -8704,7 +9530,28 @@
     "Trailblaze",
     "Weather Ball",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Meganium-Mega",
+    "mega": "Mega Meganium",
+    "ability": "Mega Sol",
+    "item": "Meganiumite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Solar Beam",
+     "Weather Ball",
+     "Dazzling Gleam",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 157,
@@ -8790,7 +9637,28 @@
     "Wild Charge",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Typhlosion",
+    "mega": null,
+    "ability": "Flash Fire",
+    "item": "Choice Scarf",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Eruption",
+     "Heat Wave",
+     "Scorching Sands",
+     "Overheat"
+    ]
+   }
   },
   {
    "dex": 157,
@@ -8880,7 +9748,28 @@
     "Wild Charge",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Typhlosion-Hisui",
+    "mega": null,
+    "ability": "Frisk",
+    "item": "Choice Scarf",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Eruption",
+     "Shadow Ball",
+     "Heat Wave",
+     "Overheat"
+    ]
+   }
   },
   {
    "dex": 160,
@@ -9008,7 +9897,28 @@
     "Water Pulse",
     "Waterfall",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Feraligatr-Mega",
+    "mega": "Mega Feraligatr",
+    "ability": "Dragonize",
+    "item": "Feraligite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 2
+    },
+    "moves": [
+     "Protect",
+     "Liquidation",
+     "Dragon Dance",
+     "Double-Edge"
+    ]
+   }
   },
   {
    "dex": 168,
@@ -9097,7 +10007,28 @@
     "Trailblaze",
     "Venoshock",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Ariados",
+    "mega": null,
+    "ability": "Insomnia",
+    "item": "Sitrus Berry",
+    "nature": "Bold",
+    "sps": {
+     "hp": 31,
+     "atk": 0,
+     "def": 20,
+     "spa": 0,
+     "spd": 15,
+     "spe": 0
+    },
+    "moves": [
+     "Rage Powder",
+     "Protect",
+     "String Shot",
+     "Toxic"
+    ]
+   }
   },
   {
    "dex": 181,
@@ -9209,7 +10140,28 @@
     "Volt Switch",
     "Wild Charge",
     "Zap Cannon"
-   ]
+   ],
+   "default_set": {
+    "species": "Ampharos-Mega",
+    "mega": "Mega Ampharos",
+    "ability": "Mold Breaker",
+    "item": "Ampharosite",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dragon Pulse",
+     "Protect",
+     "Thunderbolt",
+     "Parabolic Charge"
+    ]
+   }
   },
   {
    "dex": 184,
@@ -9300,7 +10252,28 @@
     "Water Pulse",
     "Waterfall",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Azumarill",
+    "mega": null,
+    "ability": "Huge Power",
+    "item": "Sitrus Berry",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 31,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 3,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Aqua Jet",
+     "Play Rough",
+     "Belly Drum"
+    ]
+   }
   },
   {
    "dex": 186,
@@ -9380,7 +10353,28 @@
     "Waterfall",
     "Weather Ball",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Politoed",
+    "mega": null,
+    "ability": "Drizzle",
+    "item": "Sitrus Berry",
+    "nature": "Calm",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 2,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Weather Ball",
+     "Ice Beam",
+     "Muddy Water"
+    ]
+   }
   },
   {
    "dex": 196,
@@ -9438,6 +10432,7 @@
     "Magic Room",
     "Morning Sun",
     "Mud-Slap",
+    "Play Rough",
     "Power Gem",
     "Power Swap",
     "Protect",
@@ -9470,7 +10465,28 @@
     "Wish",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Espeon",
+    "mega": null,
+    "ability": "Magic Bounce",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Expanding Force",
+     "Power Gem",
+     "Protect",
+     "Psychic"
+    ]
+   }
   },
   {
    "dex": 197,
@@ -9528,6 +10544,7 @@
     "Moonlight",
     "Mud-Slap",
     "Payback",
+    "Play Rough",
     "Protect",
     "Psych Up",
     "Psychic",
@@ -9559,8 +10576,30 @@
     "Trailblaze",
     "Weather Ball",
     "Wish",
+    "Wonder Room",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Umbreon",
+    "mega": null,
+    "ability": "Inner Focus",
+    "item": "Leftovers",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 20,
+     "spa": 0,
+     "spd": 14,
+     "spe": 0
+    },
+    "moves": [
+     "Foul Play",
+     "Snarl",
+     "Yawn",
+     "Moonlight"
+    ]
+   }
   },
   {
    "dex": 199,
@@ -9670,7 +10709,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Slowking",
+    "mega": null,
+    "ability": "Regenerator",
+    "item": "Life Orb",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 29,
+     "atk": 0,
+     "def": 5,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Scald",
+     "Expanding Force",
+     "Flamethrower"
+    ]
+   }
   },
   {
    "dex": 199,
@@ -9790,7 +10850,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Slowking-Galar",
+    "mega": null,
+    "ability": "Regenerator",
+    "item": "Sitrus Berry",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Sludge Bomb",
+     "Chilly Reception",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 205,
@@ -9883,7 +10964,28 @@
     "Venoshock",
     "Volt Switch",
     "Zap Cannon"
-   ]
+   ],
+   "default_set": {
+    "species": "Forretress",
+    "mega": null,
+    "ability": "Sturdy",
+    "item": "Rocky Helmet",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 32,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Body Press",
+     "Gyro Ball",
+     "Curse",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 208,
@@ -9996,7 +11098,28 @@
     "Taunt",
     "Thunder Fang",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Steelix-Mega",
+    "mega": "Mega Steelix",
+    "ability": "Sand Force",
+    "item": "Steelixite",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Heavy Slam",
+     "High Horsepower",
+     "Protect",
+     "Wide Guard"
+    ]
+   }
   },
   {
    "dex": 211,
@@ -10085,7 +11208,28 @@
     "Water Pulse",
     "Waterfall",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Qwilfish",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Life Orb",
+    "nature": "Impish",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 6,
+     "spa": 0,
+     "spd": 28,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Liquidation",
+     "Flip Turn",
+     "Poison Jab"
+    ]
+   }
   },
   {
    "dex": 212,
@@ -10197,7 +11341,28 @@
     "U-turn",
     "Vacuum Wave",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Scizor-Mega",
+    "mega": "Mega Scizor",
+    "ability": "Technician",
+    "item": "Scizorite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Bullet Punch",
+     "Protect",
+     "Bug Bite",
+     "Swords Dance"
+    ]
+   }
   },
   {
    "dex": 214,
@@ -10310,7 +11475,28 @@
     "Trailblaze",
     "Upper Hand",
     "Vacuum Wave"
-   ]
+   ],
+   "default_set": {
+    "species": "Heracross-Mega",
+    "mega": "Mega Heracross",
+    "ability": "Skill Link",
+    "item": "Heracronite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Rock Blast",
+     "Detect",
+     "Bullet Seed"
+    ]
+   }
   },
   {
    "dex": 227,
@@ -10409,7 +11595,28 @@
     "Thief",
     "Whirlwind",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Skarmory-Mega",
+    "mega": "Mega Skarmory",
+    "ability": "Stalwart",
+    "item": "Skarmorite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Iron Head",
+     "Protect",
+     "Brave Bird",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 229,
@@ -10523,7 +11730,28 @@
     "Trailblaze",
     "Uproar",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Houndoom-Mega",
+    "mega": "Mega Houndoom",
+    "ability": "Solar Power",
+    "item": "Houndoominite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Heat Wave",
+     "Protect",
+     "Dark Pulse",
+     "Solar Beam"
+    ]
+   }
   },
   {
    "dex": 248,
@@ -10661,7 +11889,28 @@
     "Thunder Wave",
     "Thunderbolt",
     "Uproar"
-   ]
+   ],
+   "default_set": {
+    "species": "Tyranitar-Mega",
+    "mega": "Mega Tyranitar",
+    "ability": "Sand Stream",
+    "item": "Tyranitarite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 18,
+     "atk": 16,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Rock Slide",
+     "Protect",
+     "Knock Off",
+     "Dragon Dance"
+    ]
+   }
   },
   {
    "dex": 254,
@@ -10784,7 +12033,28 @@
     "Vacuum Wave",
     "Worry Seed",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Sceptile-Mega",
+    "mega": "Mega Sceptile",
+    "ability": "Lightning Rod",
+    "item": "Sceptilite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Dragon Pulse",
+     "Earth Power",
+     "Energy Ball",
+     "Detect"
+    ]
+   }
   },
   {
    "dex": 257,
@@ -10909,7 +12179,28 @@
     "Uproar",
     "Vacuum Wave",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Blaziken-Mega",
+    "mega": "Mega Blaziken",
+    "ability": "Speed Boost",
+    "item": "Blazikenite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Flare Blitz",
+     "Rock Slide",
+     "Detect"
+    ]
+   }
   },
   {
    "dex": 260,
@@ -11032,7 +12323,28 @@
     "Whirlpool",
     "Wide Guard",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Swampert-Mega",
+    "mega": "Mega Swampert",
+    "ability": "Swift Swim",
+    "item": "Swampertite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Wave Crash",
+     "Ice Punch",
+     "Earthquake"
+    ]
+   }
   },
   {
    "dex": 279,
@@ -11110,7 +12422,28 @@
     "Weather Ball",
     "Whirlpool",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Pelipper",
+    "mega": null,
+    "ability": "Drizzle",
+    "item": "Focus Sash",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Hurricane",
+     "Weather Ball",
+     "Wide Guard",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 282,
@@ -11237,7 +12570,28 @@
     "Wish",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Gardevoir-Mega",
+    "mega": "Mega Gardevoir",
+    "ability": "Pixilate",
+    "item": "Gardevoirite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Hyper Voice",
+     "Protect",
+     "Expanding Force",
+     "Trick Room"
+    ]
+   }
   },
   {
    "dex": 302,
@@ -11372,7 +12726,28 @@
     "Wonder Room",
     "X-Scissor",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Sableye",
+    "mega": null,
+    "ability": "Prankster",
+    "item": "Light Clay",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Encore",
+     "Light Screen",
+     "Reflect",
+     "Foul Play"
+    ]
+   }
   },
   {
    "dex": 303,
@@ -11461,6 +12836,7 @@
     "Play Rough",
     "Poison Fang",
     "Protect",
+    "Psych Up",
     "Psychic Fangs",
     "Rain Dance",
     "Rest",
@@ -11490,7 +12866,28 @@
     "Thunder Fang",
     "Thunder Punch",
     "Tickle"
-   ]
+   ],
+   "default_set": {
+    "species": "Mawile-Mega",
+    "mega": "Mega Mawile",
+    "ability": "Huge Power",
+    "item": "Mawilite",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Play Rough",
+     "Protect",
+     "Sucker Punch",
+     "Iron Head"
+    ]
+   }
   },
   {
    "dex": 306,
@@ -11619,7 +13016,28 @@
     "Thunderbolt",
     "Uproar",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Aggron-Mega",
+    "mega": "Mega Aggron",
+    "ability": "Filter",
+    "item": "Aggronite",
+    "nature": "Careful",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 0,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Body Press",
+     "Heavy Slam",
+     "Iron Defense",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 308,
@@ -11742,7 +13160,28 @@
     "Upper Hand",
     "Vacuum Wave",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Medicham",
+    "mega": null,
+    "ability": "Pure Power",
+    "item": "Focus Sash",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Close Combat",
+     "Trick Room",
+     "Fake Out",
+     "Skill Swap"
+    ]
+   }
   },
   {
    "dex": 310,
@@ -11836,7 +13275,28 @@
     "Uproar",
     "Volt Switch",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Manectric-Mega",
+    "mega": "Mega Manectric",
+    "ability": "Intimidate",
+    "item": "Manectite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Snarl",
+     "Volt Switch",
+     "Thunderbolt"
+    ]
+   }
   },
   {
    "dex": 317,
@@ -11922,7 +13382,28 @@
     "Water Pulse",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Swalot",
+    "mega": null,
+    "ability": "Sticky Hold",
+    "item": "Leftovers",
+    "nature": "Careful",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Body Press",
+     "Stockpile",
+     "Toxic"
+    ]
+   }
   },
   {
    "dex": 319,
@@ -12026,7 +13507,28 @@
     "Waterfall",
     "Whirlpool",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Sharpedo-Mega",
+    "mega": "Mega Sharpedo",
+    "ability": "Strong Jaw",
+    "item": "Sharpedonite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Crunch",
+     "Liquidation",
+     "Psychic Fangs"
+    ]
+   }
   },
   {
    "dex": 323,
@@ -12140,7 +13642,28 @@
     "Will-O-Wisp",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Camerupt-Mega",
+    "mega": "Mega Camerupt",
+    "ability": "Sheer Force",
+    "item": "Cameruptite",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Earth Power",
+     "Protect",
+     "Heat Wave",
+     "Ancient Power"
+    ]
+   }
   },
   {
    "dex": 324,
@@ -12221,7 +13744,28 @@
     "Will-O-Wisp",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Torkoal",
+    "mega": null,
+    "ability": "Drought",
+    "item": "Charcoal",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Eruption",
+     "Protect",
+     "Weather Ball",
+     "Heat Wave"
+    ]
+   }
   },
   {
    "dex": 334,
@@ -12310,6 +13854,7 @@
     "Pluck",
     "Power Swap",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Rest",
     "Roar",
@@ -12332,7 +13877,28 @@
     "Weather Ball",
     "Will-O-Wisp",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Altaria-Mega",
+    "mega": "Mega Altaria",
+    "ability": "Pixilate",
+    "item": "Altarianite",
+    "nature": "Modest",
+    "sps": {
+     "hp": 28,
+     "atk": 0,
+     "def": 0,
+     "spa": 30,
+     "spd": 0,
+     "spe": 8
+    },
+    "moves": [
+     "Hyper Voice",
+     "Protect",
+     "Tailwind",
+     "Draco Meteor"
+    ]
+   }
   },
   {
    "dex": 350,
@@ -12417,7 +13983,28 @@
     "Weather Ball",
     "Whirlpool",
     "Wrap"
-   ]
+   ],
+   "default_set": {
+    "species": "Milotic",
+    "mega": null,
+    "ability": "Competitive",
+    "item": "Leftovers",
+    "nature": "Calm",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 17,
+     "spa": 8,
+     "spd": 5,
+     "spe": 4
+    },
+    "moves": [
+     "Protect",
+     "Scald",
+     "Ice Beam",
+     "Icy Wind"
+    ]
+   }
   },
   {
    "dex": 351,
@@ -12460,6 +14047,7 @@
     "Ice Beam",
     "Icy Wind",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Rest",
     "Round",
@@ -12477,7 +14065,28 @@
     "Thunder Wave",
     "Thunderbolt",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Castform",
+    "mega": null,
+    "ability": "Forecast",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Weather Ball",
+     "Icy Wind",
+     "Thunder",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 354,
@@ -12589,7 +14198,28 @@
     "Trick Room",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Banette-Mega",
+    "mega": "Mega Banette",
+    "ability": "Prankster",
+    "item": "Banettite",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Poltergeist",
+     "Destiny Bond",
+     "Will-O-Wisp",
+     "Trick Room"
+    ]
+   }
   },
   {
    "dex": 358,
@@ -12699,7 +14329,28 @@
     "Wrap",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Chimecho-Mega",
+    "mega": "Mega Chimecho",
+    "ability": "Levitate",
+    "item": "Chimechite",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Flash Cannon",
+     "Trick Room",
+     "Protect",
+     "Psychic"
+    ]
+   }
   },
   {
    "dex": 359,
@@ -12806,6 +14457,7 @@
     "Phantom Force",
     "Play Rough",
     "Protect",
+    "Psych Up",
     "Psycho Cut",
     "Quick Attack",
     "Rain Dance",
@@ -12837,7 +14489,28 @@
     "Will-O-Wisp",
     "X-Scissor",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Absol-Mega-Z",
+    "mega": "Mega Absol Z",
+    "ability": "Sharpness",
+    "item": "Absolite Z",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Night Slash",
+     "Close Combat",
+     "Shadow Claw",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 362,
@@ -12936,7 +14609,28 @@
     "Trailblaze",
     "Water Pulse",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Glalie-Mega",
+    "mega": "Mega Glalie",
+    "ability": "Refrigerate",
+    "item": "Glalitite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Explosion",
+     "Body Slam",
+     "Ice Shard"
+    ]
+   }
   },
   {
    "dex": 373,
@@ -13044,7 +14738,28 @@
     "Thrash",
     "Thunder Fang",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Salamence-Mega",
+    "mega": "Mega Salamence",
+    "ability": "Aerilate",
+    "item": "Salamencite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Hyper Voice",
+     "Draco Meteor",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 376,
@@ -13158,7 +14873,28 @@
     "Trailblaze",
     "Trick",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Metagross-Mega",
+    "mega": "Mega Metagross",
+    "ability": "Tough Claws",
+    "item": "Metagrossite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Psychic Fangs",
+     "Protect",
+     "Iron Head",
+     "Steel Roller"
+    ]
+   }
   },
   {
    "dex": 389,
@@ -13254,7 +14990,28 @@
     "Wood Hammer",
     "Worry Seed",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Torterra",
+    "mega": null,
+    "ability": "Shell Armor",
+    "item": "Sitrus Berry",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Wide Guard",
+     "Wood Hammer",
+     "Earthquake",
+     "Shell Smash"
+    ]
+   }
   },
   {
    "dex": 392,
@@ -13366,7 +15123,28 @@
     "Vacuum Wave",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Infernape",
+    "mega": null,
+    "ability": "Blaze",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Aura Sphere",
+     "Close Combat",
+     "Overheat"
+    ]
+   }
   },
   {
    "dex": 395,
@@ -13464,7 +15242,28 @@
     "Weather Ball",
     "Whirlpool",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Empoleon",
+    "mega": null,
+    "ability": "Competitive",
+    "item": "Leftovers",
+    "nature": "Modest",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Flash Cannon",
+     "Hydro Pump",
+     "Ice Beam"
+    ]
+   }
   },
   {
    "dex": 398,
@@ -13553,7 +15352,28 @@
     "U-turn",
     "Uproar",
     "Whirlwind"
-   ]
+   ],
+   "default_set": {
+    "species": "Staraptor-Mega",
+    "mega": "Mega Staraptor",
+    "ability": "Contrary",
+    "item": "Staraptite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 29,
+     "atk": 1,
+     "def": 0,
+     "spa": 0,
+     "spd": 4,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Protect",
+     "Brave Bird",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 405,
@@ -13630,7 +15450,28 @@
     "Trailblaze",
     "Volt Switch",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Luxray",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 1,
+     "spa": 0,
+     "spd": 1,
+     "spe": 0
+    },
+    "moves": [
+     "Volt Switch",
+     "Superpower",
+     "Snarl",
+     "Ice Fang"
+    ]
+   }
   },
   {
    "dex": 407,
@@ -13682,6 +15523,7 @@
     "Poison Jab",
     "Power Whip",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Rest",
     "Round",
@@ -13706,7 +15548,28 @@
     "Venoshock",
     "Weather Ball",
     "Worry Seed"
-   ]
+   ],
+   "default_set": {
+    "species": "Roserade",
+    "mega": null,
+    "ability": "Poison Point",
+    "item": "Choice Scarf",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Sludge Bomb",
+     "Protect",
+     "Energy Ball",
+     "Extrasensory"
+    ]
+   }
   },
   {
    "dex": 409,
@@ -13803,7 +15666,28 @@
     "Uproar",
     "Whirlwind",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Rampardos",
+    "mega": null,
+    "ability": "Sheer Force",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Rock Slide",
+     "Protect",
+     "Crunch",
+     "Hammer Arm"
+    ]
+   }
   },
   {
    "dex": 411,
@@ -13895,7 +15779,28 @@
     "Thunderbolt",
     "Trailblaze",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Bastiodon",
+    "mega": null,
+    "ability": "Sturdy",
+    "item": "Rocky Helmet",
+    "nature": "Calm",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Body Press",
+     "Wide Guard",
+     "Protect",
+     "Iron Defense"
+    ]
+   }
   },
   {
    "dex": 428,
@@ -14017,7 +15922,28 @@
     "Triple Axel",
     "U-turn",
     "Uproar"
-   ]
+   ],
+   "default_set": {
+    "species": "Lopunny-Mega",
+    "mega": "Mega Lopunny",
+    "ability": "Scrappy",
+    "item": "Lopunnite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Close Combat",
+     "Triple Axel",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 442,
@@ -14069,6 +15995,7 @@
     "Phantom Force",
     "Poltergeist",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Psyshock",
     "Rain Dance",
@@ -14095,7 +16022,28 @@
     "Uproar",
     "Will-O-Wisp",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Spiritomb",
+    "mega": null,
+    "ability": "Infiltrator",
+    "item": "Roseli Berry",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 22,
+     "spa": 0,
+     "spd": 12,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Foul Play",
+     "Destiny Bond",
+     "Pain Split"
+    ]
+   }
   },
   {
    "dex": 445,
@@ -14220,7 +16168,28 @@
     "Swords Dance",
     "Thrash",
     "Thunder Fang"
-   ]
+   ],
+   "default_set": {
+    "species": "Garchomp",
+    "mega": null,
+    "ability": "Rough Skin",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Dragon Claw",
+     "Rock Slide",
+     "Earthquake",
+     "Stomping Tantrum"
+    ]
+   }
   },
   {
    "dex": 448,
@@ -14371,7 +16340,28 @@
     "Vacuum Wave",
     "Water Pulse",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Lucario-Mega-Z",
+    "mega": "Mega Lucario Z",
+    "ability": "Aura Guard",
+    "item": "Lucarionite Z",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Aura Sphere",
+     "Flash Cannon",
+     "Protect",
+     "Detect"
+    ]
+   }
   },
   {
    "dex": 450,
@@ -14445,7 +16435,28 @@
     "Thunder Fang",
     "Whirlwind",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Hippowdon",
+    "mega": null,
+    "ability": "Sand Stream",
+    "item": "Leftovers",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 25,
+     "atk": 8,
+     "def": 1,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "High Horsepower",
+     "Yawn",
+     "Stone Edge"
+    ]
+   }
   },
   {
    "dex": 454,
@@ -14551,7 +16562,28 @@
     "Vacuum Wave",
     "Venoshock",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Toxicroak",
+    "mega": null,
+    "ability": "Dry Skin",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Close Combat",
+     "Poison Jab",
+     "Gunk Shot"
+    ]
+   }
   },
   {
    "dex": 460,
@@ -14662,7 +16694,28 @@
     "Water Pulse",
     "Weather Ball",
     "Wood Hammer"
-   ]
+   ],
+   "default_set": {
+    "species": "Abomasnow-Mega",
+    "mega": "Mega Abomasnow",
+    "ability": "Snow Warning",
+    "item": "Abomasite",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Blizzard",
+     "Protect",
+     "Earth Power",
+     "Energy Ball"
+    ]
+   }
   },
   {
    "dex": 461,
@@ -14730,6 +16783,7 @@
     "Payback",
     "Poison Jab",
     "Protect",
+    "Psych Up",
     "Psycho Cut",
     "Quick Attack",
     "Rain Dance",
@@ -14759,7 +16813,28 @@
     "Upper Hand",
     "Water Pulse",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Weavile",
+    "mega": null,
+    "ability": "Pickpocket",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Knock Off",
+     "Triple Axel",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 464,
@@ -14875,7 +16950,28 @@
     "Thunder Punch",
     "Thunderbolt",
     "Uproar"
-   ]
+   ],
+   "default_set": {
+    "species": "Rhyperior",
+    "mega": null,
+    "ability": "Solid Rock",
+    "item": "Life Orb",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Rock Slide",
+     "Protect",
+     "High Horsepower",
+     "Ice Punch"
+    ]
+   }
   },
   {
    "dex": 470,
@@ -14933,6 +17029,7 @@
     "Leech Seed",
     "Mud Shot",
     "Mud-Slap",
+    "Play Rough",
     "Protect",
     "Quick Attack",
     "Rain Dance",
@@ -14956,7 +17053,28 @@
     "Wish",
     "X-Scissor",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Leafeon",
+    "mega": null,
+    "ability": "Chlorophyll",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Solar Blade",
+     "Knock Off",
+     "Leaf Blade",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 471,
@@ -15017,6 +17135,7 @@
     "Mirror Coat",
     "Mud Shot",
     "Mud-Slap",
+    "Play Rough",
     "Protect",
     "Quick Attack",
     "Rain Dance",
@@ -15037,7 +17156,28 @@
     "Weather Ball",
     "Wish",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Glaceon",
+    "mega": null,
+    "ability": "Snow Cloak",
+    "item": "Bright Powder",
+    "nature": "Modest",
+    "sps": {
+     "hp": 24,
+     "atk": 0,
+     "def": 2,
+     "spa": 30,
+     "spd": 0,
+     "spe": 10
+    },
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry",
+     "Protect",
+     "Ice Shard"
+    ]
+   }
   },
   {
    "dex": 472,
@@ -15137,7 +17277,28 @@
     "U-turn",
     "Venoshock",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Gliscor",
+    "mega": null,
+    "ability": "Hyper Cutter",
+    "item": "Psychic Seed",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "High Horsepower",
+     "Protect",
+     "Acrobatics",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 473,
@@ -15225,7 +17386,28 @@
     "Thrash",
     "Throat Chop",
     "Trailblaze"
-   ]
+   ],
+   "default_set": {
+    "species": "Mamoswine",
+    "mega": null,
+    "ability": "Oblivious",
+    "item": "Focus Sash",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Ice Shard",
+     "Icicle Crash",
+     "High Horsepower",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 475,
@@ -15378,7 +17560,28 @@
     "Wonder Room",
     "X-Scissor",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Gallade",
+    "mega": null,
+    "ability": "Sharpness",
+    "item": "Focus Sash",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Sacred Sword",
+     "Psycho Cut",
+     "Trick Room",
+     "Wide Guard"
+    ]
+   }
   },
   {
    "dex": 478,
@@ -15492,7 +17695,28 @@
     "Water Pulse",
     "Weather Ball",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Froslass-Mega",
+    "mega": "Mega Froslass",
+    "ability": "Snow Warning",
+    "item": "Froslassite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Blizzard",
+     "Protect",
+     "Shadow Ball",
+     "Aurora Veil"
+    ]
+   }
   },
   {
    "dex": 479,
@@ -15538,6 +17762,7 @@
     "Pain Split",
     "Poltergeist",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Reflect",
     "Rest",
@@ -15558,7 +17783,28 @@
     "Uproar",
     "Volt Switch",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Rotom",
+    "mega": null,
+    "ability": "Levitate",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Shadow Ball",
+     "Will-O-Wisp",
+     "Discharge",
+     "Trick"
+    ]
+   }
   },
   {
    "dex": 479,
@@ -15605,6 +17851,7 @@
     "Pain Split",
     "Poltergeist",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Reflect",
     "Rest",
@@ -15625,7 +17872,28 @@
     "Uproar",
     "Volt Switch",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Rotom-Fan",
+    "mega": null,
+    "ability": "Levitate",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Air Slash",
+     "Will-O-Wisp",
+     "Protect",
+     "Volt Switch"
+    ]
+   }
   },
   {
    "dex": 479,
@@ -15672,6 +17940,7 @@
     "Pain Split",
     "Poltergeist",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Reflect",
     "Rest",
@@ -15692,7 +17961,28 @@
     "Uproar",
     "Volt Switch",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Rotom-Frost",
+    "mega": null,
+    "ability": "Levitate",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Blizzard",
+     "Volt Switch",
+     "Thunderbolt",
+     "Electroweb"
+    ]
+   }
   },
   {
    "dex": 479,
@@ -15739,6 +18029,7 @@
     "Pain Split",
     "Poltergeist",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Reflect",
     "Rest",
@@ -15759,7 +18050,28 @@
     "Uproar",
     "Volt Switch",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Rotom-Heat",
+    "mega": null,
+    "ability": "Levitate",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Overheat",
+     "Volt Switch",
+     "Discharge",
+     "Trick"
+    ]
+   }
   },
   {
    "dex": 479,
@@ -15806,6 +18118,7 @@
     "Pain Split",
     "Poltergeist",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Reflect",
     "Rest",
@@ -15826,7 +18139,28 @@
     "Uproar",
     "Volt Switch",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Rotom-Mow",
+    "mega": null,
+    "ability": "Levitate",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Leaf Storm",
+     "Thunderbolt",
+     "Volt Switch",
+     "Electroweb"
+    ]
+   }
   },
   {
    "dex": 479,
@@ -15873,6 +18207,7 @@
     "Pain Split",
     "Poltergeist",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Reflect",
     "Rest",
@@ -15893,7 +18228,28 @@
     "Uproar",
     "Volt Switch",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Rotom-Wash",
+    "mega": null,
+    "ability": "Levitate",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Hydro Pump",
+     "Will-O-Wisp",
+     "Thunderbolt",
+     "Volt Switch"
+    ]
+   }
   },
   {
    "dex": 497,
@@ -15969,7 +18325,28 @@
     "Taunt",
     "Trailblaze",
     "Wrap"
-   ]
+   ],
+   "default_set": {
+    "species": "Serperior",
+    "mega": null,
+    "ability": "Contrary",
+    "item": "Leftovers",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Leaf Storm",
+     "Protect",
+     "Dragon Pulse",
+     "Giga Drain"
+    ]
+   }
   },
   {
    "dex": 500,
@@ -16073,6 +18450,7 @@
     "Scald",
     "Scary Face",
     "Scorching Sands",
+    "Slack Off",
     "Sleep Talk",
     "Smack Down",
     "Snore",
@@ -16094,7 +18472,28 @@
     "Will-O-Wisp",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Emboar-Mega",
+    "mega": "Mega Emboar",
+    "ability": "Mold Breaker",
+    "item": "Emboarite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Flare Blitz",
+     "Protect",
+     "Drain Punch",
+     "Bulk Up"
+    ]
+   }
   },
   {
    "dex": 503,
@@ -16179,7 +18578,8 @@
     "Waterfall",
     "Whirlpool",
     "X-Scissor"
-   ]
+   ],
+   "default_set": null
   },
   {
    "dex": 503,
@@ -16271,7 +18671,28 @@
     "Waterfall",
     "Whirlpool",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Samurott-Hisui",
+    "mega": null,
+    "ability": "Sharpness",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Sacred Sword",
+     "Aqua Cutter",
+     "Ceaseless Edge",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 505,
@@ -16347,7 +18768,8 @@
     "Thunderbolt",
     "Trailblaze",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": null
   },
   {
    "dex": 510,
@@ -16403,6 +18825,7 @@
     "Payback",
     "Play Rough",
     "Protect",
+    "Psych Up",
     "Psychic Fangs",
     "Psycho Cut",
     "Quick Attack",
@@ -16432,7 +18855,28 @@
     "Trick",
     "U-turn",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Liepard",
+    "mega": null,
+    "ability": "Prankster",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Encore",
+     "Snarl",
+     "Charm"
+    ]
+   }
   },
   {
    "dex": 512,
@@ -16505,7 +18949,8 @@
     "Torment",
     "Trailblaze",
     "Uproar"
-   ]
+   ],
+   "default_set": null
   },
   {
    "dex": 514,
@@ -16583,7 +19028,28 @@
     "Uproar",
     "Will-O-Wisp",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Simisear",
+    "mega": null,
+    "ability": "Gluttony",
+    "item": "Lum Berry",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Protect",
+     "Flare Blitz",
+     "Rock Slide"
+    ]
+   }
   },
   {
    "dex": 516,
@@ -16658,7 +19124,28 @@
     "Throat Chop",
     "Uproar",
     "Waterfall"
-   ]
+   ],
+   "default_set": {
+    "species": "Simipour",
+    "mega": null,
+    "ability": "Torrent",
+    "item": "Focus Sash",
+    "nature": "Hasty",
+    "sps": {
+     "hp": 0,
+     "atk": 32,
+     "def": 0,
+     "spa": 2,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Ice Beam",
+     "Scald",
+     "Taunt"
+    ]
+   }
   },
   {
    "dex": 518,
@@ -16710,6 +19197,7 @@
     "Moonlight",
     "Power Swap",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Psychic Terrain",
     "Psyshock",
@@ -16732,7 +19220,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Musharna",
+    "mega": null,
+    "ability": "Telepathy",
+    "item": "Sitrus Berry",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 27,
+     "atk": 0,
+     "def": 25,
+     "spa": 0,
+     "spd": 14,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Helping Hand",
+     "Psychic",
+     "Ally Switch"
+    ]
+   }
   },
   {
    "dex": 530,
@@ -16833,7 +19342,28 @@
     "Swords Dance",
     "Throat Chop",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Excadrill",
+    "mega": null,
+    "ability": "Sand Rush",
+    "item": "Focus Sash",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Iron Head",
+     "Protect",
+     "High Horsepower",
+     "Rock Slide"
+    ]
+   }
   },
   {
    "dex": 531,
@@ -16919,6 +19449,7 @@
     "Mega Kick",
     "Misty Terrain",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Psyshock",
     "Rain Dance",
@@ -16948,7 +19479,28 @@
     "Wish",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Audino",
+    "mega": null,
+    "ability": "Healer",
+    "item": "Mental Herb",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Simple Beam",
+     "Heal Pulse",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 534,
@@ -17033,7 +19585,28 @@
     "Thunder Punch",
     "Upper Hand",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Conkeldurr",
+    "mega": null,
+    "ability": "Iron Fist",
+    "item": "Life Orb",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Drain Punch",
+     "Mach Punch",
+     "Wide Guard",
+     "Ice Punch"
+    ]
+   }
   },
   {
    "dex": 545,
@@ -17133,7 +19706,28 @@
     "Trailblaze",
     "Venoshock",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Scolipede-Mega",
+    "mega": "Mega Scolipede",
+    "ability": "Shell Armor",
+    "item": "Scolipite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Leech Life",
+     "Swords Dance",
+     "Poison Jab"
+    ]
+   }
   },
   {
    "dex": 547,
@@ -17208,7 +19802,28 @@
     "Trick Room",
     "U-turn",
     "Worry Seed"
-   ]
+   ],
+   "default_set": {
+    "species": "Whimsicott",
+    "mega": null,
+    "ability": "Prankster",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Tailwind",
+     "Moonblast",
+     "Encore",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 553,
@@ -17316,7 +19931,28 @@
     "Thunder Fang",
     "Torment",
     "Uproar"
-   ]
+   ],
+   "default_set": {
+    "species": "Krookodile",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Choice Scarf",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Knock Off",
+     "Rock Slide",
+     "Earthquake",
+     "High Horsepower"
+    ]
+   }
   },
   {
    "dex": 560,
@@ -17445,7 +20081,28 @@
     "Upper Hand",
     "Uproar",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Scrafty-Mega",
+    "mega": "Mega Scrafty",
+    "ability": "Intimidate",
+    "item": "Scraftinite",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Fake Out",
+     "Knock Off",
+     "Drain Punch",
+     "Close Combat"
+    ]
+   }
   },
   {
    "dex": 563,
@@ -17501,6 +20158,7 @@
     "Power Split",
     "Power Swap",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Rain Dance",
     "Rest",
@@ -17522,7 +20180,28 @@
     "Will-O-Wisp",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Cofagrigus",
+    "mega": null,
+    "ability": "Mummy",
+    "item": "Leftovers",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Body Press",
+     "Will-O-Wisp",
+     "Shadow Ball"
+    ]
+   }
   },
   {
    "dex": 569,
@@ -17599,7 +20278,28 @@
     "Toxic",
     "Toxic Spikes",
     "Venoshock"
-   ]
+   ],
+   "default_set": {
+    "species": "Garbodor",
+    "mega": null,
+    "ability": "Stench",
+    "item": "Rocky Helmet",
+    "nature": "Careful",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 0,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Gunk Shot",
+     "Protect",
+     "Drain Punch",
+     "Toxic"
+    ]
+   }
   },
   {
    "dex": 571,
@@ -17692,7 +20392,28 @@
     "Trick",
     "U-turn",
     "Uproar"
-   ]
+   ],
+   "default_set": {
+    "species": "Zoroark",
+    "mega": null,
+    "ability": "Illusion",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Snarl",
+     "Sunny Day",
+     "Flamethrower",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 571,
@@ -17789,7 +20510,28 @@
     "U-turn",
     "Uproar",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Zoroark-Hisui",
+    "mega": null,
+    "ability": "Illusion",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Icy Wind",
+     "Hyper Voice",
+     "Shadow Ball",
+     "Bitter Malice"
+    ]
+   }
   },
   {
    "dex": 579,
@@ -17879,7 +20621,28 @@
     "Trick Room",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Reuniclus",
+    "mega": null,
+    "ability": "Magic Guard",
+    "item": "Life Orb",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Protect",
+     "Expanding Force",
+     "Focus Blast"
+    ]
+   }
   },
   {
    "dex": 584,
@@ -17944,7 +20707,28 @@
     "Taunt",
     "Uproar",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Vanilluxe",
+    "mega": null,
+    "ability": "Snow Warning",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Blizzard",
+     "Freeze-Dry",
+     "Protect",
+     "Aurora Veil"
+    ]
+   }
   },
   {
    "dex": 587,
@@ -18006,6 +20790,7 @@
     "Solar Beam",
     "Speed Swap",
     "Substitute",
+    "Tailwind",
     "Taunt",
     "Thunder",
     "Thunder Wave",
@@ -18014,7 +20799,28 @@
     "U-turn",
     "Volt Switch",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Emolga",
+    "mega": null,
+    "ability": "Motor Drive",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Electroweb",
+     "Air Slash",
+     "Protect",
+     "Volt Switch"
+    ]
+   }
   },
   {
    "dex": 604,
@@ -18133,7 +20939,28 @@
     "Wild Charge",
     "Zap Cannon",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Eelektross-Mega",
+    "mega": "Mega Eelektross",
+    "ability": "Eelevate",
+    "item": "Eelektrossite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Flamethrower",
+     "Thunderbolt",
+     "Giga Drain"
+    ]
+   }
   },
   {
    "dex": 609,
@@ -18234,7 +21061,28 @@
     "Trick",
     "Trick Room",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Chandelure-Mega",
+    "mega": "Mega Chandelure",
+    "ability": "Infiltrator",
+    "item": "Chandelurite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Shadow Ball",
+     "Heat Wave",
+     "Protect",
+     "Trick Room"
+    ]
+   }
   },
   {
    "dex": 614,
@@ -18334,7 +21182,28 @@
     "Water Pulse",
     "X-Scissor",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Beartic",
+    "mega": null,
+    "ability": "Slush Rush",
+    "item": "Focus Sash",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Icicle Crash",
+     "Protect",
+     "Rock Slide",
+     "Close Combat"
+    ]
+   }
   },
   {
    "dex": 618,
@@ -18407,7 +21276,28 @@
     "Thunderbolt",
     "Uproar",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Stunfisk",
+    "mega": null,
+    "ability": "Sand Veil",
+    "item": "Bright Powder",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Earth Power",
+     "Protect",
+     "Thunderbolt",
+     "Yawn"
+    ]
+   }
   },
   {
    "dex": 618,
@@ -18483,7 +21373,28 @@
     "Thunder Wave",
     "Uproar",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Stunfisk-Galar",
+    "mega": null,
+    "ability": "Mimicry",
+    "item": "Leftovers",
+    "nature": "Impish",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Snap Trap",
+     "Protect",
+     "Attract",
+     "Yawn"
+    ]
+   }
   },
   {
    "dex": 623,
@@ -18608,7 +21519,28 @@
     "Thunderbolt",
     "Trick",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Golurk-Mega",
+    "mega": "Mega Golurk",
+    "ability": "Unseen Fist",
+    "item": "Golurkite",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Poltergeist",
+     "Headlong Rush",
+     "Ice Punch"
+    ]
+   }
   },
   {
    "dex": 635,
@@ -18684,6 +21616,7 @@
     "Roar",
     "Rock Slide",
     "Rock Tomb",
+    "Roost",
     "Round",
     "Scale Shot",
     "Scary Face",
@@ -18710,7 +21643,28 @@
     "U-turn",
     "Uproar",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Hydreigon",
+    "mega": null,
+    "ability": "Levitate",
+    "item": "Choice Scarf",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Dark Pulse",
+     "Draco Meteor",
+     "Snarl",
+     "Earth Power"
+    ]
+   }
   },
   {
    "dex": 637,
@@ -18791,7 +21745,28 @@
     "Wild Charge",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Volcarona",
+    "mega": null,
+    "ability": "Flame Body",
+    "item": "Grassy Seed",
+    "nature": "Modest",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 4,
+     "spa": 5,
+     "spd": 1,
+     "spe": 24
+    },
+    "moves": [
+     "Protect",
+     "Struggle Bug",
+     "Rage Powder",
+     "Quiver Dance"
+    ]
+   }
   },
   {
    "dex": 652,
@@ -18924,7 +21899,28 @@
     "Wide Guard",
     "Wood Hammer",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Chesnaught-Mega",
+    "mega": "Mega Chesnaught",
+    "ability": "Bulletproof",
+    "item": "Chesnaughtite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Spiky Shield",
+     "Drain Punch",
+     "Body Press",
+     "Belly Drum"
+    ]
+   }
   },
   {
    "dex": 655,
@@ -19042,7 +22038,28 @@
     "Wish",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Delphox-Mega",
+    "mega": "Mega Delphox",
+    "ability": "Levitate",
+    "item": "Delphoxite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 10,
+     "atk": 0,
+     "def": 9,
+     "spa": 15,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Heat Wave",
+     "Protect",
+     "Nasty Plot",
+     "Psychic"
+    ]
+   }
   },
   {
    "dex": 658,
@@ -19153,7 +22170,28 @@
     "Water Shuriken",
     "Waterfall",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Greninja-Mega",
+    "mega": "Mega Greninja",
+    "ability": "Protean",
+    "item": "Greninjite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Dark Pulse",
+     "Ice Beam",
+     "Protect",
+     "Hydro Pump"
+    ]
+   }
   },
   {
    "dex": 660,
@@ -19236,7 +22274,28 @@
     "U-turn",
     "Uproar",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Diggersby",
+    "mega": null,
+    "ability": "Huge Power",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Earthquake",
+     "High Horsepower",
+     "Protect",
+     "Rock Slide"
+    ]
+   }
   },
   {
    "dex": 663,
@@ -19310,7 +22369,28 @@
     "Upper Hand",
     "Whirlwind",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Talonflame",
+    "mega": null,
+    "ability": "Gale Wings",
+    "item": "Sharp Beak",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Tailwind",
+     "Flare Blitz",
+     "Protect",
+     "Brave Bird"
+    ]
+   }
   },
   {
    "dex": 666,
@@ -19378,7 +22458,28 @@
     "U-turn",
     "Weather Ball",
     "Whirlwind"
-   ]
+   ],
+   "default_set": {
+    "species": "Vivillon",
+    "mega": null,
+    "ability": "Compound Eyes",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Sleep Powder",
+     "Protect",
+     "Hurricane",
+     "Rage Powder"
+    ]
+   }
   },
   {
    "dex": 668,
@@ -19474,7 +22575,28 @@
     "Wild Charge",
     "Will-O-Wisp",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Pyroar-Mega",
+    "mega": "Mega Pyroar",
+    "ability": "Fire Mane",
+    "item": "Pyroarite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Heat Wave",
+     "Protect",
+     "Overheat",
+     "Solar Beam"
+    ]
+   }
   },
   {
    "dex": 670,
@@ -19559,7 +22681,28 @@
     "Trailblaze",
     "Trick",
     "Wish"
-   ]
+   ],
+   "default_set": {
+    "species": "Floette-Mega",
+    "mega": "Mega Floette",
+    "ability": "Fairy Aura",
+    "item": "Floettite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Dazzling Gleam",
+     "Calm Mind",
+     "Moonblast"
+    ]
+   }
   },
   {
    "dex": 671,
@@ -19628,7 +22771,28 @@
     "Trailblaze",
     "Trick",
     "Wish"
-   ]
+   ],
+   "default_set": {
+    "species": "Florges",
+    "mega": null,
+    "ability": "Flower Veil",
+    "item": "Grassy Seed",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 2,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Moonblast",
+     "Calm Mind",
+     "Dazzling Gleam"
+    ]
+   }
   },
   {
    "dex": 673,
@@ -19705,7 +22869,28 @@
     "Wild Charge",
     "Worry Seed",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Gogoat",
+    "mega": null,
+    "ability": "Sap Sipper",
+    "item": "Leftovers",
+    "nature": "Careful",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 0,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Milk Drink",
+     "Horn Leech",
+     "Bulk Up",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 675,
@@ -19811,7 +22996,28 @@
     "Uproar",
     "X-Scissor",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Pangoro",
+    "mega": null,
+    "ability": "Scrappy",
+    "item": "Life Orb",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Close Combat",
+     "Protect",
+     "Knock Off",
+     "Darkest Lariat"
+    ]
+   }
   },
   {
    "dex": 676,
@@ -19874,7 +23080,28 @@
     "Uproar",
     "Wild Charge",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Furfrou",
+    "mega": null,
+    "ability": "Fur Coat",
+    "item": "Leftovers",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Snarl",
+     "Protect",
+     "Charm",
+     "Thunder Wave"
+    ]
+   }
   },
   {
    "dex": 678,
@@ -19975,7 +23202,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Meowstic-F-Mega",
+    "mega": "Mega Meowstic",
+    "ability": "Trace",
+    "item": "Meowsticite",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Expanding Force",
+     "Thunderbolt",
+     "Fake Out"
+    ]
+   }
   },
   {
    "dex": 678,
@@ -20079,7 +23327,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Meowstic",
+    "mega": null,
+    "ability": "Prankster",
+    "item": "Focus Sash",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Fake Out",
+     "Expanding Force",
+     "Skill Swap",
+     "Rain Dance"
+    ]
+   }
   },
   {
    "dex": 681,
@@ -20149,7 +23418,28 @@
     "Swords Dance",
     "Wide Guard",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Aegislash",
+    "mega": null,
+    "ability": "Stance Change",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "King's Shield",
+     "Poltergeist",
+     "Iron Head",
+     "Wide Guard"
+    ]
+   }
   },
   {
    "dex": 683,
@@ -20220,7 +23510,28 @@
     "Thunderbolt",
     "Trick Room",
     "Wish"
-   ]
+   ],
+   "default_set": {
+    "species": "Aromatisse",
+    "mega": null,
+    "ability": "Aroma Veil",
+    "item": "Leftovers",
+    "nature": "Sassy",
+    "sps": {
+     "hp": 24,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 10,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Moonblast",
+     "Protect",
+     "Psychic"
+    ]
+   }
   },
   {
    "dex": 685,
@@ -20267,6 +23578,7 @@
     "Misty Explosion",
     "Play Rough",
     "Protect",
+    "Psych Up",
     "Psychic",
     "Rain Dance",
     "Rest",
@@ -20285,7 +23597,28 @@
     "Thunderbolt",
     "Wish",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Slurpuff",
+    "mega": null,
+    "ability": "Unburden",
+    "item": "Psychic Seed",
+    "nature": "Timid",
+    "sps": {
+     "hp": 0,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "After You",
+     "Dazzling Gleam",
+     "Protect",
+     "Fake Tears"
+    ]
+   }
   },
   {
    "dex": 687,
@@ -20401,7 +23734,28 @@
     "Trick Room",
     "Wrap",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Malamar-Mega",
+    "mega": "Mega Malamar",
+    "ability": "Contrary",
+    "item": "Malamarite",
+    "nature": "Sassy",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Superpower",
+     "Protect",
+     "Knock Off",
+     "Psycho Cut"
+    ]
+   }
   },
   {
    "dex": 689,
@@ -20520,7 +23874,28 @@
     "Waterfall",
     "Whirlpool",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Barbaracle-Mega",
+    "mega": "Mega Barbaracle",
+    "ability": "Tough Claws",
+    "item": "Barbaracite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Rock Slide",
+     "Protect",
+     "Shell Smash"
+    ]
+   }
   },
   {
    "dex": 691,
@@ -20619,7 +23994,28 @@
     "Water Pulse",
     "Waterfall",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Dragalge-Mega",
+    "mega": "Mega Dragalge",
+    "ability": "Regenerator",
+    "item": "Dragalgite",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Sludge Bomb",
+     "Draco Meteor",
+     "Flip Turn"
+    ]
+   }
   },
   {
    "dex": 693,
@@ -20694,7 +24090,28 @@
     "Water Pulse",
     "Waterfall",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Clawitzer",
+    "mega": null,
+    "ability": "Mega Launcher",
+    "item": "Life Orb",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Aura Sphere",
+     "Water Pulse",
+     "Dark Pulse",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 695,
@@ -20782,7 +24199,28 @@
     "Volt Switch",
     "Weather Ball",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Heliolisk",
+    "mega": null,
+    "ability": "Solar Power",
+    "item": "Choice Scarf",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Hyper Voice",
+     "Electroweb",
+     "Shed Tail",
+     "Dark Pulse"
+    ]
+   }
   },
   {
    "dex": 697,
@@ -20870,7 +24308,28 @@
     "Thrash",
     "Thunder Fang",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Tyrantrum",
+    "mega": null,
+    "ability": "Rock Head",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 3,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 31
+    },
+    "moves": [
+     "Rock Slide",
+     "Head Smash",
+     "Protect",
+     "Dragon Claw"
+    ]
+   }
   },
   {
    "dex": 699,
@@ -20950,7 +24409,28 @@
     "Thunderbolt",
     "Weather Ball",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Aurorus",
+    "mega": null,
+    "ability": "Snow Warning",
+    "item": "Expert Belt",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 16,
+     "atk": 0,
+     "def": 18,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Ancient Power",
+     "Protect",
+     "Freeze-Dry",
+     "Blizzard"
+    ]
+   }
   },
   {
    "dex": 700,
@@ -21028,7 +24508,28 @@
     "Weather Ball",
     "Wish",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Sylveon",
+    "mega": null,
+    "ability": "Pixilate",
+    "item": "Fairy Feather",
+    "nature": "Modest",
+    "sps": {
+     "hp": 7,
+     "atk": 0,
+     "def": 32,
+     "spa": 20,
+     "spd": 0,
+     "spe": 7
+    },
+    "moves": [
+     "Hyper Voice",
+     "Detect",
+     "Hyper Beam",
+     "Quick Attack"
+    ]
+   }
   },
   {
    "dex": 701,
@@ -21149,7 +24650,28 @@
     "Uproar",
     "X-Scissor",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Hawlucha-Mega",
+    "mega": "Mega Hawlucha",
+    "ability": "No Guard",
+    "item": "Hawluchanite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Entrainment",
+     "Protect",
+     "Close Combat",
+     "Brave Bird"
+    ]
+   }
   },
   {
    "dex": 702,
@@ -21224,7 +24746,28 @@
     "U-turn",
     "Volt Switch",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Dedenne",
+    "mega": null,
+    "ability": "Plus",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Entrainment",
+     "Dazzling Gleam",
+     "Electroweb",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 706,
@@ -21313,7 +24856,28 @@
     "Toxic",
     "Water Pulse",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Goodra",
+    "mega": null,
+    "ability": "Sap Sipper",
+    "item": "Leftovers",
+    "nature": "Modest",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Flamethrower",
+     "Dragon Pulse",
+     "Thunderbolt"
+    ]
+   }
   },
   {
    "dex": 706,
@@ -21401,7 +24965,28 @@
     "Thunderbolt",
     "Water Pulse",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Goodra-Hisui",
+    "mega": null,
+    "ability": "Shell Armor",
+    "item": "Leftovers",
+    "nature": "Impish",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Body Press",
+     "Shelter",
+     "Flash Cannon"
+    ]
+   }
   },
   {
    "dex": 707,
@@ -21469,7 +25054,28 @@
     "Thunder Wave",
     "Torment",
     "Trick Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Klefki",
+    "mega": null,
+    "ability": "Prankster",
+    "item": "Light Clay",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Light Screen",
+     "Reflect",
+     "Dazzling Gleam",
+     "Rain Dance"
+    ]
+   }
   },
   {
    "dex": 709,
@@ -21567,7 +25173,28 @@
     "Will-O-Wisp",
     "Wood Hammer",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Trevenant",
+    "mega": null,
+    "ability": "Harvest",
+    "item": "Sitrus Berry",
+    "nature": "Sassy",
+    "sps": {
+     "hp": 32,
+     "atk": 10,
+     "def": 0,
+     "spa": 0,
+     "spd": 24,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Forest's Curse",
+     "Wood Hammer",
+     "Horn Leech"
+    ]
+   }
   },
   {
    "dex": 711,
@@ -21652,7 +25279,28 @@
     "Trick-or-Treat",
     "Will-O-Wisp",
     "Worry Seed"
-   ]
+   ],
+   "default_set": {
+    "species": "Gourgeist-Super",
+    "mega": null,
+    "ability": "Frisk",
+    "item": "Mental Herb",
+    "nature": "Sassy",
+    "sps": {
+     "hp": 31,
+     "atk": 0,
+     "def": 3,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Trick-or-Treat",
+     "Ally Switch",
+     "Will-O-Wisp"
+    ]
+   }
   },
   {
    "dex": 713,
@@ -21725,7 +25373,28 @@
     "Superpower",
     "Surf",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Avalugg",
+    "mega": null,
+    "ability": "Ice Body",
+    "item": "Leftovers",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Body Press",
+     "Wide Guard",
+     "Avalanche",
+     "Iron Defense"
+    ]
+   }
   },
   {
    "dex": 713,
@@ -21799,7 +25468,28 @@
     "Stone Edge",
     "Substitute",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Avalugg-Hisui",
+    "mega": null,
+    "ability": "Sturdy",
+    "item": "Wide Lens",
+    "nature": "Brave",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 32,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Rock Slide",
+     "Mountain Gale",
+     "Wide Guard",
+     "Body Press"
+    ]
+   }
   },
   {
    "dex": 715,
@@ -21888,7 +25578,28 @@
     "Whirlwind",
     "Wild Charge",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Noivern",
+    "mega": null,
+    "ability": "Frisk",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Tailwind",
+     "Draco Meteor",
+     "Protect",
+     "Air Slash"
+    ]
+   }
   },
   {
    "dex": 724,
@@ -21978,7 +25689,28 @@
     "Tailwind",
     "Trailblaze",
     "U-turn"
-   ]
+   ],
+   "default_set": {
+    "species": "Decidueye",
+    "mega": null,
+    "ability": "Long Reach",
+    "item": "Focus Sash",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Spirit Shackle",
+     "Protect",
+     "Leaf Blade",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 724,
@@ -22068,7 +25800,28 @@
     "Triple Arrows",
     "U-turn",
     "Upper Hand"
-   ]
+   ],
+   "default_set": {
+    "species": "Decidueye-Hisui",
+    "mega": null,
+    "ability": "Scrappy",
+    "item": "Scope Lens",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Leaf Blade",
+     "Triple Arrows",
+     "Protect",
+     "Sucker Punch"
+    ]
+   }
   },
   {
    "dex": 727,
@@ -22169,7 +25922,28 @@
     "Thunder Punch",
     "Trailblaze",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Incineroar",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Sitrus Berry",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Fake Out",
+     "Parting Shot",
+     "Flare Blitz",
+     "Darkest Lariat"
+    ]
+   }
   },
   {
    "dex": 730,
@@ -22256,7 +26030,28 @@
     "Weather Ball",
     "Whirlpool",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Primarina",
+    "mega": null,
+    "ability": "Liquid Voice",
+    "item": "Leftovers",
+    "nature": "Modest",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Hyper Voice",
+     "Protect",
+     "Moonblast",
+     "Calm Mind"
+    ]
+   }
   },
   {
    "dex": 733,
@@ -22334,7 +26129,28 @@
     "Throat Chop",
     "U-turn",
     "Uproar"
-   ]
+   ],
+   "default_set": {
+    "species": "Toucannon",
+    "mega": null,
+    "ability": "Skill Link",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Rock Blast",
+     "Beak Blast",
+     "Bullet Seed",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 740,
@@ -22444,7 +26260,28 @@
     "Upper Hand",
     "Wide Guard",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Crabominable-Mega",
+    "mega": "Mega Crabominable",
+    "ability": "Iron Fist",
+    "item": "Crabominite",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Ice Hammer",
+     "Protect",
+     "Drain Punch",
+     "Mach Punch"
+    ]
+   }
   },
   {
    "dex": 745,
@@ -22528,7 +26365,28 @@
     "Thunder Fang",
     "Trailblaze",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Lycanroc-Dusk",
+    "mega": null,
+    "ability": "Tough Claws",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Accelerock",
+     "Protect",
+     "Close Combat",
+     "Rock Slide"
+    ]
+   }
   },
   {
    "dex": 745,
@@ -22610,7 +26468,28 @@
     "Thunder Fang",
     "Trailblaze",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Lycanroc",
+    "mega": null,
+    "ability": "Sand Rush",
+    "item": "Focus Sash",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 0,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 32
+    },
+    "moves": [
+     "Rock Slide",
+     "Protect",
+     "Close Combat",
+     "Psychic Fangs"
+    ]
+   }
   },
   {
    "dex": 745,
@@ -22702,7 +26581,28 @@
     "Upper Hand",
     "Uproar",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Lycanroc-Midnight",
+    "mega": null,
+    "ability": "No Guard",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Stone Edge",
+     "Rock Slide",
+     "Protect",
+     "Iron Tail"
+    ]
+   }
   },
   {
    "dex": 748,
@@ -22778,7 +26678,28 @@
     "Venoshock",
     "Water Pulse",
     "Wide Guard"
-   ]
+   ],
+   "default_set": {
+    "species": "Toxapex",
+    "mega": null,
+    "ability": "Regenerator",
+    "item": "Leftovers",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 18,
+     "spa": 0,
+     "spd": 16,
+     "spe": 0
+    },
+    "moves": [
+     "Toxic",
+     "Infestation",
+     "Baneful Bunker",
+     "Wide Guard"
+    ]
+   }
   },
   {
    "dex": 750,
@@ -22847,7 +26768,28 @@
     "Substitute",
     "Sunny Day",
     "Superpower"
-   ]
+   ],
+   "default_set": {
+    "species": "Mudsdale",
+    "mega": null,
+    "ability": "Inner Focus",
+    "item": "Life Orb",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "High Horsepower",
+     "Protect",
+     "Rock Slide",
+     "Heavy Slam"
+    ]
+   }
   },
   {
    "dex": 752,
@@ -22922,7 +26864,28 @@
     "Wide Guard",
     "Wonder Room",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Araquanid",
+    "mega": null,
+    "ability": "Water Bubble",
+    "item": "Mystic Water",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Liquidation",
+     "Wide Guard",
+     "Protect",
+     "Leech Life"
+    ]
+   }
   },
   {
    "dex": 758,
@@ -23016,7 +26979,28 @@
     "Trailblaze",
     "Venoshock",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Salazzle",
+    "mega": null,
+    "ability": "Corrosion",
+    "item": "Focus Sash",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Sludge Bomb",
+     "Protect",
+     "Heat Wave"
+    ]
+   }
   },
   {
    "dex": 763,
@@ -23094,7 +27078,28 @@
     "Trop Kick",
     "U-turn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Tsareena",
+    "mega": null,
+    "ability": "Queenly Majesty",
+    "item": "Wide Lens",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Triple Axel",
+     "Power Whip",
+     "Protect",
+     "Trop Kick"
+    ]
+   }
   },
   {
    "dex": 765,
@@ -23183,7 +27188,28 @@
     "Wonder Room",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Oranguru",
+    "mega": null,
+    "ability": "Inner Focus",
+    "item": "Colbur Berry",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Instruct",
+     "Trick Room",
+     "Protect",
+     "Psychic"
+    ]
+   }
   },
   {
    "dex": 766,
@@ -23272,7 +27298,28 @@
     "Upper Hand",
     "Uproar",
     "Vacuum Wave"
-   ]
+   ],
+   "default_set": {
+    "species": "Passimian",
+    "mega": null,
+    "ability": "Defiant",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Knock Off",
+     "Rock Slide",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 768,
@@ -23385,7 +27432,28 @@
     "Waterfall",
     "Wide Guard",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Golisopod-Mega",
+    "mega": "Mega Golisopod",
+    "ability": "Tough Claws",
+    "item": "Golisopite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Leech Life",
+     "Iron Head",
+     "Protect",
+     "Sucker Punch"
+    ]
+   }
   },
   {
    "dex": 778,
@@ -23470,7 +27538,28 @@
     "Will-O-Wisp",
     "Wood Hammer",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Mimikyu",
+    "mega": null,
+    "ability": "Disguise",
+    "item": "Life Orb",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Play Rough",
+     "Trick Room",
+     "Shadow Sneak",
+     "Shadow Claw"
+    ]
+   }
   },
   {
    "dex": 780,
@@ -23557,6 +27646,7 @@
     "Outrage",
     "Play Rough",
     "Protect",
+    "Psych Up",
     "Rain Dance",
     "Rest",
     "Rock Slide",
@@ -23583,7 +27673,28 @@
     "Tri Attack",
     "Uproar",
     "Whirlwind"
-   ]
+   ],
+   "default_set": {
+    "species": "Drampa",
+    "mega": null,
+    "ability": "Cloud Nine",
+    "item": "Life Orb",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Earth Power",
+     "Dragon Pulse",
+     "Flamethrower"
+    ]
+   }
   },
   {
    "dex": 784,
@@ -23686,7 +27797,28 @@
     "Uproar",
     "Vacuum Wave",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Kommo-o",
+    "mega": null,
+    "ability": "Soundproof",
+    "item": "Leftovers",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Clanging Scales",
+     "Protect",
+     "Aura Sphere",
+     "Clangorous Soul"
+    ]
+   }
   },
   {
    "dex": 812,
@@ -23776,7 +27908,28 @@
     "Uproar",
     "Wood Hammer",
     "Worry Seed"
-   ]
+   ],
+   "default_set": {
+    "species": "Rillaboom",
+    "mega": null,
+    "ability": "Grassy Surge",
+    "item": "Miracle Seed",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Fake Out",
+     "Grassy Glide",
+     "Wood Hammer",
+     "U-turn"
+    ]
+   }
   },
   {
    "dex": 815,
@@ -23863,7 +28016,28 @@
     "Weather Ball",
     "Will-O-Wisp",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Cinderace",
+    "mega": null,
+    "ability": "Libero",
+    "item": "Life Orb",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Pyro Ball",
+     "Protect",
+     "High Jump Kick",
+     "U-turn"
+    ]
+   }
   },
   {
    "dex": 818,
@@ -23948,7 +28122,28 @@
     "Waterfall",
     "Weather Ball",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Inteleon",
+    "mega": null,
+    "ability": "Sniper",
+    "item": "Scope Lens",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Snipe Shot",
+     "Protect",
+     "Ice Beam",
+     "Focus Energy"
+    ]
+   }
   },
   {
    "dex": 823,
@@ -24028,7 +28223,28 @@
     "Taunt",
     "Thief",
     "U-turn"
-   ]
+   ],
+   "default_set": {
+    "species": "Corviknight",
+    "mega": null,
+    "ability": "Mirror Armor",
+    "item": "Leftovers",
+    "nature": "Careful",
+    "sps": {
+     "hp": 32,
+     "atk": 1,
+     "def": 1,
+     "spa": 0,
+     "spd": 15,
+     "spe": 17
+    },
+    "moves": [
+     "Brave Bird",
+     "Roost",
+     "Bulk Up",
+     "Tailwind"
+    ]
+   }
   },
   {
    "dex": 828,
@@ -24103,7 +28319,28 @@
     "Torment",
     "Trailblaze",
     "U-turn"
-   ]
+   ],
+   "default_set": {
+    "species": "Thievul",
+    "mega": null,
+    "ability": "Unburden",
+    "item": "Psychic Seed",
+    "nature": "Timid",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Snarl",
+     "Taunt",
+     "Fake Tears",
+     "Foul Play"
+    ]
+   }
   },
   {
    "dex": 841,
@@ -24172,7 +28409,28 @@
     "Sunny Day",
     "Trailblaze",
     "U-turn"
-   ]
+   ],
+   "default_set": {
+    "species": "Flapple",
+    "mega": null,
+    "ability": "Hustle",
+    "item": "Life Orb",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Grav Apple",
+     "Dragon Rush",
+     "Protect",
+     "U-turn"
+    ]
+   }
   },
   {
    "dex": 842,
@@ -24248,7 +28506,28 @@
     "Sweet Scent",
     "Trailblaze",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Appletun",
+    "mega": null,
+    "ability": "Thick Fat",
+    "item": "Sitrus Berry",
+    "nature": "Sassy",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 4,
+     "spd": 28,
+     "spe": 0
+    },
+    "moves": [
+     "Apple Acid",
+     "Leech Seed",
+     "Protect",
+     "Dragon Pulse"
+    ]
+   }
   },
   {
    "dex": 844,
@@ -24320,7 +28599,28 @@
     "Thunder Fang",
     "Wrap",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Sandaconda",
+    "mega": null,
+    "ability": "Sand Veil",
+    "item": "Bright Powder",
+    "nature": "Careful",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 0,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Minimize",
+     "High Horsepower",
+     "Body Press",
+     "Coil"
+    ]
+   }
   },
   {
    "dex": 849,
@@ -24413,7 +28713,28 @@
     "Volt Switch",
     "Wild Charge",
     "Zap Cannon"
-   ]
+   ],
+   "default_set": {
+    "species": "Toxtricity",
+    "mega": null,
+    "ability": "Punk Rock",
+    "item": "Life Orb",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Overdrive",
+     "Sludge Bomb",
+     "Protect",
+     "Boomburst"
+    ]
+   }
   },
   {
    "dex": 853,
@@ -24485,7 +28806,28 @@
     "Topsy-Turvy",
     "Waterfall",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Grapploct",
+    "mega": null,
+    "ability": "Technician",
+    "item": "Black Belt",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Storm Throw",
+     "Mach Punch",
+     "Detect",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 855,
@@ -24554,7 +28896,28 @@
     "Trick Room",
     "Will-O-Wisp",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Polteageist",
+    "mega": null,
+    "ability": "Weak Armor",
+    "item": "White Herb",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Shadow Ball",
+     "Shell Smash",
+     "Protect",
+     "Stored Power"
+    ]
+   }
   },
   {
    "dex": 858,
@@ -24638,7 +29001,28 @@
     "Trick",
     "Trick Room",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Hatterene",
+    "mega": null,
+    "ability": "Magic Bounce",
+    "item": "Life Orb",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dazzling Gleam",
+     "Trick Room",
+     "Expanding Force",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 861,
@@ -24727,7 +29111,28 @@
     "Trick",
     "Uproar",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Grimmsnarl",
+    "mega": null,
+    "ability": "Prankster",
+    "item": "Light Clay",
+    "nature": "Careful",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 0,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Light Screen",
+     "Parting Shot",
+     "Reflect",
+     "Spirit Break"
+    ]
+   }
   },
   {
    "dex": 863,
@@ -24825,7 +29230,28 @@
     "U-turn",
     "Uproar",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Perrserker",
+    "mega": null,
+    "ability": "Steely Spirit",
+    "item": "Focus Sash",
+    "nature": "Brave",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Fake Out",
+     "Iron Head",
+     "Close Combat",
+     "Helping Hand"
+    ]
+   }
   },
   {
    "dex": 865,
@@ -24897,7 +29323,8 @@
     "Superpower",
     "Swords Dance",
     "Throat Chop"
-   ]
+   ],
+   "default_set": null
   },
   {
    "dex": 866,
@@ -25015,7 +29442,28 @@
     "Uproar",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Mr. Rime",
+    "mega": null,
+    "ability": "Screen Cleaner",
+    "item": "Focus Sash",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Freeze-Dry",
+     "Trick Room",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 867,
@@ -25108,7 +29556,28 @@
     "Will-O-Wisp",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Runerigus",
+    "mega": null,
+    "ability": "Wandering Spirit",
+    "item": "Sitrus Berry",
+    "nature": "Impish",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 10,
+     "spa": 0,
+     "spd": 24,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Poltergeist",
+     "Earthquake",
+     "Will-O-Wisp"
+    ]
+   }
   },
   {
    "dex": 869,
@@ -25180,7 +29649,28 @@
     "Sweet Scent",
     "Tri Attack",
     "Wonder Room"
-   ]
+   ],
+   "default_set": {
+    "species": "Alcremie",
+    "mega": null,
+    "ability": "Aroma Veil",
+    "item": "Rocky Helmet",
+    "nature": "Bold",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Decorate",
+     "Dazzling Gleam",
+     "Helping Hand",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 870,
@@ -25275,7 +29765,28 @@
     "Upper Hand",
     "Uproar",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Falinks-Mega",
+    "mega": "Mega Falinks",
+    "ability": "Defiant",
+    "item": "Falinksite",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "No Retreat",
+     "Close Combat",
+     "Protect",
+     "Rock Slide"
+    ]
+   }
   },
   {
    "dex": 871,
@@ -25346,7 +29857,28 @@
     "Venoshock",
     "Wild Charge",
     "Zing Zap"
-   ]
+   ],
+   "default_set": {
+    "species": "Pincurchin",
+    "mega": null,
+    "ability": "Electric Surge",
+    "item": "Magnet",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Rising Voltage",
+     "Protect",
+     "Sucker Punch",
+     "Scald"
+    ]
+   }
   },
   {
    "dex": 876,
@@ -25416,7 +29948,28 @@
     "Trick Room",
     "Wish",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Indeedee-F",
+    "mega": null,
+    "ability": "Psychic Surge",
+    "item": "Rocky Helmet",
+    "nature": "Relaxed",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Follow Me",
+     "Psychic",
+     "Trick Room",
+     "Helping Hand"
+    ]
+   }
   },
   {
    "dex": 876,
@@ -25487,7 +30040,28 @@
     "Wish",
     "Wonder Room",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Indeedee",
+    "mega": null,
+    "ability": "Psychic Surge",
+    "item": "Choice Scarf",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Expanding Force",
+     "Trick Room",
+     "Imprison",
+     "Mystical Fire"
+    ]
+   }
   },
   {
    "dex": 877,
@@ -25576,7 +30150,28 @@
     "Uproar",
     "Volt Switch",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Morpeko",
+    "mega": null,
+    "ability": "Hunger Switch",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Aura Wheel",
+     "Fake Out",
+     "Parting Shot",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 887,
@@ -25664,7 +30259,28 @@
     "Tri Attack",
     "U-turn",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Dragapult",
+    "mega": null,
+    "ability": "Clear Body",
+    "item": "Life Orb",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Draco Meteor",
+     "Shadow Ball",
+     "Will-O-Wisp"
+    ]
+   }
   },
   {
    "dex": 899,
@@ -25750,7 +30366,28 @@
     "Uproar",
     "Wild Charge",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Wyrdeer",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Sitrus Berry",
+    "nature": "Sassy",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Skill Swap",
+     "Trick Room",
+     "Psyshield Bash",
+     "Psychic"
+    ]
+   }
   },
   {
    "dex": 900,
@@ -25832,7 +30469,28 @@
     "U-turn",
     "Vacuum Wave",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Kleavor",
+    "mega": null,
+    "ability": "Sharpness",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Stone Axe",
+     "X-Scissor",
+     "Protect",
+     "Close Combat"
+    ]
+   }
   },
   {
    "dex": 902,
@@ -25906,7 +30564,28 @@
     "Wave Crash",
     "Whirlpool",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Basculegion-F",
+    "mega": null,
+    "ability": "Swift Swim",
+    "item": "Focus Sash",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Shadow Ball",
+     "Muddy Water",
+     "Ice Beam",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 902,
@@ -25980,7 +30659,28 @@
     "Wave Crash",
     "Whirlpool",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Basculegion",
+    "mega": null,
+    "ability": "Adaptability",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Last Respects",
+     "Aqua Jet",
+     "Wave Crash",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 903,
@@ -26067,7 +30767,28 @@
     "Vacuum Wave",
     "Venoshock",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Sneasler",
+    "mega": null,
+    "ability": "Unburden",
+    "item": "White Herb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Close Combat",
+     "Dire Claw",
+     "Protect",
+     "Fake Out"
+    ]
+   }
   },
   {
    "dex": 904,
@@ -26152,7 +30873,28 @@
     "Venoshock",
     "Water Pulse",
     "Waterfall"
-   ]
+   ],
+   "default_set": {
+    "species": "Overqwil",
+    "mega": null,
+    "ability": "Intimidate",
+    "item": "Leftovers",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Minimize",
+     "Protect",
+     "Throat Chop",
+     "Stockpile"
+    ]
+   }
   },
   {
    "dex": 908,
@@ -26242,7 +30984,28 @@
     "Triple Axel",
     "U-turn",
     "Worry Seed"
-   ]
+   ],
+   "default_set": {
+    "species": "Meowscarada",
+    "mega": null,
+    "ability": "Protean",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Flower Trick",
+     "Knock Off",
+     "Triple Axel",
+     "U-turn"
+    ]
+   }
   },
   {
    "dex": 911,
@@ -26322,7 +31085,28 @@
     "Will-O-Wisp",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Skeledirge",
+    "mega": null,
+    "ability": "Unaware",
+    "item": "Leftovers",
+    "nature": "Modest",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Torch Song",
+     "Shadow Ball",
+     "Protect",
+     "Slack Off"
+    ]
+   }
   },
   {
    "dex": 914,
@@ -26405,7 +31189,28 @@
     "Water Pulse",
     "Wave Crash",
     "Whirlpool"
-   ]
+   ],
+   "default_set": {
+    "species": "Quaquaval",
+    "mega": null,
+    "ability": "Moxie",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Aqua Step",
+     "Close Combat",
+     "Protect",
+     "Detect"
+    ]
+   }
   },
   {
    "dex": 923,
@@ -26494,7 +31299,28 @@
     "Volt Switch",
     "Wild Charge",
     "Wish"
-   ]
+   ],
+   "default_set": {
+    "species": "Pawmot",
+    "mega": null,
+    "ability": "Iron Fist",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Double Shock",
+     "Close Combat",
+     "Fake Out",
+     "Revival Blessing"
+    ]
+   }
   },
   {
    "dex": 925,
@@ -26568,7 +31394,28 @@
     "Trailblaze",
     "U-turn",
     "Water Pulse"
-   ]
+   ],
+   "default_set": {
+    "species": "Maushold",
+    "mega": null,
+    "ability": "Friend Guard",
+    "item": "Wide Lens",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Follow Me",
+     "Protect",
+     "Population Bomb",
+     "Encore"
+    ]
+   }
   },
   {
    "dex": 930,
@@ -26636,7 +31483,28 @@
     "Terrain Pulse",
     "Trailblaze",
     "Weather Ball"
-   ]
+   ],
+   "default_set": {
+    "species": "Arboliva",
+    "mega": null,
+    "ability": "Seed Sower",
+    "item": "Life Orb",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Earth Power",
+     "Pollen Puff",
+     "Hyper Voice"
+    ]
+   }
   },
   {
    "dex": 931,
@@ -26704,7 +31572,8 @@
     "Torment",
     "U-turn",
     "Uproar"
-   ]
+   ],
+   "default_set": null
   },
   {
    "dex": 934,
@@ -26782,7 +31651,28 @@
     "Thunder Punch",
     "Wide Guard",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Garganacl",
+    "mega": null,
+    "ability": "Purifying Salt",
+    "item": "Leftovers",
+    "nature": "Impish",
+    "sps": {
+     "hp": 32,
+     "atk": 2,
+     "def": 32,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Salt Cure",
+     "Wide Guard",
+     "Recover",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 936,
@@ -26861,7 +31751,28 @@
     "Weather Ball",
     "Wide Guard",
     "Will-O-Wisp"
-   ]
+   ],
+   "default_set": {
+    "species": "Armarouge",
+    "mega": null,
+    "ability": "Flash Fire",
+    "item": "Focus Sash",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Expanding Force",
+     "Armor Cannon",
+     "Wide Guard",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 937,
@@ -26940,7 +31851,28 @@
     "Vacuum Wave",
     "Will-O-Wisp",
     "X-Scissor"
-   ]
+   ],
+   "default_set": {
+    "species": "Ceruledge",
+    "mega": null,
+    "ability": "Flash Fire",
+    "item": "Grassy Seed",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Bitter Blade",
+     "Protect",
+     "Shadow Sneak",
+     "Swords Dance"
+    ]
+   }
   },
   {
    "dex": 939,
@@ -27003,7 +31935,28 @@
     "Weather Ball",
     "Wild Charge",
     "Zap Cannon"
-   ]
+   ],
+   "default_set": {
+    "species": "Bellibolt",
+    "mega": null,
+    "ability": "Electromorphosis",
+    "item": "Magnet",
+    "nature": "Quiet",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 20,
+     "spa": 0,
+     "spd": 14,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Parabolic Charge",
+     "Soak",
+     "Thunderbolt"
+    ]
+   }
   },
   {
    "dex": 943,
@@ -27071,7 +32024,28 @@
     "Thunder Fang",
     "Trailblaze",
     "Wild Charge"
-   ]
+   ],
+   "default_set": {
+    "species": "Mabosstiff",
+    "mega": null,
+    "ability": "Guard Dog",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Psychic Fangs",
+     "Protect",
+     "Crunch",
+     "Ice Fang"
+    ]
+   }
   },
   {
    "dex": 952,
@@ -27166,7 +32140,28 @@
     "Will-O-Wisp",
     "Worry Seed",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Scovillain-Mega",
+    "mega": "Mega Scovillain",
+    "ability": "Spicy Spray",
+    "item": "Scovillainite",
+    "nature": "Calm",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 19,
+     "spa": 0,
+     "spd": 15,
+     "spe": 0
+    },
+    "moves": [
+     "Rage Powder",
+     "Protect",
+     "Overheat",
+     "Giga Drain"
+    ]
+   }
   },
   {
    "dex": 956,
@@ -27247,7 +32242,28 @@
     "U-turn",
     "Uproar",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Espathra",
+    "mega": null,
+    "ability": "Speed Boost",
+    "item": "Electric Seed",
+    "nature": "Modest",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Lumina Crash",
+     "Calm Mind",
+     "Baton Pass"
+    ]
+   }
   },
   {
    "dex": 959,
@@ -27319,7 +32335,28 @@
     "Thief",
     "Thunder Wave",
     "Wood Hammer"
-   ]
+   ],
+   "default_set": {
+    "species": "Tinkaton",
+    "mega": null,
+    "ability": "Mold Breaker",
+    "item": "Focus Sash",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 1,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Fake Out",
+     "Gigaton Hammer",
+     "Protect",
+     "Play Rough"
+    ]
+   }
   },
   {
    "dex": 964,
@@ -27400,7 +32437,28 @@
     "Wave Crash",
     "Whirlpool",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Palafin",
+    "mega": null,
+    "ability": "Zero to Hero",
+    "item": "Mystic Water",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Jet Punch",
+     "Wave Crash",
+     "Protect",
+     "Flip Turn"
+    ]
+   }
   },
   {
    "dex": 968,
@@ -27463,7 +32521,28 @@
     "Stomping Tantrum",
     "Substitute",
     "Wrap"
-   ]
+   ],
+   "default_set": {
+    "species": "Orthworm",
+    "mega": null,
+    "ability": "Earth Eater",
+    "item": "Sitrus Berry",
+    "nature": "Impish",
+    "sps": {
+     "hp": 31,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 0,
+     "spe": 3
+    },
+    "moves": [
+     "Body Press",
+     "Shed Tail",
+     "Heavy Slam",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 970,
@@ -27555,7 +32634,28 @@
     "Toxic",
     "Toxic Spikes",
     "Venoshock"
-   ]
+   ],
+   "default_set": {
+    "species": "Glimmora",
+    "mega": null,
+    "ability": "Toxic Debris",
+    "item": "Focus Sash",
+    "nature": "Modest",
+    "sps": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Power Gem",
+     "Sludge Bomb",
+     "Earth Power",
+     "Spiky Shield"
+    ]
+   }
   },
   {
    "dex": 972,
@@ -27630,7 +32730,28 @@
     "Will-O-Wisp",
     "Yawn",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Houndstone",
+    "mega": null,
+    "ability": "Sand Rush",
+    "item": "Life Orb",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 2,
+     "atk": 29,
+     "def": 7,
+     "spa": 0,
+     "spd": 0,
+     "spe": 28
+    },
+    "moves": [
+     "Last Respects",
+     "Protect",
+     "Ally Switch",
+     "Substitute"
+    ]
+   }
   },
   {
    "dex": 979,
@@ -27696,6 +32817,7 @@
     "Phantom Force",
     "Poison Jab",
     "Protect",
+    "Psych Up",
     "Rage Fist",
     "Rain Dance",
     "Rest",
@@ -27730,7 +32852,28 @@
     "U-turn",
     "Uproar",
     "Vacuum Wave"
-   ]
+   ],
+   "default_set": {
+    "species": "Annihilape",
+    "mega": null,
+    "ability": "Defiant",
+    "item": "Choice Scarf",
+    "nature": "Jolly",
+    "sps": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Rage Fist",
+     "Protect",
+     "Close Combat",
+     "Drain Punch"
+    ]
+   }
   },
   {
    "dex": 981,
@@ -27825,7 +32968,28 @@
     "Uproar",
     "Wish",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Farigiraf",
+    "mega": null,
+    "ability": "Armor Tail",
+    "item": "Sitrus Berry",
+    "nature": "Calm",
+    "sps": {
+     "hp": 31,
+     "atk": 0,
+     "def": 15,
+     "spa": 0,
+     "spd": 20,
+     "spe": 0
+    },
+    "moves": [
+     "Trick Room",
+     "Helping Hand",
+     "Psychic",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 983,
@@ -27903,7 +33067,28 @@
     "Torment",
     "X-Scissor",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Kingambit",
+    "mega": null,
+    "ability": "Defiant",
+    "item": "Chople Berry",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch",
+     "Iron Head",
+     "Protect"
+    ]
+   }
   },
   {
    "dex": 998,
@@ -28000,7 +33185,28 @@
     "Swords Dance",
     "Thunder Fang",
     "Zen Headbutt"
-   ]
+   ],
+   "default_set": {
+    "species": "Baxcalibur-Mega",
+    "mega": "Mega Baxcalibur",
+    "ability": "Thermal Exchange",
+    "item": "Baxcalibrite",
+    "nature": "Adamant",
+    "sps": {
+     "hp": 18,
+     "atk": 25,
+     "def": 1,
+     "spa": 0,
+     "spd": 17,
+     "spe": 5
+    },
+    "moves": [
+     "Protect",
+     "Glaive Rush",
+     "Ice Shard",
+     "Swords Dance"
+    ]
+   }
   },
   {
    "dex": 1000,
@@ -28066,7 +33272,28 @@
     "Thunder Punch",
     "Thunderbolt",
     "Trick"
-   ]
+   ],
+   "default_set": {
+    "species": "Gholdengo",
+    "mega": null,
+    "ability": "Good as Gold",
+    "item": "Life Orb",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Make It Rain",
+     "Shadow Ball",
+     "Protect",
+     "Nasty Plot"
+    ]
+   }
   },
   {
    "dex": 1013,
@@ -28125,7 +33352,28 @@
     "Substitute",
     "Trick Room",
     "Uproar"
-   ]
+   ],
+   "default_set": {
+    "species": "Sinistcha",
+    "mega": null,
+    "ability": "Hospitality",
+    "item": "Rocky Helmet",
+    "nature": "Bold",
+    "sps": {
+     "hp": 29,
+     "atk": 0,
+     "def": 14,
+     "spa": 0,
+     "spd": 23,
+     "spe": 0
+    },
+    "moves": [
+     "Matcha Gotcha",
+     "Rage Powder",
+     "Protect",
+     "Trick Room"
+    ]
+   }
   },
   {
    "dex": 1018,
@@ -28200,7 +33448,28 @@
     "Thunder",
     "Thunder Wave",
     "Thunderbolt"
-   ]
+   ],
+   "default_set": {
+    "species": "Archaludon",
+    "mega": null,
+    "ability": "Stamina",
+    "item": "Leftovers",
+    "nature": "Timid",
+    "sps": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Electro Shot",
+     "Protect",
+     "Dragon Pulse",
+     "Flash Cannon"
+    ]
+   }
   },
   {
    "dex": 1019,
@@ -28276,7 +33545,28 @@
     "Syrup Bomb",
     "Uproar",
     "Yawn"
-   ]
+   ],
+   "default_set": {
+    "species": "Hydrapple",
+    "mega": null,
+    "ability": "Regenerator",
+    "item": "Life Orb",
+    "nature": "Modest",
+    "sps": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Protect",
+     "Fickle Beam",
+     "Earth Power",
+     "Giga Drain"
+    ]
+   }
   }
  ]
 }

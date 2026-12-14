@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wireframe — 5 Compact Live Draft Trackers (Light &amp; Dark Mode)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       THEME TOKENS (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #f6f7fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8f7fc;
+      --bg-subtle: #eeeaf8;
+      --bg-topbar: rgba(255, 255, 255, 0.88);
+      --text-primary: #282a38;
+      --text-secondary: #565367;
+      --text-muted: #858597;
+      --border: #e9eaf1;
+      --border-strong: #d4cee6;
+      --purple: #7761d9;
+      --purple-dark: #654bc9;
+      --purple-soft: #eeebfa;
+      --purple-text: #563cc4;
+      --gold: #ffd166;
+      --gold-ink: #1e1633;
+      --amber-text: #b85d00;
+      --amber-bg: #fff3db;
+      --amber-border: #ebb160;
+      --tracker-dark-bg: #2d2d43;
+      --tracker-dark-border: #3d3d5c;
+      --shadow-soft: 0 4px 16px rgba(30, 27, 46, 0.07);
+      --shadow-float: 0 12px 32px rgba(24, 20, 44, 0.22);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0f0e14;
+      --bg-surface: #16141a;
+      --bg-elevated: #1e1a28;
+      --bg-subtle: #252034;
+      --bg-topbar: rgba(22, 20, 26, 0.88);
+      --text-primary: #d5d7e1;
+      --text-secondary: #b4b2c1;
+      --text-muted: #8c8c9d;
+      --border: #2b2e43;
+      --border-strong: #41385a;
+      --purple: #7761d9;
+      --purple-dark: #654bc9;
+      --purple-soft: #211b34;
+      --purple-text: #c2b2ff;
+      --gold: #ffd166;
+      --gold-ink: #1e1633;
+      --amber-text: #f7b955;
+      --amber-bg: #362814;
+      --amber-border: #8a6128;
+      --tracker-dark-bg: #1b1829;
+      --tracker-dark-border: #352d4b;
+      --shadow-soft: 0 6px 22px rgba(0, 0, 0, 0.35);
+      --shadow-float: 0 14px 38px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+    /* ==========================================================================
+       PROTOTYPE CONTROL BAR (TOP OF WIREFRAME PAGE)
+       ========================================================================== */
+    .proto-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 22px;
+      background: #141122;
+      color: #f3effe;
+      border-bottom: 2px solid #7761d9;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+    .proto-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .proto-left a {
+      color: #c5b4ff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .proto-left a:hover { background: rgba(255, 255, 255, 0.14); }
+    .proto-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .proto-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proto-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+    .proto-group-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a398c9;
+      padding: 0 7px;
+    }
+    .proto-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #d6cef2;
+      transition: background 0.15s, color 0.15s;
+    }
+    .proto-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .proto-btn.active {
+      background: #7761d9;
+      color: #ffffff;
+    }
+    .proto-btn.your-turn-btn.active {
+      background: #ffd166;
+      color: #1e1633;
+    }
+
+    /* ==========================================================================
+       OPTION EXPLAINER BANNER
+       ========================================================================== */
+    .option-explainer {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .option-explainer strong {
+      font-family: 'Manrope', sans-serif;
+      color: var(--purple-text);
+      font-weight: 800;
+    }
+    .option-explainer span { color: var(--text-secondary); }
+
+    /* ==========================================================================
+       SIMULATED APP SHELL (SIDEBAR + TOPBAR + CATALOG PAGE)
+       ========================================================================== */
+    .app-frame {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      min-height: calc(100vh - 96px);
+      position: relative;
+    }
+
+    .mock-sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 26px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mock-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px 22px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .mock-brand-ball {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ef5350 46%, #282a38 46%, #282a38 54%, #ffffff 54%);
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .mock-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-align: left;
+    }
+    .mock-nav-item.active {
+      background: var(--purple-soft);
+      color: var(--purple-text);
+      font-weight: 700;
+    }
+    .mock-nav-dot {
+      margin-left: auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+    .mock-sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+    }
+    .mock-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .mock-main-shell {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .mock-topbar {
+      min-height: 70px;
+      padding: 10px 32px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-topbar);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .mock-breadcrumb {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .mock-breadcrumb strong { color: var(--text-primary); font-weight: 600; }
+    .mock-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ec994;
+      margin-right: 5px;
+    }
+
+    .mock-workspace {
+      padding: 24px 32px 60px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .mock-page-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .mock-page-heading h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .mock-season-badge {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Mock non-draft screen content (e.g., Catalog & Favorites) */
+    .mock-toolbar {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .mock-poke-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+    .mock-poke-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+    }
+    .mock-poke-card h3 { font-size: 14px; font-weight: 800; }
+    .mock-type-row { display: flex; gap: 5px; }
+    .mock-type-pill {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SHARED ANIMATIONS & TOKENS FOR COMPACT TRACKERS
+       ========================================================================== */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    @keyframes your-turn-glow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.35), 0 6px 20px rgba(119, 97, 217, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(255, 209, 102, 0.55), 0 8px 26px rgba(119, 97, 217, 0.55);
+      }
+    }
+
+    .tracker-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #bfa6ff;
+      display: inline-block;
+      animation: pulse-dot 1.4s infinite;
+      flex-shrink: 0;
+    }
+    .is-your-turn .tracker-pulse {
+      background: #1e1633;
+    }
+
+    .tracker-coord {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e6deff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .tracker-timer {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .is-your-turn .tracker-timer {
+      color: var(--gold);
+    }
+    .tracker-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .tracker-cta:hover { background: rgba(255, 255, 255, 0.24); }
+    .is-your-turn .tracker-cta {
+      background: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    /* Hide inactive wireframe options */
+    [data-option-slot] { display: none !important; }
+    body[data-active-option="1"] [data-option-slot="1"],
+    body[data-active-option="2"] [data-option-slot="2"],
+    body[data-active-option="3"] [data-option-slot="3"],
+    body[data-active-option="4"] [data-option-slot="4"],
+    body[data-active-option="5"] [data-option-slot="5"] {
+      display: flex !important;
+    }
+    body[data-active-option="5"] .default-season-badge {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       OPTION 1: TOPBAR CENTER "LIVE TICKER PILL"
+       ========================================================================== */
+    .opt1-topbar-pill {
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--tracker-dark-bg);
+      border: 1.5px solid var(--tracker-dark-border);
+      color: #f8f5ff;
+      font-size: 11px;
+      box-shadow: var(--shadow-soft);
+    }
+    .opt1-topbar-pill.is-your-turn {
+      background: linear-gradient(120deg, #322461, #49328a, #2d2d43);
+      border-color: var(--gold);
+      animation: your-turn-glow 2s infinite;
+    }
+    .opt1-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .opt1-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .opt1-muted { color: #c4bce0; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .opt1-you-badge {
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================================================
+       OPTION 2: SLIM 40px SUB-HEADER RIBBON (FULL-WIDTH TICKER)
+       ========================================================================== */
+    .opt2-ribbon {
+      position: sticky;
+      top: 49px;
+      z-index: 40;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 32px;
+      background: var(--tracker-dark-bg);
+      border-bottom: 1.5px solid var(--tracker-dark-border);
+      color: #f8f5ff;
+      font-size: 11px;
+      flex-wrap: wrap;
+    }
+    .opt2-ribbon.is-your-turn {
+      background: linear-gradient(90deg, #2d1f59 0%, #49328a 50%, #271b4a 100%);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(119, 97, 217, 0.35);
+    }
+    .opt2-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .opt2-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .opt2-item.active {
+      background: rgba(119, 97, 217, 0.32);
+      border-color: #b7a2ff;
+    }
+    .opt2-ribbon.is-your-turn .opt2-item.active {
+      background: rgba(255, 209, 102, 0.18);
+      border-color: var(--gold);
+    }
+    .opt2-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #c5bde0;
+    }
+    .opt2-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       OPTION 3: SIDEBAR "LIVE DRAFT MINI-CARD"
+       ========================================================================== */
+    .opt3-sidebar-card {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 11px;
+      background: var(--tracker-dark-bg);
+      border: 1.5px solid var(--tracker-dark-border);
+      color: #f8f5ff;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-soft);
+    }
+    .opt3-sidebar-card.is-your-turn {
+      background: linear-gradient(145deg, #322461, #49328a, #24193d);
+      border-color: var(--gold);
+      animation: your-turn-glow 2s infinite;
+    }
+    .opt3-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .opt3-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #d6cbff;
+    }
+    .opt3-sidebar-card.is-your-turn .opt3-badge {
+      background: var(--gold);
+      color: var(--gold-ink);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .opt3-current-team {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .opt3-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .opt3-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .opt3-row span { color: #bfb8d9; font-size: 10px; }
+    .opt3-row strong { font-size: 11px; color: #fff; }
+
+    /* ==========================================================================
+       OPTION 4: FLOATING BOTTOM-RIGHT "PICTURE-IN-PICTURE" PILL
+       ========================================================================== */
+    .opt4-floating-hud {
+      position: fixed;
+      right: 24px;
+      bottom: 22px;
+      z-index: 120;
+      width: 350px;
+      border-radius: 14px;
+      background: var(--tracker-dark-bg);
+      border: 1.5px solid var(--tracker-dark-border);
+      color: #f8f5ff;
+      padding: 13px 15px;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-float);
+    }
+    .opt4-floating-hud.is-your-turn {
+      background: linear-gradient(135deg, #322461, #49328a, #24193d);
+      border: 2px solid var(--gold);
+      animation: your-turn-glow 2s infinite;
+    }
+    .opt4-floating-hud.minimized {
+      width: auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+    }
+    .opt4-floating-hud.minimized .opt4-body {
+      display: none;
+    }
+    .opt4-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .opt4-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt4-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .opt4-mini-box {
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 10px;
+    }
+    .opt4-mini-box span {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #c2badd;
+      margin-bottom: 2px;
+    }
+    .opt4-mini-box strong {
+      display: block;
+      font-size: 11px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       OPTION 5: COMPACT PAGE-HEADING SPLIT BAR
+       ========================================================================== */
+    .opt5-heading-strip {
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: var(--tracker-dark-bg);
+      border: 1.5px solid var(--tracker-dark-border);
+      color: #f8f5ff;
+      font-size: 11px;
+      box-shadow: var(--shadow-soft);
+      flex-wrap: wrap;
+    }
+    .opt5-heading-strip.is-your-turn {
+      background: linear-gradient(125deg, #322461, #49328a, #2d2d43);
+      border: 2px solid var(--gold);
+      animation: your-turn-glow 2s infinite;
+    }
+    .opt5-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .opt5-chip.current {
+      background: rgba(119, 97, 217, 0.34);
+      border-color: #c2b0ff;
+    }
+    .opt5-heading-strip.is-your-turn .opt5-chip.current {
+      background: rgba(255, 209, 102, 0.2);
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+<body data-active-option="1">
+
+  <!-- INTERACTIVE PROTOTYPE BAR -->
+  <header class="proto-toolbar">
+    <div class="proto-left">
+      <a href="index.html">← All Wireframes</a>
+      <span class="proto-title">Compact Live Draft Tracker — 5 Placement Wireframes</span>
+    </div>
+    <div class="proto-controls">
+      <div class="proto-group" role="group" aria-label="Choose wireframe option">
+        <span class="proto-group-label">Layout</span>
+        <button class="proto-btn active" onclick="setOption(1, this)">1 · Topbar Pill</button>
+        <button class="proto-btn" onclick="setOption(2, this)">2 · Slim Ribbon</button>
+        <button class="proto-btn" onclick="setOption(3, this)">3 · Sidebar Card</button>
+        <button class="proto-btn" onclick="setOption(4, this)">4 · Floating Corner</button>
+        <button class="proto-btn" onclick="setOption(5, this)">5 · Page-Heading Bar</button>
+      </div>
+
+      <div class="proto-group" role="group" aria-label="Choose turn state">
+        <span class="proto-group-label">Turn State</span>
+        <button class="proto-btn active" id="btn-other-turn" onclick="setTurnState('other')">Other Team Picking</button>
+        <button class="proto-btn your-turn-btn" id="btn-your-turn" onclick="setTurnState('you')">⚡ YOUR TURN!</button>
+      </div>
+
+      <div class="proto-group" role="group" aria-label="Choose theme">
+        <button class="proto-btn" id="btn-light" onclick="setTheme('light')">☀️ Light</button>
+        <button class="proto-btn active" id="btn-dark" onclick="setTheme('dark')">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="option-explainer" id="explainer-bar">
+    <div>
+      <strong id="explainer-title">Option 1: Topbar Center "Live Ticker Pill"</strong> —
+      <span id="explainer-desc">Sits inside the existing 70px top header bar between the breadcrumb and the right-hand actions. Takes zero extra vertical height.</span>
+    </div>
+    <span>Viewing from: <strong>Catalog &amp; favorites</strong> (while draft is live)</span>
+  </div>
+
+  <!-- SIMULATED APP FRAME -->
+  <div class="app-frame">
+    <!-- LEFT SIDEBAR -->
+    <aside class="mock-sidebar">
+      <div class="mock-brand">
+        <span class="mock-brand-ball"></span>
+        <span>Pokémon<br/>Draft</span>
+      </div>
+      <div class="mock-nav-item">
+        <span>⊞ Draft room</span>
+        <span class="mock-nav-dot"></span>
+      </div>
+      <div class="mock-nav-item">
+        <span>▦ Draft board</span>
+      </div>
+      <div class="mock-nav-item active">
+        <span>★ Catalog &amp; favorites</span>
+      </div>
+      <div class="mock-nav-item"><span>🏆 Tournament</span></div>
+      <div class="mock-nav-item"><span>📅 Availability</span></div>
+      <div class="mock-nav-item"><span>👥 Teams &amp; rosters</span></div>
+      <div class="mock-nav-item"><span>🕓 Draft activity</span></div>
+      <div class="mock-nav-item"><span>⚙️ League settings</span></div>
+
+      <!-- ====================================================================
+           OPTION 3: SIDEBAR LIVE DRAFT MINI-CARD
+           ==================================================================== -->
+      <div class="opt3-sidebar-card tracker-node" data-option-slot="3">
+        <div class="opt3-top">
+          <span class="opt3-badge">
+            <span class="tracker-pulse"></span>
+            <span class="state-label-short">ON THE CLOCK</span>
+          </span>
+          <span class="tracker-timer" style="font-size: 14px;">⏱ 01:42</span>
+        </div>
+
+        <div class="opt3-current-team">
+          <span class="mock-avatar state-avatar" style="background: #22c55e;">CB</span>
+          <div style="min-width: 0; flex: 1;">
+            <strong class="state-team" style="display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Celadon Bloom</strong>
+            <small class="state-sub" style="font-size: 10px; color: #cbc3e6;">R2 · Pick 2.01 (#4/60)</small>
+          </div>
+        </div>
+
+        <div class="opt3-rows">
+          <div class="opt3-row">
+            <span>◄ Prev (1.03):</span>
+            <strong>Kingambit · 18p</strong>
+          </div>
+          <div class="opt3-row">
+            <span>Next (2.02):</span>
+            <strong class="state-next">★ You (On Deck)</strong>
+          </div>
+          <div class="opt3-row">
+            <span class="state-subseq-label">Your subseq:</span>
+            <strong style="color: #ffd166;">3.02 (#8 · in 4)</strong>
+          </div>
+        </div>
+
+        <button class="tracker-cta" style="width: 100%; justify-content: center; margin-top: 2px;">
+          <span class="state-cta-text">Open Draft Room →</span>
+        </button>
+      </div>
+
+      <div class="mock-sidebar-footer">
+        <span class="mock-avatar" style="background: #7761d9;">VV</span>
+        <div>
+          <strong style="display: block;">Alice</strong>
+          <small style="color: var(--text-muted);">Vermilion Volt</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div class="mock-main-shell">
+      <!-- TOPBAR -->
+      <header class="mock-topbar">
+        <div class="mock-breadcrumb">
+          Workspace <span>›</span> <strong>Catalog &amp; favorites</strong>
+        </div>
+
+        <!-- ==================================================================
+             OPTION 1: TOPBAR CENTER "LIVE TICKER PILL"
+             ================================================================== -->
+        <div class="opt1-topbar-pill tracker-node" data-option-slot="1">
+          <div class="opt1-seg">
+            <span class="opt1-muted">◄ Prev</span>
+            <span class="tracker-coord">1.03</span>
+            <strong>Kingambit</strong>
+          </div>
+          <span class="opt1-divider"></span>
+          <div class="opt1-seg">
+            <span class="tracker-pulse"></span>
+            <span class="opt1-you-badge state-you-pill" style="display: none;">⚡ YOUR TURN</span>
+            <span class="tracker-coord">2.01</span>
+            <strong class="state-team">Celadon Bloom</strong>
+            <span class="tracker-timer">⏱ 01:42</span>
+          </div>
+          <span class="opt1-divider"></span>
+          <div class="opt1-seg">
+            <span class="opt1-muted">Next ►</span>
+            <strong class="state-next" style="color: #ffd166;">★ You (2.02)</strong>
+            <small class="state-subseq-inline" style="color: #cbc3e6;">(Then 3.02)</small>
+          </div>
+          <button class="tracker-cta">
+            <span class="state-cta-text">Room →</span>
+          </button>
+        </div>
+
+        <div class="mock-topbar-right">
+          <span><i class="live-dot"></i>Live updates</span>
+          <span>☀️ / 🌙</span>
+        </div>
+      </header>
+
+      <!-- ====================================================================
+           OPTION 2: SLIM 40px SUB-HEADER RIBBON
+           ==================================================================== -->
+      <div class="opt2-ribbon tracker-node" data-option-slot="2">
+        <div class="opt2-strip">
+          <div class="opt2-item">
+            <span class="opt2-tag">◄ Prev (1.03)</span>
+            <strong>Kingambit</strong>
+            <small style="color: #c5bde0;">Celadon · 18p</small>
+          </div>
+
+          <div class="opt2-item active">
+            <span class="tracker-pulse"></span>
+            <span class="opt2-tag state-label-short" style="color: #fff;">ON CLOCK (2.01 · #4)</span>
+            <strong class="state-team">Celadon Bloom</strong>
+          </div>
+
+          <div class="opt2-item">
+            <span class="opt2-tag">Next (2.02) ►</span>
+            <strong class="state-next" style="color: #ffd166;">★ Vermilion Volt (You)</strong>
+          </div>
+
+          <div class="opt2-item">
+            <span class="opt2-tag state-subseq-label">Your Subseq Pick:</span>
+            <strong style="color: #ffd166;">3.02 (#8 · in 4)</strong>
+          </div>
+        </div>
+
+        <div class="opt2-right">
+          <span class="tracker-timer" style="font-size: 16px;">⏱ 01:42</span>
+          <button class="tracker-cta">
+            <span class="state-cta-text">Go to Draft Room →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- WORKSPACE BODY (MOCK CATALOG SCREEN) -->
+      <main class="mock-workspace">
+        <div class="mock-page-heading">
+          <h1>Catalog &amp; favorites</h1>
+
+          <span class="mock-season-badge default-season-badge">🏆 Kanto Premier League</span>
+
+          <!-- ================================================================
+               OPTION 5: COMPACT PAGE-HEADING SPLIT BAR
+               ================================================================ -->
+          <div class="opt5-heading-strip tracker-node" data-option-slot="5">
+            <div class="opt5-chip">
+              <span style="color: #c4bce0; font-size: 10px; font-weight: 800;">◄ 1.03</span>
+              <strong>Kingambit (18p)</strong>
+            </div>
+
+            <div class="opt5-chip current">
+              <span class="tracker-pulse"></span>
+              <span class="tracker-coord">2.01</span>
+              <strong class="state-team">Celadon Bloom</strong>
+              <span class="tracker-timer">⏱ 01:42</span>
+            </div>
+
+            <div class="opt5-chip">
+              <span style="color: #c4bce0; font-size: 10px; font-weight: 800;">Next ►</span>
+              <strong class="state-next" style="color: #ffd166;">★ You (2.02)</strong>
+              <span style="color: #c4bce0;">·</span>
+              <small style="color: #e4dcff;">Subseq: <strong>3.02 (#8)</strong></small>
+            </div>
+
+            <button class="tracker-cta">
+              <span class="state-cta-text">Draft Room →</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mock-toolbar">
+          <span><strong>★ Favorites shortlist:</strong> My Kanto Targets (14 saved)</span>
+          <span>Showing 412 available Pokémon · Context: You are browsing outside the Draft Room</span>
+        </div>
+
+        <div class="mock-grid">
+          <div class="mock-poke-card">
+            <div class="mock-poke-circle">⚡</div>
+            <h3>Zapdos</h3>
+            <div class="mock-type-row">
+              <span class="mock-type-pill">Electric</span>
+              <span class="mock-type-pill">Flying</span>
+            </div>
+            <strong style="color: var(--purple-text);">19 pts</strong>
+          </div>
+          <div class="mock-poke-card">
+            <div class="mock-poke-circle">🌊</div>
+            <h3>Suicune</h3>
+            <div class="mock-type-row">
+              <span class="mock-type-pill">Water</span>
+            </div>
+            <strong style="color: var(--purple-text);">16 pts</strong>
+          </div>
+          <div class="mock-poke-card">
+            <div class="mock-poke-circle">🔥</div>
+            <h3>Heatran</h3>
+            <div class="mock-type-row">
+              <span class="mock-type-pill">Fire</span>
+              <span class="mock-type-pill">Steel</span>
+            </div>
+            <strong style="color: var(--purple-text);">18 pts</strong>
+          </div>
+          <div class="mock-poke-card">
+            <div class="mock-poke-circle">🧚</div>
+            <h3>Clefable</h3>
+            <div class="mock-type-row">
+              <span class="mock-type-pill">Fairy</span>
+            </div>
+            <strong style="color: var(--purple-text);">15 pts</strong>
+          </div>
+          <div class="mock-poke-card">
+            <div class="mock-poke-circle">🌱</div>
+            <h3>Rillaboom</h3>
+            <div class="mock-type-row">
+              <span class="mock-type-pill">Grass</span>
+            </div>
+            <strong style="color: var(--purple-text);">17 pts</strong>
+          </div>
+          <div class="mock-poke-card">
+            <div class="mock-poke-circle">👻</div>
+            <h3>Gholdengo</h3>
+            <div class="mock-type-row">
+              <span class="mock-type-pill">Steel</span>
+              <span class="mock-type-pill">Ghost</span>
+            </div>
+            <strong style="color: var(--purple-text);">19 pts</strong>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ======================================================================
+         OPTION 4: FLOATING BOTTOM-RIGHT PICTURE-IN-PICTURE PILL
+         ====================================================================== -->
+    <aside class="opt4-floating-hud tracker-node" id="opt4-hud" data-option-slot="4" aria-label="Floating live draft tracker">
+      <div class="opt4-head">
+        <div style="display: flex; align-items: center; gap: 7px;">
+          <span class="tracker-pulse"></span>
+          <span class="tracker-coord">2.01 · #4</span>
+          <strong class="state-team" style="font-size: 12px;">Celadon Bloom</strong>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="tracker-timer" style="font-size: 14px;">⏱ 01:42</span>
+          <button class="tracker-cta" onclick="toggleHudMinimize()" id="hud-min-btn" title="Minimize or expand">–</button>
+        </div>
+      </div>
+
+      <div class="opt4-body">
+        <div class="opt4-mini-grid">
+          <div class="opt4-mini-box">
+            <span>◄ Previous (1.03)</span>
+            <strong>Kingambit · 18p</strong>
+          </div>
+          <div class="opt4-mini-box">
+            <span>Next Pick (2.02) ►</span>
+            <strong class="state-next" style="color: #ffd166;">★ You (On Deck)</strong>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; padding-top: 2px;">
+          <span style="color: #cbc3e6;">Your subseq: <strong style="color: #ffd166;">3.02 (#8 · in 4)</strong></span>
+          <button class="tracker-cta">
+            <span class="state-cta-text">Open Room →</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const EXPLAINERS = {
+      1: {
+        title: 'Option 1: Topbar Center "Live Ticker Pill"',
+        desc: 'Lives inside the existing 70px top header bar between the breadcrumb and the right-hand actions. Takes 0px of extra vertical height.'
+      },
+      2: {
+        title: 'Option 2: Slim 40px "Sub-Header Ribbon"',
+        desc: 'A sticky full-width horizontal broadcast strip directly below the topbar. Fits Previous, Current, Next, Your Subsequent Pick, and Timer on one line.'
+      },
+      3: {
+        title: 'Option 3: Sidebar "Live Draft Mini-Card"',
+        desc: 'Docked inside the left navigation sidebar above your profile. Keeps the main workspace 100% untouched.'
+      },
+      4: {
+        title: 'Option 4: Floating Bottom-Right "Picture-in-Picture" HUD',
+        desc: 'Pinned in the bottom-right corner as you scroll down long pages. Includes a [–] button to collapse into a tiny timer pill.'
+      },
+      5: {
+        title: 'Option 5: Compact Page-Heading Split Bar',
+        desc: 'Replaces the static Season Badge on the right side of the page title row with a 3-chip live status bar.'
+      }
+    };
+
+    function setOption(num, btn) {
+      document.body.setAttribute('data-active-option', String(num));
+      btn.parentElement.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('explainer-title').textContent = EXPLAINERS[num].title;
+      document.getElementById('explainer-desc').textContent = EXPLAINERS[num].desc;
+    }
+
+    function setTurnState(mode) {
+      const isYou = mode === 'you';
+      document.getElementById('btn-other-turn').classList.toggle('active', !isYou);
+      document.getElementById('btn-your-turn').classList.toggle('active', isYou);
+
+      document.querySelectorAll('.tracker-node').forEach(node => {
+        node.classList.toggle('is-your-turn', isYou);
+      });
+
+      document.querySelectorAll('.state-team').forEach(el => {
+        el.textContent = isYou ? 'Vermilion Volt (You)' : 'Celadon Bloom';
+      });
+      document.querySelectorAll('.state-label-short').forEach(el => {
+        el.textContent = isYou ? '⚡ YOUR TURN!' : 'ON THE CLOCK';
+      });
+      document.querySelectorAll('.state-next').forEach(el => {
+        el.textContent = isYou ? 'Cerulean Surge' : '★ You (On Deck)';
+      });
+      document.querySelectorAll('.state-cta-text').forEach(el => {
+        el.textContent = isYou ? '⚡ Pick Now →' : 'Draft Room →';
+      });
+      document.querySelectorAll('.state-you-pill').forEach(el => {
+        el.style.display = isYou ? 'inline-block' : 'none';
+      });
+      document.querySelectorAll('.state-avatar').forEach(el => {
+        el.textContent = isYou ? 'VV' : 'CB';
+        el.style.background = isYou ? '#eab308' : '#22c55e';
+      });
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('btn-light').classList.toggle('active', theme === 'light');
+      document.getElementById('btn-dark').classList.toggle('active', theme === 'dark');
+    }
+
+    function toggleHudMinimize() {
+      const hud = document.getElementById('opt4-hud');
+      const btn = document.getElementById('hud-min-btn');
+      const minimized = hud.classList.toggle('minimized');
+      btn.textContent = minimized ? '+' : '–';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Head-to-Head Matchup View — 8 Interactive HTML Wireframes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       THEME TOKENS (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #eef0f7;
+      --bg-modal: #ffffff;
+      --bg-surface: #f7f8fc;
+      --bg-elevated: #f0eef9;
+      --bg-subtle: #e7e4f5;
+      --text-primary: #232533;
+      --text-secondary: #54566a;
+      --text-muted: #828599;
+      --border: #e3e5ef;
+      --border-strong: #cbcde0;
+      --purple: #7761d9;
+      --purple-dark: #5f47c6;
+      --purple-soft: #ede9fc;
+      --purple-text: #563cc4;
+      --team-a: #7761d9;
+      --team-a-soft: rgba(119, 97, 217, 0.14);
+      --team-b: #ef4444;
+      --team-b-soft: rgba(239, 68, 68, 0.14);
+      --gold: #d99b16;
+      --emerald: #1fa971;
+      --crimson: #e04f5f;
+      --cyan: #2196f3;
+      --shadow-modal: 0 20px 56px rgba(18, 15, 36, 0.18);
+      --shadow-card: 0 4px 14px rgba(22, 19, 40, 0.06);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b0a10;
+      --bg-modal: #16141d;
+      --bg-surface: #1d1a27;
+      --bg-elevated: #242031;
+      --bg-subtle: #2d283e;
+      --text-primary: #eceef6;
+      --text-secondary: #b2b5c9;
+      --text-muted: #7f8299;
+      --border: #2b293d;
+      --border-strong: #3e3a57;
+      --purple: #7761d9;
+      --purple-dark: #654bc9;
+      --purple-soft: #261f3d;
+      --purple-text: #c4b5fd;
+      --team-a: #8b74f7;
+      --team-a-soft: rgba(139, 116, 247, 0.16);
+      --team-b: #f87171;
+      --team-b-soft: rgba(248, 113, 113, 0.16);
+      --gold: #ffd166;
+      --emerald: #34d399;
+      --crimson: #f87171;
+      --cyan: #38bdf8;
+      --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+    /* ==========================================================================
+       STICKY TOP PROTOTYPE BAR
+       ========================================================================== */
+    .proto-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #131021;
+      color: #f4f1ff;
+      border-bottom: 2px solid var(--purple);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+    .proto-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .proto-back {
+      color: #c5b4ff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .proto-back:hover { background: rgba(255, 255, 255, 0.15); }
+    .proto-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .proto-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proto-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .proto-group-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a69bc7;
+      padding: 0 7px;
+    }
+    .proto-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #d8d1f0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .proto-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .proto-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+    .proto-btn.poke-tag.active {
+      background: #10b981;
+      color: #052e1e;
+    }
+
+    /* WIREFRAME CONCEPT PICKER RIBBON */
+    .wf-picker-bar {
+      max-width: 1280px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 980px) {
+      .wf-picker-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .wf-tab-card {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      transition: transform 0.12s, border-color 0.12s, background 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .wf-tab-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--purple);
+    }
+    .wf-tab-card.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(119, 97, 217, 0.2);
+    }
+    .wf-tab-eyebrow {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wf-tab-eyebrow.poke { color: var(--emerald); }
+    .wf-tab-eyebrow.league { color: var(--purple-text); }
+    .wf-tab-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .wf-tab-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* EXPLANATION BANNER */
+    .concept-banner {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: calc(100% - 40px);
+    }
+    .concept-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 820px;
+    }
+    .concept-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--purple-text);
+    }
+    .concept-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .concept-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* STAGE CONTAINER */
+    .stage-wrap {
+      max-width: 1280px;
+      margin: 16px auto 60px;
+      padding: 0 20px;
+    }
+    .matchup-window {
+      width: 100%;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+
+    /* SHARED MATCHUP TOP SCOREBOARD HEADER */
+    .matchup-topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 22px;
+      background: linear-gradient(90deg, var(--team-a-soft) 0%, var(--bg-modal) 35%, var(--bg-modal) 65%, var(--team-b-soft) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 860px) {
+      .matchup-topbar { grid-template-columns: 1fr; text-align: center; }
+    }
+    .mt-team {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mt-team.right {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+    .mt-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .mt-team-info h2 {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mt-team.right .mt-team-info h2 {
+      justify-content: flex-end;
+    }
+    .mt-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .mt-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .mt-round-pill {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+    .mt-vs-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .mt-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .btn-mini {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: background 0.14s, color 0.14s;
+    }
+    .btn-mini:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    .btn-mini.primary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    /* TYPE PILLS & SHARED BADGES */
+    .type-pills {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .type-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .pts-badge {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--purple-soft);
+      color: var(--purple-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .mega-pill {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       WIREFRAME 1: POKÉMON CHAMPIONS TEAM SELECT (VERTICAL RAILS + CENTER STAGE)
+       ========================================================================== */
+    .champions-grid {
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr) 256px;
+      min-height: 680px;
+    }
+    @media (max-width: 1120px) {
+      .champions-grid { grid-template-columns: 1fr; }
+    }
+    .champ-rail {
+      padding: 10px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .champ-rail.left { border-right: 1px solid var(--border); }
+    .champ-rail.right { border-left: 1px solid var(--border); }
+    .champ-rail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      padding: 2px 4px 4px;
+    }
+    .champ-slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: var(--bg-modal);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.1s, background 0.1s;
+      position: relative;
+      min-height: 44px;
+    }
+    .champ-slot:hover {
+      transform: translateX(2px);
+      border-color: var(--border-strong);
+    }
+    .champ-rail.right .champ-slot:hover {
+      transform: translateX(-2px);
+    }
+    .champ-slot.active-a {
+      border-color: var(--team-a);
+      background: var(--team-a-soft);
+      box-shadow: 0 0 0 2px rgba(139, 116, 247, 0.25);
+    }
+    .champ-slot.active-b {
+      border-color: var(--team-b);
+      background: var(--team-b-soft);
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25);
+    }
+    .champ-sprite {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .champ-sprite img { width: 32px; height: 32px; object-fit: contain; }
+    .champ-info { flex: 1; min-width: 0; }
+    .champ-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 1px;
+    }
+    .champ-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .champ-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .champ-spe-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .champ-center {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-modal);
+      min-width: 0;
+    }
+    /* FORME + SAVED SETS TOP BAR */
+    .wf1-top-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .wf1-mon-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wf1-mon-bar.side-a { border-top: 3px solid var(--team-a); }
+    .wf1-mon-bar.side-b { border-top: 3px solid var(--team-b); }
+    .wf1-mon-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wf1-mon-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wf1-mon-id img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .wf1-forme-pills {
+      display: inline-flex;
+      gap: 3px;
+      background: var(--bg-modal);
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+    .wf1-forme-btn {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 5px;
+      color: var(--text-secondary);
+    }
+    .wf1-forme-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+    .wf1-sets-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+    }
+    .wf1-set-slots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .wf1-set-chip {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .wf1-set-chip.filled {
+      border-color: var(--purple);
+      color: var(--purple-text);
+    }
+    .wf1-set-chip.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+    .wf1-save-btn {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .wf1-save-btn:hover { border-color: var(--purple); color: var(--purple-text); }
+
+    /* STAT COMPARISON + SP + NATURE + ABILITY PANE */
+    .wf1-stat-pane {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wf1-sp-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .wf1-sp-budget {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .wf1-sp-meter {
+      width: 96px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+    .wf1-sp-meter-fill {
+      height: 100%;
+      transition: width 0.12s;
+    }
+    .wf1-sp-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+    }
+    .wf1-sp-badge.over {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .wf1-stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .wf1-stat-table th {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wf1-stat-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .wf1-stat-table tr.spe-row td {
+      background: rgba(119, 97, 217, 0.06);
+    }
+    .wf1-sp-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .wf1-sp-input {
+      width: 44px;
+      padding: 3px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-modal);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .wf1-sp-input.over {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .wf1-sp-pip-track {
+      width: 36px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--bg-modal);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .wf1-sp-pip-fill {
+      height: 100%;
+      background: var(--purple);
+    }
+    .wf1-nat-btns {
+      display: inline-flex;
+      gap: 2px;
+    }
+    .wf1-nat-btn {
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .wf1-nat-btn.plus.active {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .wf1-nat-btn.minus.active {
+      background: rgba(248, 113, 113, 0.2);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+    .wf1-final-stat {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .wf1-spe-winner-a {
+      color: var(--team-a);
+      background: var(--team-a-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--team-a);
+    }
+    .wf1-spe-winner-b {
+      color: var(--team-b);
+      background: var(--team-b-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--team-b);
+    }
+    .wf1-spe-tie {
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+    }
+    .wf1-config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 6px;
+    }
+    .wf1-config-card {
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wf1-select {
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .wf1-ability-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .wf1-abil-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+    .wf1-abil-btn.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple-text);
+    }
+    .wf1-skillswap-select {
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-muted);
+      max-width: 145px;
+    }
+    .wf1-skillswap-select.active {
+      border-style: solid;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* FIELD & SIDE MODIFIERS COMPACT BAR + POPOUT */
+    .wf1-field-wrap {
+      position: relative;
+    }
+    .wf1-field-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .wf1-field-bar.has-active {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .wf1-field-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .wf1-field-toggle-btn:hover {
+      border-color: var(--purple);
+    }
+    .wf1-active-count-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .wf1-active-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .wf1-active-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .wf1-active-tag.side-a {
+      border-color: var(--team-a);
+      color: var(--team-a);
+    }
+    .wf1-active-tag.side-b {
+      border-color: var(--team-b);
+      color: var(--team-b);
+    }
+    .wf1-active-tag.global {
+      border-color: var(--purple);
+      color: var(--purple-text);
+    }
+    .wf1-clear-btn {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--crimson);
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+    .wf1-clear-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+    .wf1-field-popout {
+      margin-top: 6px;
+      background: var(--bg-modal);
+      border: 1.5px solid var(--purple);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wf1-centered-mods {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wf1-mod-line {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .wf1-mod-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg-surface);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .wf1-mod-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 6px;
+    }
+    .wf1-mod-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+    .wf1-mod-pill:hover { color: var(--text-primary); background: var(--bg-elevated); }
+    .wf1-mod-pill.active {
+      background: var(--purple);
+      color: #fff;
+    }
+    .wf1-side-mods-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+    .wf1-side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      min-width: 0;
+    }
+    .wf1-side-line {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+    }
+    .wf1-side-pill {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .wf1-side-pill:hover {
+      border-color: var(--purple);
+      color: var(--text-primary);
+    }
+    .wf1-side-pill.active-a {
+      background: var(--team-a-soft);
+      border-color: var(--team-a);
+      color: var(--team-a);
+    }
+    .wf1-side-pill.active-b {
+      background: var(--team-b-soft);
+      border-color: var(--team-b);
+      color: var(--team-b);
+    }
+    .wf1-more-pop {
+      margin-top: 4px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .wf1-effect-check {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      min-width: 0;
+    }
+    .wf1-effect-check.active {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+      color: var(--purple-text);
+    }
+
+    /* COMBINED DAMAGE OUTPUT + 4-MOVE SELECTOR PANE */
+    .wf1-calc-pane {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .wf1-calc-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      min-width: 0;
+    }
+    .wf1-move-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .wf1-move-card {
+      background: var(--bg-modal);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.12s;
+      min-width: 0;
+    }
+    .wf1-move-card:hover { border-color: var(--border-strong); }
+    .wf1-move-card.selected {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(119, 97, 217, 0.2);
+    }
+    .wf1-move-top {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .wf1-move-input {
+      width: 100%;
+      min-width: 0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .wf1-dmg-pct {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .wf1-hp-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      display: flex;
+    }
+    .wf1-move-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+    .wf1-ko-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .wf1-ko-ohko { background: rgba(239, 68, 68, 0.18); color: var(--crimson); }
+    .wf1-ko-2hko { background: rgba(255, 209, 102, 0.18); color: var(--gold); }
+    .wf1-ko-3hko { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+    .wf1-ko-neutral { background: var(--bg-elevated); color: var(--text-muted); }
+    .wf1-detail-banner {
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+    }
+    .vs-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+    .tug-stat-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tug-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 70px 1fr 44px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tug-bar-left, .tug-bar-right {
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+    .tug-bar-left { justify-content: flex-end; }
+    .tug-fill-a { background: var(--team-a); height: 100%; border-radius: 4px; }
+    .tug-fill-b { background: var(--team-b); height: 100%; border-radius: 4px; }
+    .tug-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       WIREFRAME 2: POKÉMON SHOWDOWN TEAM PREVIEW + SPEED TIER LADDER
+       ========================================================================== */
+    .showdown-layout {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sd-preview-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .sd-preview-boxes { grid-template-columns: 1fr; }
+    }
+    .sd-team-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .sd-sprite-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sd-poke-tile {
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .sd-poke-tile:hover { border-color: var(--purple); }
+    .sd-poke-tile.selected {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .sd-poke-tile img { width: 48px; height: 48px; object-fit: contain; }
+    .sd-speed-track {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .speed-tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .speed-tier-row {
+      display: grid;
+      grid-template-columns: 56px 140px 100px 1fr 90px;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--bg-modal);
+      border-left: 4px solid transparent;
+      font-size: 12px;
+    }
+    .speed-tier-row.side-a { border-left-color: var(--team-a); }
+    .speed-tier-row.side-b { border-left-color: var(--team-b); }
+
+    /* ==========================================================================
+       WIREFRAME 3: VGC BROADCAST "BRING 6" + TYPE COVERAGE MATRIX
+       ========================================================================== */
+    .vgc-layout {
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 1040px) {
+      .vgc-layout { grid-template-columns: 1fr; }
+    }
+    .vgc-party-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .vgc-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .vgc-card.brought {
+      border-color: var(--emerald);
+      background: rgba(52, 211, 153, 0.08);
+    }
+    .type-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .type-matrix-cell {
+      background: var(--bg-modal);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    /* ==========================================================================
+       WIREFRAME 4: FANTASY SPORTS "TALE OF THE TAPE" SLOT-BY-SLOT SPINE
+       ========================================================================== */
+    .fantasy-layout {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .fantasy-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 820px) {
+      .fantasy-kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .fantasy-kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .fantasy-spine-row {
+      display: grid;
+      grid-template-columns: 1fr 110px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .fantasy-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fantasy-side.right {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+    .fantasy-center-pill {
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       WIREFRAME 5: MOBA / ESPORTS PICK & COUNTER-PICK HUD
+       ========================================================================== */
+    .moba-layout {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .moba-ban-strip {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+    .moba-portrait {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .moba-portrait.active {
+      border-color: var(--gold);
+      background: rgba(255, 209, 102, 0.1);
+    }
+    .moba-synergy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .moba-synergy-grid { grid-template-columns: 1fr; }
+    }
+    .moba-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* ==========================================================================
+       WIREFRAME 6: FIGHTING GAME "ARCADE VS SCREEN"
+       ========================================================================== */
+    .arcade-layout {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .arcade-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .arcade-stage { grid-template-columns: 1fr; }
+    }
+    .arcade-fighter {
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      border: 2px solid var(--border-strong);
+    }
+    .arcade-fighter.left {
+      background: radial-gradient(circle at 50% 30%, var(--team-a-soft), var(--bg-surface) 75%);
+      border-color: var(--team-a);
+    }
+    .arcade-fighter.right {
+      background: radial-gradient(circle at 50% 30%, var(--team-b-soft), var(--bg-surface) 75%);
+      border-color: var(--team-b);
+    }
+    .arcade-roster-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .arcade-thumb-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .arcade-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .arcade-thumb.active-a { border-color: var(--team-a); background: var(--team-a-soft); }
+    .arcade-thumb.active-b { border-color: var(--team-b); background: var(--team-b-soft); }
+    .arcade-thumb img { width: 40px; height: 40px; object-fit: contain; }
+
+    /* ==========================================================================
+       WIREFRAME 7: FOOTBALL MANAGER / NBA TACTICAL SCOUTING REPORT
+       ========================================================================== */
+    .fm-layout {
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px) {
+      .fm-layout { grid-template-columns: 1fr; }
+    }
+    .fm-role-row {
+      display: grid;
+      grid-template-columns: 1fr 130px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .fm-chip-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .fm-chip-list.right { justify-content: flex-end; }
+    .fm-poke-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-modal);
+      border: 1px solid var(--border-strong);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .fm-poke-chip img { width: 24px; height: 24px; object-fit: contain; }
+
+    /* ==========================================================================
+       WIREFRAME 8: ANALYTICAL SPLIT LEDGER + PREP SCRATCHPAD
+       ========================================================================== */
+    .ledger-layout {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ledger-tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px) {
+      .ledger-tables { grid-template-columns: 1fr; }
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: var(--bg-surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .ledger-table th {
+      background: var(--bg-elevated);
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .ledger-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-table tr:hover td { background: var(--bg-elevated); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <!-- STICKY PROTOTYPE TOOLBAR -->
+  <header class="proto-toolbar">
+    <div class="proto-left">
+      <a class="proto-back" href="index.html">← All Wireframes</a>
+      <span class="proto-title">Head-to-Head Matchup View — 8 Interactive Wireframes</span>
+    </div>
+
+    <div class="proto-controls">
+      <div class="proto-group" id="pairSelector">
+        <span class="proto-group-label">Matchup Pair</span>
+        <button class="proto-btn active" data-pair="0">Cerulean vs Cinnabar</button>
+        <button class="proto-btn" data-pair="1">Cerulean vs Verdant</button>
+      </div>
+      <div class="proto-group" id="themeSelector">
+        <span class="proto-group-label">Theme</span>
+        <button class="proto-btn" data-theme-val="light">☀️ Light</button>
+        <button class="proto-btn active" data-theme-val="dark">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 8 WIREFRAME CONCEPT SELECTOR GRID -->
+  <nav class="wf-picker-bar" id="wfPicker" aria-label="Wireframe Concept Switcher"></nav>
+
+  <!-- ACTIVE WIREFRAME EXPLANATION BANNER -->
+  <section class="concept-banner" id="conceptBanner"></section>
+
+  <!-- INTERACTIVE MATCHUP STAGE -->
+  <main class="stage-wrap">
+    <div class="matchup-window" id="matchupWindow"></div>
+  </main>
+
+  <script src="./smogon-calc-data.min.js"></script>
+  <script src="./smogon-calc.min.js"></script>
+  <script>
+    const TYPE_COLORS = {
+      Normal: '#9fa19f', Fire: '#e62829', Water: '#2980ef', Electric: '#fac000',
+      Grass: '#3fa129', Ice: '#3fd8ff', Fighting: '#ff8000', Poison: '#9141cb',
+      Ground: '#915121', Flying: '#81b9ef', Psychic: '#ef4179', Bug: '#91a119',
+      Rock: '#afa981', Ghost: '#704170', Dragon: '#5060e1', Dark: '#50413f',
+      Steel: '#60a1b8', Fairy: '#ef70ef'
+    };
+
+    const SPRITE = (dex) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${dex}.png`;
+
+    const TEAMS = [
+      {
+        name: 'Cerulean Storm',
+        manager: 'Russell',
+        record: '4–1 (1st)',
+        color: '#7761d9',
+        budget: 100,
+        spent: 98,
+        picks: [
+          { round: 1, overall: 2, name: 'Dragapult', dex: 887, cost: 19, role: 'Speed Control', types: ['Dragon', 'Ghost'], abilities: ['Clear Body', 'Infiltrator', 'Cursed Body'], stats: { hp: 88, atk: 120, def: 75, spa: 100, spd: 75, spe: 142 }, megas: [], moves: ['Dragon Darts', 'Shadow Ball', 'U-turn', 'Flamigos' && 'Flamethrower'] },
+          { round: 2, overall: 15, name: 'Incineroar', dex: 727, cost: 18, role: 'Bulky Pivot', types: ['Fire', 'Dark'], abilities: ['Intimidate', 'Blaze'], stats: { hp: 95, atk: 115, def: 90, spa: 80, spd: 90, spe: 60 }, megas: [], moves: ['Fake Out', 'Flare Blitz', 'Knock Off', 'Parting Shot'] },
+          { round: 3, overall: 18, name: 'Archaludon', dex: 1018, cost: 17, role: 'Wallbreaker', types: ['Steel', 'Dragon'], abilities: ['Stamina', 'Sturdy', 'Stalwart'], stats: { hp: 90, atk: 105, def: 130, spa: 125, spd: 65, spe: 85 }, megas: [], moves: ['Electro Shot', 'Draco Meteor', 'Flash Cannon', 'Body Press'] },
+          {
+            round: 4, overall: 31, name: 'Metagross', dex: 376, cost: 15, role: 'Wallbreaker', types: ['Steel', 'Psychic'], abilities: ['Clear Body', 'Light Metal'], stats: { hp: 80, atk: 135, def: 130, spa: 95, spd: 90, spe: 70 }, megas: ['Mega Metagross (110 Spe)'], moves: ['Meteor Mash', 'Psychic Fangs', 'Bullet Punch', 'Earthquake'],
+            formes: [
+              { label: 'Base', calcName: 'Metagross', dex: 376, types: ['Steel', 'Psychic'], abilities: ['Clear Body', 'Light Metal'], stats: { hp: 80, atk: 135, def: 130, spa: 95, spd: 90, spe: 70 } },
+              { label: 'Mega', calcName: 'Metagross-Mega', dex: 376, types: ['Steel', 'Psychic'], abilities: ['Tough Claws'], stats: { hp: 80, atk: 145, def: 150, spa: 105, spd: 110, spe: 110 } }
+            ]
+          },
+          { round: 5, overall: 34, name: 'Pelipper', dex: 279, cost: 12, role: 'Weather / Terrain', types: ['Water', 'Flying'], abilities: ['Drizzle', 'Keen Eye', 'Rain Dish'], stats: { hp: 60, atk: 50, def: 100, spa: 95, spd: 70, spe: 65 }, megas: [], moves: ['Weather Ball', 'Hurricane', 'Hydro Pump', 'Ice Beam'] },
+          { round: 6, overall: 47, name: 'Amoonguss', dex: 591, cost: 9, role: 'Redirection / Support', types: ['Grass', 'Poison'], abilities: ['Regenerator', 'Effect Spore'], stats: { hp: 114, atk: 85, def: 70, spa: 85, spd: 80, spe: 30 }, megas: [], moves: ['Pollen Puff', 'Sludge Bomb', 'Giga Drain', 'Clear Smog'] },
+          {
+            round: 7, overall: 50, name: 'Rotom-Wash', dex: 479, cost: 8, role: 'Bulky Pivot', types: ['Electric', 'Water'], abilities: ['Levitate'], stats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 }, megas: [], moves: ['Hydro Pump', 'Thunderbolt', 'Volt Switch', 'Shadow Ball'],
+            formes: [
+              { label: 'Wash', calcName: 'Rotom-Wash', dex: 479, types: ['Electric', 'Water'], abilities: ['Levitate'], stats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 } },
+              { label: 'Heat', calcName: 'Rotom-Heat', dex: 479, types: ['Electric', 'Fire'], abilities: ['Levitate'], stats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 } },
+              { label: 'Mow', calcName: 'Rotom-Mow', dex: 479, types: ['Electric', 'Grass'], abilities: ['Levitate'], stats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 } }
+            ]
+          },
+          { round: 8, overall: 63, name: 'Raichu', dex: 26, cost: 6, role: 'Speed Control', types: ['Electric'], abilities: ['Lightning Rod', 'Static'], stats: { hp: 60, atk: 90, def: 55, spa: 90, spd: 80, spe: 110 }, megas: [], moves: ['Fake Out', 'Nuzzle', 'Volt Switch', 'Thunderbolt'] },
+          { round: 9, overall: 66, name: 'Hitmontop', dex: 237, cost: 5, role: 'Bulky Pivot', types: ['Fighting'], abilities: ['Intimidate', 'Technician', 'Steadfast'], stats: { hp: 50, atk: 95, def: 95, spa: 35, spd: 110, spe: 70 }, megas: [], moves: ['Fake Out', 'Close Combat', 'Sucker Punch', 'Feint'] },
+          {
+            round: 10, overall: 79, name: 'Landorus-T', calcName: 'Landorus-Therian', dex: 645, cost: 5, role: 'Bulky Pivot', types: ['Ground', 'Flying'], abilities: ['Intimidate'], stats: { hp: 89, atk: 145, def: 90, spa: 105, spd: 80, spe: 91 }, megas: [], moves: ['Stomping Tantrum', 'Rock Slide', 'U-turn', 'Tera Blast'],
+            formes: [
+              { label: 'Therian', calcName: 'Landorus-Therian', dex: 645, types: ['Ground', 'Flying'], abilities: ['Intimidate'], stats: { hp: 89, atk: 145, def: 90, spa: 105, spd: 80, spe: 91 } },
+              { label: 'Incarnate', calcName: 'Landorus', dex: 645, types: ['Ground', 'Flying'], abilities: ['Sheer Force', 'Sand Force'], stats: { hp: 89, atk: 125, def: 90, spa: 115, spd: 80, spe: 101 } }
+            ]
+          },
+          { round: 11, overall: 82, name: 'Grimmsnarl', dex: 861, cost: 4, role: 'Redirection / Support', types: ['Dark', 'Fairy'], abilities: ['Prankster', 'Frisk'], stats: { hp: 95, atk: 120, def: 65, spa: 95, spd: 75, spe: 60 }, megas: [], moves: ['Spirit Break', 'Sucker Punch', 'Foul Play', 'Parting Shot'] },
+          { round: 12, overall: 95, name: 'Gastrodon', dex: 423, cost: 3, role: 'Bulky Pivot', types: ['Water', 'Ground'], abilities: ['Storm Drain', 'Sticky Hold'], stats: { hp: 111, atk: 83, def: 68, spa: 92, spd: 82, spe: 39 }, megas: [], moves: ['Earth Power', 'Muddy Water', 'Ice Beam', 'Sludge Bomb'] }
+        ]
+      },
+      {
+        name: 'Cinnabar Blaze',
+        manager: 'Marcus',
+        record: '4–1 (2nd)',
+        color: '#ef4444',
+        budget: 100,
+        spent: 100,
+        picks: [
+          { round: 1, overall: 5, name: 'Flutter Mane', dex: 987, cost: 20, role: 'Speed Control', types: ['Ghost', 'Fairy'], abilities: ['Protosynthesis'], stats: { hp: 55, atk: 55, def: 55, spa: 135, spd: 135, spe: 135 }, megas: [], moves: ['Moonblast', 'Shadow Ball', 'Dazzling Gleam', 'Mystical Fire'] },
+          { round: 2, overall: 12, name: 'Ursaluna-BM', calcName: 'Ursaluna-Bloodmoon', dex: 901, cost: 18, role: 'Wallbreaker', types: ['Ground', 'Normal'], abilities: ["Mind's Eye"], stats: { hp: 113, atk: 70, def: 120, spa: 135, spd: 65, spe: 52 }, megas: [], moves: ['Blood Moon', 'Earth Power', 'Hyper Voice', 'Vacuum Wave'] },
+          {
+            round: 3, overall: 21, name: 'Ogerpon-Well', calcName: 'Ogerpon-Wellspring', dex: 1017, cost: 17, role: 'Redirection / Support', types: ['Grass', 'Water'], abilities: ['Water Absorb'], stats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 }, megas: [], moves: ['Ivy Cudgel', 'Horn Leech', 'Wood Hammer', 'Play Rough'],
+            formes: [
+              { label: 'Wellspring', calcName: 'Ogerpon-Wellspring', dex: 1017, types: ['Grass', 'Water'], abilities: ['Water Absorb'], stats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 } },
+              { label: 'Hearthflame', calcName: 'Ogerpon-Hearthflame', dex: 1017, types: ['Grass', 'Fire'], abilities: ['Mold Breaker'], stats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 } },
+              { label: 'Cornerstone', calcName: 'Ogerpon-Cornerstone', dex: 1017, types: ['Grass', 'Rock'], abilities: ['Sturdy'], stats: { hp: 80, atk: 120, def: 84, spa: 60, spd: 96, spe: 110 } }
+            ]
+          },
+          { round: 4, overall: 28, name: 'Torkoal', dex: 324, cost: 14, role: 'Weather / Terrain', types: ['Fire'], abilities: ['Drought', 'White Smoke', 'Shell Armor'], stats: { hp: 70, atk: 85, def: 140, spa: 85, spd: 70, spe: 20 }, megas: [], moves: ['Eruption', 'Heat Wave', 'Earth Power', 'Body Press'] },
+          { round: 5, overall: 37, name: 'Indeedee-F', dex: 876, cost: 12, role: 'Redirection / Support', types: ['Psychic', 'Normal'], abilities: ['Psychic Surge', 'Own Tempo'], stats: { hp: 70, atk: 55, def: 65, spa: 95, spd: 105, spe: 85 }, megas: [], moves: ['Psychic', 'Dazzling Gleam', 'Hyper Voice', 'Shadow Ball'] },
+          { round: 6, overall: 44, name: 'Armarouge', dex: 936, cost: 10, role: 'Wallbreaker', types: ['Fire', 'Psychic'], abilities: ['Flash Fire', 'Weak Armor'], stats: { hp: 85, atk: 60, def: 100, spa: 125, spd: 80, spe: 75 }, megas: [], moves: ['Expanding Force', 'Armor Cannon', 'Heat Wave', 'Aura Sphere'] },
+          {
+            round: 7, overall: 53, name: 'Venusaur', dex: 3, cost: 6, role: 'Speed Control', types: ['Grass', 'Poison'], abilities: ['Chlorophyll', 'Overgrow'], stats: { hp: 80, atk: 82, def: 83, spa: 100, spd: 100, spe: 80 }, megas: ['Mega Venusaur (Thick Fat)'], moves: ['Sludge Bomb', 'Giga Drain', 'Earth Power', 'Weather Ball'],
+            formes: [
+              { label: 'Base', calcName: 'Venusaur', dex: 3, types: ['Grass', 'Poison'], abilities: ['Chlorophyll', 'Overgrow'], stats: { hp: 80, atk: 82, def: 83, spa: 100, spd: 100, spe: 80 } },
+              { label: 'Mega', calcName: 'Venusaur-Mega', dex: 3, types: ['Grass', 'Poison'], abilities: ['Thick Fat'], stats: { hp: 80, atk: 100, def: 123, spa: 122, spd: 120, spe: 80 } }
+            ]
+          },
+          { round: 8, overall: 60, name: 'Murkrow', dex: 198, cost: 5, role: 'Bulky Pivot', types: ['Dark', 'Flying'], abilities: ['Prankster', 'Insomnia'], stats: { hp: 60, atk: 85, def: 42, spa: 85, spd: 42, spe: 91 }, megas: [], moves: ['Foul Play', 'Brave Bird', 'Sucker Punch', 'Snarl'] },
+          { round: 9, overall: 69, name: 'Kingambit', dex: 983, cost: 5, role: 'Wallbreaker', types: ['Dark', 'Steel'], abilities: ['Supreme Overlord', 'Defiant'], stats: { hp: 100, atk: 135, def: 120, spa: 60, spd: 85, spe: 50 }, megas: [], moves: ['Kowtow Cleave', 'Sucker Punch', 'Iron Head', 'Low Kick'] },
+          {
+            round: 10, overall: 76, name: 'Urshifu-R', calcName: 'Urshifu-Rapid-Strike', dex: 892, cost: 5, role: 'Wallbreaker', types: ['Fighting', 'Water'], abilities: ['Unseen Fist'], stats: { hp: 100, atk: 130, def: 100, spa: 63, spd: 60, spe: 97 }, megas: [], moves: ['Surging Strikes', 'Close Combat', 'Aqua Jet', 'U-turn'],
+            formes: [
+              { label: 'Rapid-Strike', calcName: 'Urshifu-Rapid-Strike', dex: 892, types: ['Fighting', 'Water'], abilities: ['Unseen Fist'], stats: { hp: 100, atk: 130, def: 100, spa: 63, spd: 60, spe: 97 } },
+              { label: 'Single-Strike', calcName: 'Urshifu', dex: 892, types: ['Fighting', 'Dark'], abilities: ['Unseen Fist'], stats: { hp: 100, atk: 130, def: 100, spa: 63, spd: 60, spe: 97 } }
+            ]
+          },
+          { round: 11, overall: 85, name: 'Raging Bolt', dex: 1021, cost: 4, role: 'Wallbreaker', types: ['Electric', 'Dragon'], abilities: ['Protosynthesis'], stats: { hp: 125, atk: 73, def: 91, spa: 137, spd: 89, spe: 75 }, megas: [], moves: ['Thunderclap', 'Draco Meteor', 'Thunderbolt', 'Snarl'] },
+          { round: 12, overall: 92, name: 'Farigiraf', dex: 981, cost: 3, role: 'Redirection / Support', types: ['Normal', 'Psychic'], abilities: ['Armor Tail', 'Cud Chew'], stats: { hp: 120, atk: 90, def: 70, spa: 110, spd: 70, spe: 60 }, megas: [], moves: ['Psychic', 'Hyper Voice', 'Foul Play', 'Dazzling Gleam'] }
+        ]
+      },
+      {
+        name: 'Verdant Tacticians',
+        manager: 'Elena',
+        record: '3–2 (3rd)',
+        color: '#10b981',
+        budget: 100,
+        spent: 96,
+        picks: [
+          { round: 1, overall: 1, name: 'Sneasler', dex: 903, cost: 19, role: 'Speed Control', types: ['Fighting', 'Poison'], abilities: ['Unburden', 'Poison Touch'], stats: { hp: 80, atk: 130, def: 60, spa: 40, spd: 80, spe: 120 }, megas: [], moves: ['Dire Claw', 'Close Combat', 'Fake Out', 'Throat Chop'] },
+          { round: 2, overall: 16, name: 'Gholdengo', dex: 1000, cost: 18, role: 'Wallbreaker', types: ['Steel', 'Ghost'], abilities: ['Good as Gold'], stats: { hp: 87, atk: 60, def: 95, spa: 133, spd: 91, spe: 84 }, megas: [], moves: ['Make It Rain', 'Shadow Ball', 'Power Gem', 'Thunderbolt'] },
+          {
+            round: 3, overall: 17, name: 'Garchomp', dex: 445, cost: 16, role: 'Wallbreaker', types: ['Dragon', 'Ground'], abilities: ['Rough Skin', 'Sand Veil'], stats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 }, megas: ['Mega Garchomp'], moves: ['Earthquake', 'Dragon Claw', 'Stomping Tantrum', 'Rock Slide'],
+            formes: [
+              { label: 'Base', calcName: 'Garchomp', dex: 445, types: ['Dragon', 'Ground'], abilities: ['Rough Skin', 'Sand Veil'], stats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 } },
+              { label: 'Mega', calcName: 'Garchomp-Mega', dex: 445, types: ['Dragon', 'Ground'], abilities: ['Sand Force'], stats: { hp: 108, atk: 170, def: 115, spa: 120, spd: 95, spe: 92 } }
+            ]
+          },
+          { round: 4, overall: 32, name: 'Rotom-Wash', dex: 479, cost: 12, role: 'Bulky Pivot', types: ['Electric', 'Water'], abilities: ['Levitate'], stats: { hp: 50, atk: 65, def: 107, spa: 105, spd: 107, spe: 86 }, megas: [], moves: ['Hydro Pump', 'Volt Switch', 'Thunderbolt', 'Shadow Ball'] },
+          { round: 5, overall: 33, name: 'Whimsicott', dex: 547, cost: 11, role: 'Speed Control', types: ['Grass', 'Fairy'], abilities: ['Prankster', 'Infiltrator'], stats: { hp: 60, atk: 67, def: 85, spa: 77, spd: 75, spe: 116 }, megas: [], moves: ['Moonblast', 'Energy Ball', 'Dazzling Gleam', 'Hurricane'] },
+          { round: 6, overall: 48, name: 'Rillaboom', dex: 812, cost: 11, role: 'Weather / Terrain', types: ['Grass'], abilities: ['Grassy Surge', 'Overgrow'], stats: { hp: 100, atk: 125, def: 90, spa: 60, spd: 70, spe: 85 }, megas: [], moves: ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'High Horsepower'] },
+          { round: 7, overall: 49, name: 'Clefairy', dex: 35, cost: 5, role: 'Redirection / Support', types: ['Fairy'], abilities: ['Friend Guard', 'Magic Guard'], stats: { hp: 70, atk: 45, def: 48, spa: 60, spd: 65, spe: 35 }, megas: [], moves: ['Moonblast', 'Icy Wind', 'Dazzling Gleam', 'Draining Kiss'] },
+          { round: 8, overall: 64, name: 'Talonflame', dex: 663, cost: 4, role: 'Speed Control', types: ['Fire', 'Flying'], abilities: ['Gale Wings', 'Flame Body'], stats: { hp: 78, atk: 81, def: 71, spa: 74, spd: 69, spe: 126 }, megas: [], moves: ['Brave Bird', 'Flare Blitz', 'Dual Wingbeat', 'U-turn'] },
+          { round: 9, overall: 65, name: 'Basculegion', dex: 902, cost: 4, role: 'Wallbreaker', types: ['Water', 'Ghost'], abilities: ['Swift Swim', 'Adaptability'], stats: { hp: 120, atk: 112, def: 65, spa: 80, spd: 75, spe: 78 }, megas: [], moves: ['Wave Crash', 'Last Respects', 'Aqua Jet', 'Flip Turn'] },
+          { round: 10, overall: 80, name: 'Tyranitar', dex: 248, cost: 4, role: 'Weather / Terrain', types: ['Rock', 'Dark'], abilities: ['Sand Stream', 'Unnerve'], stats: { hp: 100, atk: 134, def: 110, spa: 95, spd: 100, spe: 61 }, megas: [], moves: ['Rock Slide', 'Knock Off', 'Low Kick', 'Heavy Slam'] },
+          { round: 11, overall: 81, name: 'Excadrill', dex: 530, cost: 4, role: 'Speed Control', types: ['Ground', 'Steel'], abilities: ['Sand Rush', 'Mold Breaker'], stats: { hp: 110, atk: 135, def: 60, spa: 50, spd: 65, spe: 88 }, megas: [], moves: ['High Horsepower', 'Iron Head', 'Rock Slide', 'Earthquake'] },
+          { round: 12, overall: 96, name: 'primarina' && 'Primarina', dex: 730, cost: 3, role: 'Wallbreaker', types: ['Water', 'Fairy'], abilities: ['Liquid Voice', 'Torrent'], stats: { hp: 80, atk: 74, def: 74, spa: 126, spd: 116, spe: 60 }, megas: [], moves: ['Hyper Voice', 'Moonblast', 'Hydro Pump', 'Icy Wind'] }
+        ]
+      }
+    ];
+
+    const WIREFRAMES = [
+      {
+        id: 1,
+        kind: 'poke',
+        badge: 'Pokémon #1 · Champions + Showdown Calc',
+        title: '1. Champions 12-Slot Vertical Rails + Live Damage Calculator',
+        short: '12-slot vertical rails, Forme & 5-Set manager, SP/Nature/Ability inspector, and live 4-move @smogon/calc.',
+        desc: '12-Pokémon vertical rails on left & right. The Center Inspector includes Forme switching & 5 unique Saved Sets above the top pane, real-time Champions SP allocation (with >66 / >32 red warnings, Nature alignment, and Skill Swap ability override) in the top pane, Field/Side modifier controls in the middle, and a real-time 4-move Showdown damage calculator at the bottom.'
+      },
+      {
+        id: 2,
+        kind: 'poke',
+        badge: 'Pokémon #2 · Showdown Arena',
+        title: '2. Showdown Team Preview + Speed Tier Track',
+        short: 'Showdown pre-battle preview boxes on top + live interleaved Speed Tier ladder below.',
+        desc: 'Familiar to every competitive Showdown player: shows both 8-Pokémon Team Preview boxes up top and an interactive Speed Tier Track below. Toggle Base Speed, Choice Scarf (1.5×), Tailwind (2×), or Trick Room to immediately see which Pokémon moves first.'
+      },
+      {
+        id: 3,
+        kind: 'poke',
+        badge: 'Pokémon #3 · VGC Stream HUD',
+        title: '3. VGC Broadcast "Bring 6" + Type Matrix',
+        short: '2×4 Stadium party cards with "Bring 6" lock-in checkboxes + 18-type advantage matrix.',
+        desc: 'Inspired by Play! Pokémon VGC tournament broadcasts and Pokémon Stadium: lets you check up to 6 Pokémon to bring to the match (with instant Pokepaste export) while the center column highlights which elemental types exploit the opponent’s defensive holes.'
+      },
+      {
+        id: 4,
+        kind: 'league',
+        badge: 'Draft League #4 · Fantasy Sports',
+        title: '4. Sleeper / Fantasy "Slot-by-Slot Spine"',
+        short: 'Round 1 vs Round 1 down the center spine with stat tug-of-war bars.',
+        desc: 'Inspired by Sleeper, ESPN, and Yahoo Fantasy Football matchup screens: pairs Round 1 Ace vs Round 1 Ace down to Round 8, showing point value efficiency, Base Stat Total (BST) differentials, and team-wide Tug-of-War KPI bars.'
+      },
+      {
+        id: 5,
+        kind: 'league',
+        badge: 'Draft League #5 · MOBA Pick/Counter',
+        title: '5. Esports MOBA Pick & Counter-Pick HUD',
+        short: 'LoL / Dota 2 horizontal hero strips + central Weather, Terrain & Role Clash web.',
+        desc: 'Inspired by League of Legends & Dota 2 pro draft overlays: displays both rosters as horizontal portrait strips and breaks down the tactical clash in the center (Weather Control, Speed Control, Fake Out / Intimidate pressure, and Bo3 Series Scoreboard).'
+      },
+      {
+        id: 6,
+        kind: 'league',
+        badge: 'Draft League #6 · Arcade VS Screen',
+        title: '6. Fighting Game "VS Clash" Simulator',
+        short: 'Street Fighter / Smash Bros big 1v1 splash stage with live damage/type effectiveness.',
+        desc: 'High-impact arcade VS screen: pits one active fighter from each team in a big central arena with clashing stat bars, speed advantage callouts, and type effectiveness badges, with a character-select bar along the bottom.'
+      },
+      {
+        id: 7,
+        kind: 'league',
+        badge: 'Draft League #7 · Scouting Clipboard',
+        title: '7. Football Manager Tactical Role Matrix',
+        short: 'Groups both rosters by tactical role (Speed, Weather, Wallbreakers, Pivots) + Match Logistics.',
+        desc: 'Inspired by Football Manager and NBA analytics scouting reports: instead of sorting by draft order, it buckets both teams into 5 tactical roles so you can spot structural advantages, alongside a Match Logistics & Score Reporting panel.'
+      },
+      {
+        id: 8,
+        kind: 'league',
+        badge: 'Draft League #8 · Split Ledger',
+        title: '8. Boxing / TCG "Tale of the Tape" Ledger',
+        short: 'Side-by-side sortable stat tables + shared Matchup Prep Notes & Tournament controls.',
+        desc: 'A clean, high-density analytical view inspired by MTG decklists and UFC/Boxing Tale of the Tape: puts both rosters in sortable stat tables (Cost, HP, Atk, Def, SpA, SpD, Spe, BST) with a Prep Notes scratchpad at the bottom.'
+      }
+    ];
+
+    let activeWf = 1;
+    let activePair = 0; // 0 = Team 0 vs Team 1, 1 = Team 0 vs Team 2
+    let selA = 0;
+    let selB = 0;
+    let champCenterMode = 'compare'; // 'compare' | 'singleA' | 'singleB'
+    let speedModifier = 'base'; // 'base' | 'scarf' | 'tailwind' | 'trickroom'
+    let broughtA = new Set([0, 1, 2, 3, 4, 5]);
+    let broughtB = new Set([0, 1, 2, 3, 4, 5]);
+    let ledgerSortKey = 'cost';
+
+    function getMatchTeams() {
+      return activePair === 0 ? [TEAMS[0], TEAMS[1]] : [TEAMS[0], TEAMS[2]];
+    }
+
+    function typePills(types) {
+      return `<span class="type-pills">${types.map(t =>
+        `<span class="type-pill" style="background:${TYPE_COLORS[t] || '#666'}">${t}</span>`
+      ).join('')}</span>`;
+    }
+
+    function bstOf(s) {
+      return s.hp + s.atk + s.def + s.spa + s.spd + s.spe;
+    }
+
+    function renderTopbar(teamA, teamB) {
+      return `
+        <div class="matchup-topbar">
+          <div class="mt-team left">
+            <div class="mt-avatar" style="background:${teamA.color}">${teamA.name.slice(0, 2).toUpperCase()}</div>
+            <div class="mt-team-info">
+              <h2>
+                ${teamA.name}
+                <span class="pts-badge">${teamA.spent}/${teamA.budget} pts</span>
+              </h2>
+              <div class="mt-sub">Manager: @${teamA.manager} · Standing: <strong>${teamA.record}</strong></div>
+            </div>
+          </div>
+
+          <div class="mt-center">
+            <span class="mt-round-pill">Swiss Stage · Round 3 · Best of 3</span>
+            <div class="mt-vs-row">
+              <span style="color:var(--team-a)">1</span>
+              <span style="font-size:12px; color:var(--text-muted); padding:2px 8px; border-radius:6px; background:var(--bg-surface); border:1px solid var(--border);">VS</span>
+              <span style="color:var(--team-b)">1</span>
+            </div>
+            <div class="mt-actions">
+              <button class="btn-mini" onclick="alert('Opens Availability Comparison for ${teamA.name} vs ${teamB.name}')">Compare Availability</button>
+              <button class="btn-mini primary" onclick="alert('Opens Official Score Reporting Modal')">Report Match Result</button>
+            </div>
+          </div>
+
+          <div class="mt-team right">
+            <div class="mt-avatar" style="background:${teamB.color}">${teamB.name.slice(0, 2).toUpperCase()}</div>
+            <div class="mt-team-info">
+              <h2>
+                <span class="pts-badge">${teamB.spent}/${teamB.budget} pts</span>
+                ${teamB.name}
+              </h2>
+              <div class="mt-sub">Manager: @${teamB.manager} · Standing: <strong>${teamB.record}</strong></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const NATURES_LIST = [
+      { name: 'Hardy', label: 'Hardy (Neutral)', plus: null, minus: null },
+      { name: 'Adamant', label: 'Adamant (+Atk, -SpA)', plus: 'atk', minus: 'spa' },
+      { name: 'Jolly', label: 'Jolly (+Spe, -SpA)', plus: 'spe', minus: 'spa' },
+      { name: 'Modest', label: 'Modest (+SpA, -Atk)', plus: 'spa', minus: 'atk' },
+      { name: 'Timid', label: 'Timid (+Spe, -Atk)', plus: 'spe', minus: 'atk' },
+      { name: 'Bold', label: 'Bold (+Def, -Atk)', plus: 'def', minus: 'atk' },
+      { name: 'Impish', label: 'Impish (+Def, -SpA)', plus: 'def', minus: 'spa' },
+      { name: 'Calm', label: 'Calm (+SpD, -Atk)', plus: 'spd', minus: 'atk' },
+      { name: 'Careful', label: 'Careful (+SpD, -SpA)', plus: 'spd', minus: 'spa' },
+      { name: 'Brave', label: 'Brave (+Atk, -Spe)', plus: 'atk', minus: 'spe' },
+      { name: 'Quiet', label: 'Quiet (+SpA, -Spe)', plus: 'spa', minus: 'spe' },
+      { name: 'Relaxed', label: 'Relaxed (+Def, -Spe)', plus: 'def', minus: 'spe' },
+      { name: 'Sassy', label: 'Sassy (+SpD, -Spe)', plus: 'spd', minus: 'spe' },
+      { name: 'Naive', label: 'Naive (+Spe, -SpD)', plus: 'spe', minus: 'spd' },
+      { name: 'Hasty', label: 'Hasty (+Spe, -Def)', plus: 'spe', minus: 'def' },
+      { name: 'Lonely', label: 'Lonely (+Atk, -Def)', plus: 'atk', minus: 'def' },
+      { name: 'Naughty', label: 'Naughty (+Atk, -SpD)', plus: 'atk', minus: 'spd' },
+      { name: 'Mild', label: 'Mild (+SpA, -Def)', plus: 'spa', minus: 'def' },
+      { name: 'Rash', label: 'Rash (+SpA, -SpD)', plus: 'spa', minus: 'spd' },
+      { name: 'Lax', label: 'Lax (+Def, -SpD)', plus: 'def', minus: 'spd' },
+      { name: 'Gentle', label: 'Gentle (+SpD, -Def)', plus: 'spd', minus: 'def' }
+    ];
+
+    const SKILL_SWAP_ABILITIES = [
+      'Adaptability', 'Armor Tail', 'Beads of Ruin', 'Chlorophyll', 'Clear Body',
+      'Commander', 'Contrary', 'Dazzling', 'Defiant', 'Download', 'Drizzle', 'Drought',
+      'Dry Skin', 'Earth Eater', 'Electric Surge', 'Electromorphosis', 'Fairy Aura',
+      'Filter', 'Flash Fire', 'Fluffy', 'Friend Guard', 'Fur Coat', 'Grassy Surge',
+      'Guts', 'Hadron Engine', 'Heatproof', 'Huge Power', 'Hustle', 'Ice Scales',
+      'Intimidate', 'Iron Fist', 'Levitate', 'Lightning Rod', 'Liquid Voice',
+      'Magic Bounce', 'Magic Guard', "Mind's Eye", 'Misty Surge', 'Mold Breaker',
+      'Motor Drive', 'Multiscale', 'Neutralizing Gas', 'Orichalcum Pulse', 'Overcoat',
+      'Pixilate', 'Prankster', 'Protosynthesis', 'Psychic Surge', 'Punk Rock',
+      'Pure Power', 'Purifying Salt', 'Quark Drive', 'Rain Dish', 'Regenerator',
+      'Rough Skin', 'Sand Force', 'Sand Rush', 'Sand Stream', 'Sap Sipper', 'Sharpness',
+      'Sheer Force', 'Shell Armor', 'Simple', 'Skill Link', 'Slush Rush',
+      'Snow Warning', 'Solar Power', 'Solid Rock', 'Soundproof', 'Speed Boost',
+      'Stamina', 'Steely Spirit', 'Storm Drain', 'Strong Jaw', 'Sturdy',
+      'Supreme Overlord', 'Surge Surfer', 'Swift Swim', 'Sword of Ruin',
+      'Tablets of Ruin', 'Technician', 'Teraform Zero', 'Thermal Exchange',
+      'Thick Fat', 'Tinted Lens', 'Tough Claws', 'Transistor', 'Unaware',
+      'Unburden', 'Unseen Fist', 'Vessel of Ruin', 'Volt Absorb', 'Water Absorb',
+      'Water Bubble', 'Weak Armor', 'Well-Baked Body', 'Wind Rider', 'Wonder Guard'
+    ];
+
+    // Abilities that automatically set Weather or Terrain (Showdown Damage Calc style)
+    const ABILITY_WEATHER_MAP = {
+      'Drizzle': 'Rain',
+      'Primordial Sea': 'Rain',
+      'Drought': 'Sun',
+      'Orichalcum Pulse': 'Sun',
+      'Desolate Land': 'Sun',
+      'Mega Sol': 'Sun',
+      'Sand Stream': 'Sand',
+      'Snow Warning': 'Snow',
+      'Air Lock': '',
+      'Cloud Nine': '',
+      'Delta Stream': '',
+      'Teraform Zero': ''
+    };
+
+    const ABILITY_TERRAIN_MAP = {
+      'Electric Surge': 'Electric',
+      'Hadron Engine': 'Electric',
+      'Grassy Surge': 'Grassy',
+      'Misty Surge': 'Misty',
+      'Psychic Surge': 'Psychic',
+      'Teraform Zero': ''
+    };
+
+    function getDefaultAbility(abilities) {
+      if (!abilities || abilities.length === 0) return '';
+      const setter = abilities.find(a =>
+        (ABILITY_WEATHER_MAP[a] !== undefined && ABILITY_WEATHER_MAP[a] !== '') ||
+        (ABILITY_TERRAIN_MAP[a] !== undefined && ABILITY_TERRAIN_MAP[a] !== '') ||
+        a === 'Fairy Aura' ||
+        a === 'Commander'
+      );
+      return setter || abilities[0];
+    }
+
+    const POPULAR_HELD_ITEMS = [
+      'Assault Vest', 'Black Belt', 'Black Glasses', 'Booster Energy', 'Charcoal',
+      'Choice Band', 'Choice Scarf', 'Choice Specs', 'Clear Amulet', 'Cornerstone Mask',
+      'Covert Cloak', 'Dragon Fang', 'Electric Seed', 'Eviolite', 'Expert Belt',
+      'Fairy Feather', 'Flame Orb', 'Focus Sash', 'Grassy Seed', 'Hard Stone',
+      'Hearthflame Mask', 'Heavy-Duty Boots', 'Iron Ball', 'Leftovers', 'Life Orb',
+      'Light Clay', 'Loaded Dice', 'Lum Berry', 'Magnet', 'Mental Herb', 'Metal Coat',
+      'Miracle Seed', 'Misty Seed', 'Muscle Band', 'Mystic Water', 'Never-Melt Ice',
+      'Occa Berry', 'Passho Berry', 'Poison Barb', 'Power Herb', 'Psychic Seed',
+      'Punching Glove', 'Rindo Berry', 'Rocky Helmet', 'Roseli Berry', 'Safety Goggles',
+      'Scope Lens', 'Sharp Beak', 'Shuca Berry', 'Silk Scarf', 'Silver Powder',
+      'Sitrus Berry', 'Soft Sand', 'Spell Tag', 'Throat Spray', 'Toxic Orb',
+      'Twisted Spoon', 'Wacan Berry', 'Wellspring Mask', 'White Herb', 'Wide Lens',
+      'Wise Glasses', 'Yache Berry'
+    ];
+
+    const OTHER_HELD_ITEMS = (() => {
+      const popSet = new Set(POPULAR_HELD_ITEMS);
+      const pool = (window.calc && window.calc.ITEMS && (window.calc.ITEMS[0] || window.calc.ITEMS[9])) || [];
+      return pool.filter(it => !popSet.has(it)).sort();
+    })();
+
+    const FORME_FORCED_ITEMS = {
+      'Ogerpon-Wellspring': 'Wellspring Mask',
+      'Ogerpon-Hearthflame': 'Hearthflame Mask',
+      'Ogerpon-Cornerstone': 'Cornerstone Mask',
+      'Metagross-Mega': 'Metagrossite',
+      'Venusaur-Mega': 'Venusaurite',
+      'Garchomp-Mega': 'Garchompite'
+    };
+
+    const FORCED_ITEM_SET = new Set(Object.values(FORME_FORCED_ITEMS));
+
+    function getDefaultItemForForme(calcName) {
+      return FORME_FORCED_ITEMS[calcName] || '';
+    }
+
+    const NFE_SPECIES_SET = new Set(['Clefairy', 'Murkrow', 'Porygon2', 'Dusclops', 'Rhydon', 'Chansey', 'Scyther', 'Bisharp', 'Ursaring', 'Stantler', 'electabuzz', 'Magmar', 'Fletchinder', 'Haunter', 'Kadabra', 'Machoke', 'Graveler', 'Doublade', 'Corsola-Galar', 'Duraludon', 'Dipplin']);
+
+    const ALL_MOVES_DATALIST = (() => {
+      if (window.calc && window.calc.MOVES && window.calc.MOVES[9]) {
+        return Object.keys(window.calc.MOVES[9]).filter(m => m !== '(No Move)').sort();
+      }
+      return [
+        'Armor Cannon', 'Aura Sphere', 'Blood Moon', 'Body Press', 'Brave Bird', 'Bullet Punch',
+        'Close Combat', 'Dark Pulse', 'Dazzling Gleam', 'Dire Claw', 'Draco Meteor', 'Dragon Claw',
+        'Dragon Darts', 'Earth Power', 'Earthquake', 'Electro Shot', 'Energy Ball', 'Eruption',
+        'Expanding Force', 'Extreme Speed', 'Fake Out', 'First Impression', 'Flame Charge',
+        'Flamethrower', 'Flare Blitz', 'Flash Cannon', 'Flip Turn', 'Foul Play', 'Freeze-Dry',
+        'Giga Drain', 'Grassy Glide', 'Gunk Shot', 'Heat Wave', 'Heavy Slam', 'High Horsepower',
+        'Horn Leech', 'Hurricane', 'Hydro Pump', 'Hyper Voice', 'Ice Beam', 'Ice Spinner',
+        'Icicle Crash', 'Icy Wind', 'Iron Head', 'Ivy Cudgel', 'Knock Off', 'Kowtow Cleave',
+        'Last Respects', 'Leaf Storm', 'Liquidation', 'Low Kick', 'Mach Punch', 'Make It Rain',
+        'Meteor Mash', 'Moonblast', 'Muddy Water', 'Mystical Fire', 'Nuzzle', 'Overheat',
+        'Play Rough', 'Pollen Puff', 'Power Gem', 'Power Whip', 'Psychic', 'Psychic Fangs',
+        'Psycho Cut', 'Rage Fist', 'Rock Slide', 'Sacred Sword', 'Scald', 'Shadow Ball',
+        'Shadow Sneak', 'Sludge Bomb', 'Snarl', 'Spirit Break', 'Stomping Tantrum', 'Stone Edge',
+        'Sucker Punch', 'Superpower', 'Surf', 'Surging Strikes', 'Tera Blast', 'Throat Chop',
+        'Thunderbolt', 'Thunderclap', 'U-turn', 'Vacuum Wave', 'Volt Switch', 'Water Spout',
+        'Waterfall', 'Wave Crash', 'Weather Ball', 'Wild Charge', 'Wood Hammer'
+      ];
+    })();
+
+    // State per Pokemon key: `${pairIdx}-${side}-${monIdx}`
+    const wf1MonConfigs = {};
+    // Saved sets per Pokemon key (up to 5 unique sets)
+    const wf1SavedSets = {};
+    // Active selected move card for detailed banner: { side: 'a' | 'b', idx: 0..3 }
+    let wf1SelectedMove = { side: 'a', idx: 0 };
+    // Popover open state per side
+    let wf1MoreOpen = { a: false, b: false };
+    // Collapsible Field & Side Effects popout menu state
+    let wf1EffectsMenuOpen = false;
+
+    // Shared field & side modifier state
+    const wf1Field = {
+      weather: '', // '' | 'Sun' | 'Rain' | 'Sand' | 'Snow'
+      terrain: '', // '' | 'Electric' | 'Grassy' | 'Misty' | 'Psychic'
+      isFairyAura: false,
+      sides: {
+        a: {
+          isTailwind: false,
+          isReflect: false,
+          isLightScreen: false,
+          isAuroraVeil: false,
+          isHelpingHand: false,
+          singleTarget: false,
+          isFriendGuard: false,
+          isSteelySpirit: false,
+          commander: false,
+          isSeeded: false,
+          isSR: false,
+          spikes: 0,
+          isSaltCured: false,
+          ingrain: false,
+          curse: false,
+          binding: false,
+          isCharge: false,
+          aquaRing: false
+        },
+        b: {
+          isTailwind: false,
+          isReflect: false,
+          isLightScreen: false,
+          isAuroraVeil: false,
+          isHelpingHand: false,
+          singleTarget: false,
+          isFriendGuard: false,
+          isSteelySpirit: false,
+          commander: false,
+          isSeeded: false,
+          isSR: false,
+          spikes: 0,
+          isSaltCured: false,
+          ingrain: false,
+          curse: false,
+          binding: false,
+          isCharge: false,
+          aquaRing: false
+        }
+      }
+    };
+
+    function getMonKey(side, idx) {
+      return `${activePair}-${side}-${idx}`;
+    }
+
+    function getActiveFormeData(mon, cfg) {
+      if (mon.formes && mon.formes.length > 0) {
+        const f = mon.formes[cfg.formeIdx] || mon.formes[0];
+        return {
+          name: mon.name,
+          formeLabel: f.label,
+          calcName: f.calcName || mon.calcName || mon.name,
+          dex: f.dex || mon.dex,
+          types: f.types || mon.types,
+          abilities: f.abilities || mon.abilities,
+          stats: f.stats || mon.stats
+        };
+      }
+      return {
+        name: mon.name,
+        formeLabel: 'Base',
+        calcName: mon.calcName || mon.name,
+        dex: mon.dex,
+        types: mon.types,
+        abilities: mon.abilities,
+        stats: mon.stats
+      };
+    }
+
+    function getMonConfig(side, idx, mon) {
+      const key = getMonKey(side, idx);
+      if (!wf1MonConfigs[key]) {
+        const isPhys = mon.stats.atk >= mon.stats.spa;
+        const initCalcName = (mon.formes && mon.formes[0] && mon.formes[0].calcName) || mon.calcName || mon.name;
+        wf1MonConfigs[key] = {
+          formeIdx: 0,
+          sps: {
+            hp: 4,
+            atk: isPhys ? 31 : 0,
+            def: 0,
+            spa: isPhys ? 0 : 31,
+            spd: 0,
+            spe: 31
+          },
+          nature: mon.stats.spe >= 95 ? (isPhys ? 'Jolly' : 'Timid') : (isPhys ? 'Adamant' : 'Modest'),
+          ability: getDefaultAbility(mon.abilities),
+          item: getDefaultItemForForme(initCalcName),
+          moves: [...mon.moves.slice(0, 4)],
+          activeSetSlot: 0
+        };
+        while (wf1MonConfigs[key].moves.length < 4) wf1MonConfigs[key].moves.push('Tera Blast');
+      }
+      if (!wf1SavedSets[key]) {
+        const c = wf1MonConfigs[key];
+        wf1SavedSets[key] = [
+          {
+            label: 'Set 1',
+            formeIdx: c.formeIdx,
+            sps: { ...c.sps },
+            nature: c.nature,
+            ability: c.ability,
+            item: c.item || '',
+            moves: [...c.moves]
+          }
+        ];
+      }
+      return wf1MonConfigs[key];
+    }
+
+    // Track Showdown-style auto-set vs manual field/side effects per side
+    let lastManualWeather = '';
+    const lastAutoWeather = { a: '', b: '' };
+    let lastManualTerrain = '';
+    const lastAutoTerrain = { a: '', b: '' };
+    let lastManualFairyAura = false;
+    const lastAutoFairyAura = { a: false, b: false };
+    const lastAutoCommander = { a: false, b: false };
+
+    function autosetWeatherForSide(ability, side) {
+      const otherSide = side === 'a' ? 'b' : 'a';
+      if (wf1Field.weather !== lastAutoWeather.a && wf1Field.weather !== lastAutoWeather.b) {
+        lastManualWeather = wf1Field.weather;
+        lastAutoWeather[otherSide] = '';
+      }
+      if (ABILITY_WEATHER_MAP[ability] !== undefined) {
+        const nextW = ABILITY_WEATHER_MAP[ability];
+        lastAutoWeather[side] = nextW;
+        wf1Field.weather = nextW;
+        if (nextW === '') {
+          lastAutoWeather[otherSide] = '';
+          lastManualWeather = '';
+        }
+      } else {
+        lastAutoWeather[side] = '';
+        wf1Field.weather = lastAutoWeather[otherSide] !== '' ? lastAutoWeather[otherSide] : lastManualWeather;
+      }
+    }
+
+    function autosetTerrainForSide(ability, side) {
+      const otherSide = side === 'a' ? 'b' : 'a';
+      if (wf1Field.terrain !== lastAutoTerrain.a && wf1Field.terrain !== lastAutoTerrain.b) {
+        lastManualTerrain = wf1Field.terrain;
+        lastAutoTerrain[otherSide] = '';
+      }
+      if (ABILITY_TERRAIN_MAP[ability] !== undefined) {
+        const nextT = ABILITY_TERRAIN_MAP[ability];
+        lastAutoTerrain[side] = nextT;
+        wf1Field.terrain = nextT;
+        if (nextT === '') {
+          lastAutoTerrain[otherSide] = '';
+          lastManualTerrain = '';
+        }
+      } else {
+        lastAutoTerrain[side] = '';
+        wf1Field.terrain = lastAutoTerrain[otherSide] !== '' ? lastAutoTerrain[otherSide] : lastManualTerrain;
+      }
+    }
+
+    function autosetAuraAndSideForSide(ability, side) {
+      const otherSide = side === 'a' ? 'b' : 'a';
+      if (wf1Field.isFairyAura !== lastAutoFairyAura.a && wf1Field.isFairyAura !== lastAutoFairyAura.b) {
+        lastManualFairyAura = wf1Field.isFairyAura;
+        lastAutoFairyAura[otherSide] = false;
+      }
+      if (ability === 'Fairy Aura') {
+        lastAutoFairyAura[side] = true;
+        wf1Field.isFairyAura = true;
+      } else {
+        lastAutoFairyAura[side] = false;
+        wf1Field.isFairyAura = lastAutoFairyAura[otherSide] || lastManualFairyAura;
+      }
+
+      if (ability === 'Commander') {
+        lastAutoCommander[side] = true;
+        wf1Field.sides[side].commander = true;
+      } else if (lastAutoCommander[side]) {
+        lastAutoCommander[side] = false;
+        wf1Field.sides[side].commander = false;
+      }
+    }
+
+    function autosetFieldEffectsForSide(ability, side) {
+      autosetWeatherForSide(ability, side);
+      autosetTerrainForSide(ability, side);
+      autosetAuraAndSideForSide(ability, side);
+    }
+
+    function syncBothSidesAbilityEffects() {
+      const [teamA, teamB] = getMatchTeams();
+      const monA = teamA.picks[selA] || teamA.picks[0];
+      const monB = teamB.picks[selB] || teamB.picks[0];
+      const cfgA = getMonConfig('a', selA, monA);
+      const cfgB = getMonConfig('b', selB, monB);
+      autosetFieldEffectsForSide(cfgA.ability, 'a');
+      autosetFieldEffectsForSide(cfgB.ability, 'b');
+    }
+
+    function applyStatStage(val, stage) {
+      if (!stage) return val;
+      return stage > 0
+        ? Math.floor((val * (2 + stage)) / 2)
+        : Math.floor((val * 2) / (2 - stage));
+    }
+
+    function getHighestRawBattleStat(rawStats) {
+      let best = 'atk';
+      ['def', 'spa', 'spd', 'spe'].forEach(k => {
+        if (rawStats[k] > rawStats[best]) best = k;
+      });
+      return best;
+    }
+
+    function calcChampionsRealStats(baseStats, sps, natureName, sideState, forme, cfg, oppForme, oppCfg) {
+      const nat = NATURES_LIST.find(n => n.name === natureName) || NATURES_LIST[0];
+      const raw = {};
+      ['hp', 'atk', 'def', 'spa', 'spd', 'spe'].forEach(stat => {
+        const base = baseStats[stat];
+        const sp = Number(sps[stat]) || 0;
+        if (stat === 'hp') {
+          raw.hp = base === 1 ? 1 : base + sp + 75;
+        } else {
+          let mult = 1;
+          if (nat.plus === stat && nat.minus !== stat) mult = 1.1;
+          else if (nat.minus === stat && nat.plus !== stat) mult = 0.9;
+          raw[stat] = Math.floor(mult * (base + sp + 20));
+        }
+      });
+
+      const ability = (cfg && cfg.ability) || '';
+      const item = (cfg && cfg.item) || '';
+      const oppAbility = (oppCfg && oppCfg.ability) || '';
+      const types = (forme && forme.types) || [];
+      const calcName = (forme && forme.calcName) || '';
+
+      const boosts = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
+      if (sideState && sideState.commander) {
+        ['atk', 'def', 'spa', 'spd', 'spe'].forEach(k => { boosts[k] += 2; });
+      }
+      // Terrain Seeds (+1 Def or +1 SpD)
+      if ((item === 'Electric Seed' && wf1Field.terrain === 'Electric') || (item === 'Grassy Seed' && wf1Field.terrain === 'Grassy')) {
+        const d = ability === 'Contrary' ? -1 : ability === 'Simple' ? 2 : 1;
+        boosts.def = Math.max(-6, Math.min(6, boosts.def + d));
+      }
+      if ((item === 'Misty Seed' && wf1Field.terrain === 'Misty') || (item === 'Psychic Seed' && wf1Field.terrain === 'Psychic')) {
+        const d = ability === 'Contrary' ? -1 : ability === 'Simple' ? 2 : 1;
+        boosts.spd = Math.max(-6, Math.min(6, boosts.spd + d));
+      }
+      if (oppAbility === 'Intimidate') {
+        const immune = [
+          'Clear Body', 'White Smoke', 'Hyper Cutter', 'Full Metal Body',
+          'Inner Focus', 'Own Tempo', 'Oblivious', 'Scrappy'
+        ].includes(ability) || item === 'Clear Amulet';
+        if (!immune) {
+          if (['Defiant', 'Contrary', 'Guard Dog'].includes(ability)) {
+            boosts.atk = Math.min(6, boosts.atk + 1);
+          } else if (ability === 'Simple') {
+            boosts.atk = Math.max(-6, boosts.atk - 2);
+          } else {
+            boosts.atk = Math.max(-6, boosts.atk - 1);
+          }
+        }
+      }
+      if (ability === 'Download' && oppForme && oppForme.stats) {
+        if (oppForme.stats.def < oppForme.stats.spd) {
+          boosts.atk = Math.min(6, boosts.atk + 1);
+        } else {
+          boosts.spa = Math.min(6, boosts.spa + 1);
+        }
+      }
+
+      const out = { hp: raw.hp };
+      ['atk', 'def', 'spa', 'spd', 'spe'].forEach(stat => {
+        out[stat] = applyStatStage(raw[stat], boosts[stat]);
+      });
+
+      // Protosynthesis (Sun / Booster Energy) & Quark Drive (Electric Terrain / Booster Energy)
+      const qpActive =
+        (ability === 'Protosynthesis' && (wf1Field.weather === 'Sun' || item === 'Booster Energy')) ||
+        (ability === 'Quark Drive' && (wf1Field.terrain === 'Electric' || item === 'Booster Energy'));
+      const qpStat = qpActive ? getHighestRawBattleStat(out) : null;
+      if (qpStat) {
+        out[qpStat] = qpStat === 'spe'
+          ? Math.floor(out[qpStat] * 1.5)
+          : Math.round((out[qpStat] * 5325) / 4096);
+      }
+
+      // Attack modifiers (Abilities & Held Items)
+      if (ability === 'Huge Power' || ability === 'Pure Power') out.atk *= 2;
+      else if (ability === 'Hustle') out.atk = Math.floor(out.atk * 1.5);
+      else if (ability === 'Orichalcum Pulse' && wf1Field.weather === 'Sun') out.atk = Math.round((out.atk * 5461) / 4096);
+      if (item === 'Choice Band') out.atk = Math.floor(out.atk * 1.5);
+      else if (item === 'Light Ball' && calcName.includes('Pikachu')) out.atk *= 2;
+      if (oppAbility === 'Tablets of Ruin' && ability !== 'Tablets of Ruin') out.atk = Math.floor(out.atk * 0.75);
+
+      // Defense modifiers (Weather, Abilities & Held Items)
+      if (wf1Field.weather === 'Snow' && types.includes('Ice')) out.def = Math.floor(out.def * 1.5);
+      if (ability === 'Fur Coat') out.def *= 2;
+      if (item === 'Eviolite' && NFE_SPECIES_SET.has(calcName)) out.def = Math.floor(out.def * 1.5);
+      if (oppAbility === 'Sword of Ruin' && ability !== 'Sword of Ruin') out.def = Math.floor(out.def * 0.75);
+
+      // Special Attack modifiers (Abilities & Held Items)
+      if (ability === 'Solar Power' && wf1Field.weather === 'Sun') out.spa = Math.floor(out.spa * 1.5);
+      else if (ability === 'Hadron Engine' && wf1Field.terrain === 'Electric') out.spa = Math.round((out.spa * 5461) / 4096);
+      if (item === 'Choice Specs') out.spa = Math.floor(out.spa * 1.5);
+      else if (item === 'Light Ball' && calcName.includes('Pikachu')) out.spa *= 2;
+      if (oppAbility === 'Vessel of Ruin' && ability !== 'Vessel of Ruin') out.spa = Math.floor(out.spa * 0.75);
+
+      // Special Defense modifiers (Weather, Abilities & Held Items)
+      if (wf1Field.weather === 'Sand' && types.includes('Rock')) out.spd = Math.floor(out.spd * 1.5);
+      if (item === 'Assault Vest') out.spd = Math.floor(out.spd * 1.5);
+      else if (item === 'Eviolite' && NFE_SPECIES_SET.has(calcName)) out.spd = Math.floor(out.spd * 1.5);
+      if (oppAbility === 'Beads of Ruin' && ability !== 'Beads of Ruin') out.spd = Math.floor(out.spd * 0.75);
+
+      // Speed modifiers (Side, Abilities & Held Items)
+      if (sideState && sideState.isTailwind) out.spe *= 2;
+      if (
+        (ability === 'Swift Swim' && wf1Field.weather === 'Rain') ||
+        (ability === 'Chlorophyll' && wf1Field.weather === 'Sun') ||
+        (ability === 'Sand Rush' && wf1Field.weather === 'Sand') ||
+        (ability === 'Slush Rush' && wf1Field.weather === 'Snow') ||
+        (ability === 'Surge Surfer' && wf1Field.terrain === 'Electric') ||
+        (ability === 'Unburden' && !item)
+      ) {
+        out.spe *= 2;
+      }
+      if (item === 'Choice Scarf') out.spe = Math.floor(out.spe * 1.5);
+      else if (item === 'Iron Ball') out.spe = Math.floor(out.spe * 0.5);
+
+      return out;
+    }
+
+    const GEN9_EXCLUSIVE_CALC_ABILITIES = [
+      'Protosynthesis', 'Quark Drive', 'Orichalcum Pulse', 'Hadron Engine',
+      'Beads of Ruin', 'Sword of Ruin', 'Tablets of Ruin', 'Vessel of Ruin',
+      "Mind's Eye", 'Supreme Overlord', 'Teraform Zero'
+    ];
+
+    function getAutoBoostedStatForCalc(forme, cfg) {
+      const abil = cfg.ability;
+      const item = cfg.item || '';
+      if (
+        (abil === 'Protosynthesis' && (wf1Field.weather === 'Sun' || item === 'Booster Energy')) ||
+        (abil === 'Quark Drive' && (wf1Field.terrain === 'Electric' || item === 'Booster Energy'))
+      ) {
+        const nat = NATURES_LIST.find(n => n.name === cfg.nature) || NATURES_LIST[0];
+        const raw = {};
+        ['atk', 'def', 'spa', 'spd', 'spe'].forEach(stat => {
+          let mult = 1;
+          if (nat.plus === stat && nat.minus !== stat) mult = 1.1;
+          else if (nat.minus === stat && nat.plus !== stat) mult = 0.9;
+          raw[stat] = Math.floor(mult * (forme.stats[stat] + (Number(cfg.sps[stat]) || 0) + 20));
+        });
+        return getHighestRawBattleStat(raw);
+      }
+      return undefined;
+    }
+
+    function runLiveShowdownCalc(attMon, attCfg, defMon, defCfg, moveName, attSideKey, defSideKey) {
+      const attForme = getActiveFormeData(attMon, attCfg);
+      const defForme = getActiveFormeData(defMon, defCfg);
+      const attSide = wf1Field.sides[attSideKey];
+      const defSide = wf1Field.sides[defSideKey];
+
+      if (!window.calc || !window.calc.Generations) {
+        return { pctText: 'N/A', minPct: 0, maxPct: 0, rollsText: '', koText: 'Calc loading', fullDesc: '' };
+      }
+
+      try {
+        // Generation 0 in @smogon/calc is Pokémon Champions (SPs 0..32, Level 50)
+        let gen;
+        try {
+          gen = window.calc.Generations.get(0);
+        } catch (e) {
+          gen = window.calc.Generations.get(9);
+        }
+
+        const cmdBoosts = (side) => side.commander ? { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 } : {};
+        const attBoostedStat = getAutoBoostedStatForCalc(attForme, attCfg);
+        const defBoostedStat = getAutoBoostedStatForCalc(defForme, defCfg);
+
+        let attacker, defender, move;
+        try {
+          attacker = new window.calc.Pokemon(gen, attForme.calcName, {
+            level: 50,
+            ability: attCfg.ability,
+            abilityOn: true,
+            item: attCfg.item || undefined,
+            boostedStat: attBoostedStat,
+            alliesFainted: attCfg.ability === 'Supreme Overlord' ? 2 : undefined,
+            nature: attCfg.nature,
+            evs: { ...attCfg.sps },
+            boosts: cmdBoosts(attSide),
+            overrides: { baseStats: attForme.stats, types: attForme.types }
+          });
+        } catch (e) {
+          const gen9 = window.calc.Generations.get(9);
+          gen = gen9;
+          attacker = new window.calc.Pokemon(gen9, attForme.calcName, {
+            level: 50,
+            ability: attCfg.ability,
+            abilityOn: true,
+            item: attCfg.item || undefined,
+            boostedStat: attBoostedStat,
+            alliesFainted: attCfg.ability === 'Supreme Overlord' ? 2 : undefined,
+            nature: attCfg.nature,
+            evs: {
+              hp: Math.min(252, attCfg.sps.hp * 8),
+              atk: Math.min(252, attCfg.sps.atk * 8),
+              def: Math.min(252, attCfg.sps.def * 8),
+              spa: Math.min(252, attCfg.sps.spa * 8),
+              spd: Math.min(252, attCfg.sps.spd * 8),
+              spe: Math.min(252, attCfg.sps.spe * 8)
+            },
+            boosts: cmdBoosts(attSide),
+            overrides: { baseStats: attForme.stats, types: attForme.types }
+          });
+        }
+
+        defender = new window.calc.Pokemon(gen, defForme.calcName, {
+          level: 50,
+          ability: defCfg.ability,
+          abilityOn: true,
+          item: defCfg.item || undefined,
+          boostedStat: defBoostedStat,
+          nature: defCfg.nature,
+          evs: gen.num === 0 ? { ...defCfg.sps } : {
+            hp: Math.min(252, defCfg.sps.hp * 8),
+            atk: Math.min(252, defCfg.sps.atk * 8),
+            def: Math.min(252, defCfg.sps.def * 8),
+            spa: Math.min(252, defCfg.sps.spa * 8),
+            spd: Math.min(252, defCfg.sps.spd * 8),
+            spe: Math.min(252, defCfg.sps.spe * 8)
+          },
+          boosts: cmdBoosts(defSide),
+          overrides: { baseStats: defForme.stats, types: defForme.types }
+        });
+
+        move = new window.calc.Move(gen, moveName || 'Tackle');
+
+        const field = new window.calc.Field({
+          gameType: attSide.singleTarget ? 'Singles' : 'Doubles',
+          weather: wf1Field.weather || undefined,
+          terrain: wf1Field.terrain || undefined,
+          isFairyAura: wf1Field.isFairyAura,
+          isBeadsOfRuin: attCfg.ability === 'Beads of Ruin' || defCfg.ability === 'Beads of Ruin',
+          isSwordOfRuin: attCfg.ability === 'Sword of Ruin' || defCfg.ability === 'Sword of Ruin',
+          isTabletsOfRuin: attCfg.ability === 'Tablets of Ruin' || defCfg.ability === 'Tablets of Ruin',
+          isVesselOfRuin: attCfg.ability === 'Vessel of Ruin' || defCfg.ability === 'Vessel of Ruin',
+          attackerSide: {
+            isTailwind: attSide.isTailwind,
+            isHelpingHand: attSide.isHelpingHand,
+            isSteelySpirit: attSide.isSteelySpirit,
+            isCharge: attSide.isCharge
+          },
+          defenderSide: {
+            isTailwind: defSide.isTailwind,
+            isReflect: defSide.isReflect,
+            isLightScreen: defSide.isLightScreen,
+            isAuroraVeil: defSide.isAuroraVeil,
+            isFriendGuard: defSide.isFriendGuard,
+            isSeeded: defSide.isSeeded,
+            isSR: defSide.isSR,
+            spikes: defSide.spikes,
+            isSaltCured: defSide.isSaltCured
+          }
+        });
+
+        const needsGen9Pipeline =
+          gen.num === 0 &&
+          (Boolean(attCfg.item) ||
+           Boolean(defCfg.item) ||
+           GEN9_EXCLUSIVE_CALC_ABILITIES.includes(attCfg.ability) ||
+           GEN9_EXCLUSIVE_CALC_ABILITIES.includes(defCfg.ability));
+        const gen9Ref = window.calc.Generations.get(9);
+        const calcGen = needsGen9Pipeline
+          ? Object.assign(Object.create(Object.getPrototypeOf(gen)), gen, { num: 9, species: gen9Ref.species })
+          : gen;
+
+        const res = window.calc.calculate(calcGen, attacker, defender, move, field);
+        const [minDmg, maxDmg] = res.range();
+        const maxHP = defender.maxHP();
+        const minPct = Math.round((minDmg / maxHP) * 1000) / 10;
+        const maxPct = Math.round((maxDmg / maxHP) * 1000) / 10;
+
+        // End-of-turn / custom residual adjustments (Ingrain, Aqua Ring, Curse, Binding)
+        const eotNotes = [];
+        let netResidualPct = 0;
+        if (defSide.ingrain) { eotNotes.push('+1/16 Ingrain'); netResidualPct += 6.25; }
+        if (defSide.aquaRing) { eotNotes.push('+1/16 Aqua Ring'); netResidualPct += 6.25; }
+        if (defSide.curse) { eotNotes.push('-1/4 Curse'); netResidualPct -= 25; }
+        if (defSide.binding) { eotNotes.push('-1/8 Binding'); netResidualPct -= 12.5; }
+
+        let koText = 'Status / 0 DMG';
+        let koClass = 'wf1-ko-neutral';
+        if (maxDmg > 0) {
+          try {
+            const ko = res.kochance();
+            if (ko && ko.text) {
+              koText = ko.text.replace('guaranteed ', '').replace('chance to ', '');
+            }
+          } catch (e) {
+            if (minPct >= 100) koText = 'OHKO';
+            else if (maxPct >= 100) koText = 'Roll to OHKO';
+            else if (minPct >= 50) koText = '2HKO';
+            else if (maxPct >= 50) koText = 'Roll to 2HKO';
+            else koText = `${Math.ceil(100 / maxPct)}HKO`;
+          }
+          if (koText.includes('OHKO')) koClass = 'wf1-ko-ohko';
+          else if (koText.includes('2HKO')) koClass = 'wf1-ko-2hko';
+          else if (koText.includes('3HKO')) koClass = 'wf1-ko-3hko';
+        }
+
+        let fullDesc = '';
+        try {
+          fullDesc = res.fullDesc();
+        } catch (e) {
+          fullDesc = `${attForme.name} ${move.name} vs. ${defForme.name}: ${minDmg}-${maxDmg} (${minPct} - ${maxPct}%)`;
+        }
+        if (eotNotes.length > 0) {
+          fullDesc += ` [Custom EOT: ${eotNotes.join(', ')}]`;
+        }
+
+        return {
+          moveType: (res.move && res.move.type) || move.type || 'Normal',
+          category: (res.move && res.move.category) || move.category || 'Physical',
+          minDmg,
+          maxDmg,
+          maxHP,
+          minPct,
+          maxPct,
+          pctText: maxDmg === 0 ? '0%' : `${minPct} – ${maxPct}%`,
+          koText,
+          koClass,
+          fullDesc,
+          rolls: Array.isArray(res.damage) ? res.damage.join(', ') : String(res.damage)
+        };
+      } catch (err) {
+        return {
+          moveType: 'Normal',
+          category: 'Status',
+          minDmg: 0,
+          maxDmg: 0,
+          maxHP: 100,
+          minPct: 0,
+          maxPct: 0,
+          pctText: '0%',
+          koText: 'Invalid Move',
+          koClass: 'wf1-ko-neutral',
+          fullDesc: `Could not calculate "${moveName}": ${err.message || err}`,
+          rolls: '0'
+        };
+      }
+    }
+
+    /* ==========================================================================
+       RENDER WF 1: POKÉMON CHAMPIONS VERTICAL RAILS + OVERHAULED CENTER INSPECTOR
+       ========================================================================== */
+    function renderWf1(teamA, teamB) {
+      const monA = teamA.picks[selA] || teamA.picks[0];
+      const monB = teamB.picks[selB] || teamB.picks[0];
+      const cfgA = getMonConfig('a', selA, monA);
+      const cfgB = getMonConfig('b', selB, monB);
+      const formeA = getActiveFormeData(monA, cfgA);
+      const formeB = getActiveFormeData(monB, cfgB);
+
+      const setsA = wf1SavedSets[getMonKey('a', selA)] || [];
+      const setsB = wf1SavedSets[getMonKey('b', selB)] || [];
+
+      const sideA = wf1Field.sides.a;
+      const sideB = wf1Field.sides.b;
+
+      const realA = calcChampionsRealStats(formeA.stats, cfgA.sps, cfgA.nature, sideA, formeA, cfgA, formeB, cfgB);
+      const realB = calcChampionsRealStats(formeB.stats, cfgB.sps, cfgB.nature, sideB, formeB, cfgB, formeA, cfgA);
+
+      const totalSpA = Object.values(cfgA.sps).reduce((s, v) => s + (Number(v) || 0), 0);
+      const totalSpB = Object.values(cfgB.sps).reduce((s, v) => s + (Number(v) || 0), 0);
+      const overSpA = totalSpA > 66 || Object.values(cfgA.sps).some(v => Number(v) > 32);
+      const overSpB = totalSpB > 66 || Object.values(cfgB.sps).some(v => Number(v) > 32);
+
+      const natObjA = NATURES_LIST.find(n => n.name === cfgA.nature) || NATURES_LIST[0];
+      const natObjB = NATURES_LIST.find(n => n.name === cfgB.nature) || NATURES_LIST[0];
+
+      const statRows = [
+        ['HP', 'hp'],
+        ['Atk', 'atk'],
+        ['Def', 'def'],
+        ['SpA', 'spa'],
+        ['SpD', 'spd'],
+        ['Spe', 'spe']
+      ];
+
+      const calcsA = cfgA.moves.map(m => runLiveShowdownCalc(monA, cfgA, monB, cfgB, m, 'a', 'b'));
+      const calcsB = cfgB.moves.map(m => runLiveShowdownCalc(monB, cfgB, monA, cfgA, m, 'b', 'a'));
+      const activeCalc = (wf1SelectedMove.side === 'a' ? calcsA : calcsB)[wf1SelectedMove.idx] || calcsA[0];
+
+      const renderTopMonBar = (side, mon, cfg, forme, sets) => `
+        <div class="wf1-mon-bar side-${side}">
+          <div class="wf1-mon-head">
+            <div class="wf1-mon-id">
+              <img src="${SPRITE(forme.dex)}" alt="${forme.name}" />
+              <div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <strong style="font-size:14px;">${forme.name}${forme.formeLabel !== 'Base' ? ` <span style="font-size:11px; color:var(--purple-text);">(${forme.formeLabel})</span>` : ''}</strong>
+                  <span class="pts-badge">${mon.cost}p</span>
+                </div>
+                <div style="margin-top:2px;">${typePills(forme.types)}</div>
+              </div>
+            </div>
+
+            <!-- FORME SWITCHER (IF RELEVANT) -->
+            ${mon.formes && mon.formes.length > 1 ? `
+              <div class="wf1-forme-pills" title="Switch Pokémon Forme">
+                ${mon.formes.map((f, fIdx) => `
+                  <button class="wf1-forme-btn ${cfg.formeIdx === fIdx ? 'active' : ''}" onclick="setWf1Forme('${side}', ${fIdx})">${f.label}</button>
+                `).join('')}
+              </div>
+            ` : `
+              <span style="font-size:10px; font-weight:700; color:var(--text-muted); padding:2px 6px; border-radius:5px; background:var(--bg-modal); border:1px solid var(--border);">Single Forme</span>
+            `}
+          </div>
+
+          <!-- SAVED SETS (UP TO 5 UNIQUE + OVERWRITE) -->
+          <div class="wf1-sets-row">
+            <div class="wf1-set-slots">
+              <span style="font-size:9.5px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-right:2px;">Saved Sets (${sets.length}/5):</span>
+              ${[0, 1, 2, 3, 4].map(slotIdx => {
+                const s = sets[slotIdx];
+                const isCurr = cfg.activeSetSlot === slotIdx && s;
+                return s
+                  ? `<button class="wf1-set-chip filled ${isCurr ? 'active' : ''}" onclick="loadWf1Set('${side}', ${slotIdx})" title="Load ${s.label} (${s.nature}, ${s.ability}${s.item ? ', ' + s.item : ''})">${s.label}</button>`
+                  : `<span class="wf1-set-chip" style="opacity:0.45;" title="Empty Set Slot #${slotIdx + 1}">#${slotIdx + 1}</span>`;
+              }).join('')}
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="wf1-save-btn" onclick="saveNewWf1Set('${side}')" title="Save current SPs, Nature, Held Item, Ability & Moves as a new unique slot (max 5)">+ Save New</button>
+              <button class="wf1-save-btn" onclick="overwriteWf1Set('${side}')" title="Overwrite currently selected Set #${(cfg.activeSetSlot || 0) + 1}">Overwrite #${(cfg.activeSetSlot || 0) + 1}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const renderExtraEffectsPopover = (side) => {
+        const s = wf1Field.sides[side];
+        const items = [
+          { key: 'isFriendGuard', label: 'Friend Guard (0.75x Dmg)' },
+          { key: 'isSteelySpirit', label: 'Steely Spirit (1.5x Steel)' },
+          { key: 'commander', label: 'Commander (+2 All Stats)' },
+          { key: 'isSeeded', label: 'Leech Seed (1/8 EOT)' },
+          { key: 'isSR', label: 'Stealth Rock (Hazard)' },
+          { key: 'isSaltCured', label: 'Salt Cure (1/8 or 1/4 EOT)' },
+          { key: 'ingrain', label: 'Ingrain (+1/16 EOT)' },
+          { key: 'curse', label: 'Curse (-1/4 EOT)' },
+          { key: 'binding', label: 'Binding (-1/8 EOT)' },
+          { key: 'isCharge', label: 'Charge (2x Next Elec)' },
+          { key: 'aquaRing', label: 'Aqua Ring (+1/16 EOT)' }
+        ];
+        return `
+          <div class="wf1-more-pop">
+            ${items.map(it => `
+              <label class="wf1-effect-check ${s[it.key] ? 'active' : ''}" onclick="toggleWf1SideEffect('${side}', '${it.key}')">
+                <input type="checkbox" ${s[it.key] ? 'checked' : ''} style="pointer-events:none; margin:0;" />
+                <span>${it.label}</span>
+              </label>
+            `).join('')}
+            <div class="wf1-effect-check ${s.spikes > 0 ? 'active' : ''}" style="justify-content:space-between;">
+              <span>Spikes</span>
+              <div style="display:inline-flex; gap:2px;">
+                ${[0, 1, 2, 3].map(n => `
+                  <button
+                    style="padding:1px 5px; border-radius:4px; font-size:10px; font-weight:800; background:${s.spikes === n ? 'var(--purple)' : 'var(--bg-modal)'}; color:${s.spikes === n ? '#fff' : 'var(--text-muted)'}; border:1px solid var(--border);"
+                    onclick="setWf1Spikes('${side}', ${n})"
+                  >${n}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      const countExtraActive = (side) => {
+        const s = wf1Field.sides[side];
+        const keys = ['isFriendGuard', 'isSteelySpirit', 'commander', 'isSeeded', 'isSR', 'isSaltCured', 'ingrain', 'curse', 'binding', 'isCharge', 'aquaRing'];
+        return keys.filter(k => s[k]).length + (s.spikes > 0 ? 1 : 0);
+      };
+
+      const getActiveEffectTags = () => {
+        const tags = [];
+        if (wf1Field.weather) tags.push({ cls: 'global', text: `Weather: ${wf1Field.weather}` });
+        if (wf1Field.terrain) tags.push({ cls: 'global', text: `Terrain: ${wf1Field.terrain}` });
+        if (wf1Field.isFairyAura) tags.push({ cls: 'global', text: 'Fairy Aura' });
+
+        const sideEffectNames = [
+          ['isTailwind', 'Tailwind'],
+          ['isReflect', 'Reflect'],
+          ['isLightScreen', 'Light Screen'],
+          ['isAuroraVeil', 'Aurora Veil'],
+          ['isHelpingHand', 'Helping Hand'],
+          ['singleTarget', 'Single Target'],
+          ['isFriendGuard', 'Friend Guard'],
+          ['isSteelySpirit', 'Steely Spirit'],
+          ['commander', 'Commander'],
+          ['isSeeded', 'Leech Seed'],
+          ['isSR', 'Stealth Rock'],
+          ['isSaltCured', 'Salt Cure'],
+          ['ingrain', 'Ingrain'],
+          ['curse', 'Curse'],
+          ['binding', 'Binding'],
+          ['isCharge', 'Charge'],
+          ['aquaRing', 'Aqua Ring']
+        ];
+
+        [['a', formeA.name], ['b', formeB.name]].forEach(([sideKey, mName]) => {
+          const s = wf1Field.sides[sideKey];
+          sideEffectNames.forEach(([k, label]) => {
+            if (s[k]) tags.push({ cls: `side-${sideKey}`, text: `${mName}: ${label}` });
+          });
+          if (s.spikes > 0) {
+            tags.push({ cls: `side-${sideKey}`, text: `${mName}: ${s.spikes} Spikes` });
+          }
+        });
+        return tags;
+      };
+
+      const activeEffectTags = getActiveEffectTags();
+
+      return `
+        <datalist id="wf1AllMovesList">
+          ${ALL_MOVES_DATALIST.map(m => `<option value="${m}"></option>`).join('')}
+        </datalist>
+
+        <div class="champions-grid">
+          <!-- LEFT RAIL: TEAM A (UP TO 12 POKÉMON) -->
+          <aside class="champ-rail left" aria-label="${teamA.name} Roster">
+            <div class="champ-rail-head">
+              <span style="color:var(--team-a)">${teamA.name} (${teamA.picks.length}/12)</span>
+              <span>Select Fighter</span>
+            </div>
+            ${teamA.picks.map((p, idx) => `
+              <div class="champ-slot ${idx === selA ? 'active-a' : ''}" onclick="selectChamp('a', ${idx})">
+                <div class="champ-sprite">
+                  <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                </div>
+                <div class="champ-info">
+                  <div class="champ-name-row">
+                    <span class="champ-name">${p.name}</span>
+                    <span class="pts-badge">${p.cost}p</span>
+                  </div>
+                  <div class="champ-sub-row">
+                    ${typePills(p.types)}
+                    <span class="champ-spe-tag">Spe ${p.stats.spe}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </aside>
+
+          <!-- CENTER STAGE: OVERHAULED INSPECTOR -->
+          <section class="champ-center">
+
+            <!-- 1. TOP PANE: FORME SWITCHER + SAVED SETS (MAX 5 UNIQUE + OVERWRITE) -->
+            <div class="wf1-top-strip">
+              ${renderTopMonBar('a', monA, cfgA, formeA, setsA)}
+              ${renderTopMonBar('b', monB, cfgB, formeB, setsB)}
+            </div>
+
+            <!-- 2. COMBINED DAMAGE OUTPUT DETAILS + 4-MOVE SELECTOR PANE -->
+            <div class="wf1-calc-pane">
+              <!-- OUTPUT DETAILS AT THE TOP (FULL DESCRIPTION, KO CHANCE & 16 ROLLS) -->
+              <div class="wf1-detail-banner">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div style="font-weight:700; color:var(--text-primary);">${activeCalc.fullDesc}</div>
+                  <span class="wf1-ko-badge ${activeCalc.koClass}">${activeCalc.koText}</span>
+                </div>
+                <div style="font-size:11px; color:var(--text-muted); font-variant-numeric:tabular-nums;">
+                  <strong>Damage Rolls (16):</strong> (${activeCalc.rolls})
+                </div>
+              </div>
+
+              <!-- 4-MOVE SELECTORS BELOW -->
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:2px;">
+                <span style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:var(--team-a);">
+                  ${formeA.name} Moves vs. ${formeB.name} (HP ${realB.hp})
+                </span>
+                <span style="font-size:10px; font-weight:700; color:var(--text-muted);">
+                  Click a move to view rolls above
+                </span>
+                <span style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:var(--team-b);">
+                  ${formeB.name} Moves vs. ${formeA.name} (HP ${realA.hp})
+                </span>
+              </div>
+
+              <div class="wf1-calc-cols">
+                <!-- ATTACKER A 4 MOVES -->
+                <div class="wf1-move-list">
+                  ${cfgA.moves.map((mv, mIdx) => {
+                    const c = calcsA[mIdx];
+                    const isSel = wf1SelectedMove.side === 'a' && wf1SelectedMove.idx === mIdx;
+                    return `
+                      <div class="wf1-move-card ${isSel ? 'selected' : ''}" onclick="selectWf1MoveCard('a', ${mIdx})">
+                        <div class="wf1-move-top">
+                          <span class="type-pill" style="background:${TYPE_COLORS[c.moveType] || '#666'}">${c.moveType}</span>
+                          <input
+                            type="text"
+                            list="wf1AllMovesList"
+                            value="${mv}"
+                            class="wf1-move-input"
+                            onclick="event.stopPropagation()"
+                            onchange="setWf1MoveName('a', ${mIdx}, this.value)"
+                            aria-label="${formeA.name} Move ${mIdx + 1}"
+                          />
+                          <span class="wf1-dmg-pct" style="color:var(--team-a)">${c.pctText}</span>
+                        </div>
+                        <div class="wf1-hp-bar">
+                          <div style="width:${Math.min(100, c.maxPct)}%; background:${c.maxPct >= 100 ? 'var(--crimson)' : c.maxPct >= 50 ? 'var(--gold)' : 'var(--team-a)'};"></div>
+                        </div>
+                        <div class="wf1-move-sub">
+                          <span>${c.minDmg}–${c.maxDmg} / ${c.maxHP} HP · ${c.category}</span>
+                          <span class="wf1-ko-badge ${c.koClass}">${c.koText}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- ATTACKER B 4 MOVES -->
+                <div class="wf1-move-list">
+                  ${cfgB.moves.map((mv, mIdx) => {
+                    const c = calcsB[mIdx];
+                    const isSel = wf1SelectedMove.side === 'b' && wf1SelectedMove.idx === mIdx;
+                    return `
+                      <div class="wf1-move-card ${isSel ? 'selected' : ''}" onclick="selectWf1MoveCard('b', ${mIdx})">
+                        <div class="wf1-move-top">
+                          <span class="type-pill" style="background:${TYPE_COLORS[c.moveType] || '#666'}">${c.moveType}</span>
+                          <input
+                            type="text"
+                            list="wf1AllMovesList"
+                            value="${mv}"
+                            class="wf1-move-input"
+                            onclick="event.stopPropagation()"
+                            onchange="setWf1MoveName('b', ${mIdx}, this.value)"
+                            aria-label="${formeB.name} Move ${mIdx + 1}"
+                          />
+                          <span class="wf1-dmg-pct" style="color:var(--team-b)">${c.pctText}</span>
+                        </div>
+                        <div class="wf1-hp-bar">
+                          <div style="width:${Math.min(100, c.maxPct)}%; background:${c.maxPct >= 100 ? 'var(--crimson)' : c.maxPct >= 50 ? 'var(--gold)' : 'var(--team-b)'};"></div>
+                        </div>
+                        <div class="wf1-move-sub">
+                          <span>${c.minDmg}–${c.maxDmg} / ${c.maxHP} HP · ${c.category}</span>
+                          <span class="wf1-ko-badge ${c.koClass}">${c.koText}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. COLLAPSIBLE WEATHER / TERRAIN / FIELD & SIDE EFFECTS MENU -->
+            <div class="wf1-field-wrap">
+              <div class="wf1-field-bar ${activeEffectTags.length > 0 ? 'has-active' : ''}">
+                <button class="wf1-field-toggle-btn" onclick="toggleWf1EffectsMenu()">
+                  <span>Field & Side Effects</span>
+                  ${activeEffectTags.length > 0
+                    ? `<span class="wf1-active-count-badge">${activeEffectTags.length} Active</span>`
+                    : `<span style="font-size:10px; font-weight:600; color:var(--text-muted);">None</span>`
+                  }
+                  <span style="font-size:10px; color:var(--text-muted);">${wf1EffectsMenuOpen ? '▲' : '▼'}</span>
+                </button>
+
+                <div class="wf1-active-tags">
+                  ${activeEffectTags.length > 0
+                    ? activeEffectTags.map(t => `<span class="wf1-active-tag ${t.cls}">${t.text}</span>`).join('')
+                    : `<span style="font-size:11px; color:var(--text-muted);">No weather, terrain, or side modifiers active</span>`
+                  }
+                </div>
+
+                ${activeEffectTags.length > 0 ? `
+                  <button class="wf1-clear-btn" onclick="clearAllWf1Effects()">Clear</button>
+                ` : ''}
+              </div>
+
+              ${wf1EffectsMenuOpen ? `
+                <div class="wf1-field-popout">
+                  <div class="wf1-centered-mods">
+                    <!-- WEATHER (CENTERED) -->
+                    <div class="wf1-mod-line">
+                      <div class="wf1-mod-group">
+                        <span class="wf1-mod-label">Weather</span>
+                        ${['Sun', 'Rain', 'Sand', 'Snow'].map(w => `
+                          <button class="wf1-mod-pill ${wf1Field.weather === w ? 'active' : ''}" onclick="toggleWf1Weather('${w}')">${w}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <!-- TERRAIN (CENTERED) -->
+                    <div class="wf1-mod-line">
+                      <div class="wf1-mod-group">
+                        <span class="wf1-mod-label">Terrain</span>
+                        ${['Electric', 'Grassy', 'Misty', 'Psychic'].map(t => `
+                          <button class="wf1-mod-pill ${wf1Field.terrain === t ? 'active' : ''}" onclick="toggleWf1Terrain('${t}')">${t}</button>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <!-- FAIRY AURA (CENTERED ON ITS OWN LINE) -->
+                    <div class="wf1-mod-line">
+                      <div class="wf1-mod-group">
+                        <button class="wf1-mod-pill ${wf1Field.isFairyAura ? 'active' : ''}" onclick="toggleWf1Global('isFairyAura')">Fairy Aura</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PER-SIDE STACKED LINES -->
+                  <div class="wf1-side-mods-grid">
+                    ${[['a', formeA.name], ['b', formeB.name]].map(([side, mName]) => {
+                      const s = wf1Field.sides[side];
+                      const extraCnt = countExtraActive(side);
+                      return `
+                        <div class="wf1-side-col">
+                          <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--team-${side}); text-align:${side === 'a' ? 'left' : 'right'};">
+                            ${mName} Side
+                          </div>
+                          <div class="wf1-side-line">
+                            <button class="wf1-side-pill ${s.isTailwind ? `active-${side}` : ''}" onclick="toggleWf1SideEffect('${side}', 'isTailwind')">Tailwind</button>
+                          </div>
+                          <div class="wf1-side-line">
+                            <button class="wf1-side-pill ${s.isReflect ? `active-${side}` : ''}" onclick="toggleWf1SideEffect('${side}', 'isReflect')">Reflect</button>
+                            <button class="wf1-side-pill ${s.isLightScreen ? `active-${side}` : ''}" onclick="toggleWf1SideEffect('${side}', 'isLightScreen')">Light Screen</button>
+                          </div>
+                          <div class="wf1-side-line">
+                            <button class="wf1-side-pill ${s.isAuroraVeil ? `active-${side}` : ''}" onclick="toggleWf1SideEffect('${side}', 'isAuroraVeil')">Aurora Veil</button>
+                          </div>
+                          <div class="wf1-side-line">
+                            <button class="wf1-side-pill ${s.isHelpingHand ? `active-${side}` : ''}" onclick="toggleWf1SideEffect('${side}', 'isHelpingHand')">Helping Hand</button>
+                          </div>
+                          <div class="wf1-side-line">
+                            <button class="wf1-side-pill ${s.singleTarget ? `active-${side}` : ''}" onclick="toggleWf1SideEffect('${side}', 'singleTarget')">Single Target</button>
+                          </div>
+                          <div class="wf1-side-line">
+                            <button
+                              class="wf1-side-pill ${wf1MoreOpen[side] || extraCnt > 0 ? `active-${side}` : ''}"
+                              onclick="toggleWf1MorePop('${side}')"
+                            >
+                              More Effects ${extraCnt > 0 ? `(${extraCnt})` : ''} ▾
+                            </button>
+                          </div>
+                          ${wf1MoreOpen[side] ? renderExtraEffectsPopover(side) : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 5. BOTTOM PANE: STAT COMPARISON, SP ALLOCATION, NATURE & ABILITY -->
+            <div class="wf1-stat-pane">
+              <div class="wf1-sp-summary-row">
+                <div class="wf1-sp-budget">
+                  <span style="color:var(--team-a)">${formeA.name} SPs:</span>
+                  <div class="wf1-sp-meter">
+                    <div class="wf1-sp-meter-fill" style="width:${Math.min(100, (totalSpA / 66) * 100)}%; background:${overSpA ? 'var(--crimson)' : 'var(--team-a)'};"></div>
+                  </div>
+                  <span class="wf1-sp-badge ${overSpA ? 'over' : ''}">
+                    ${totalSpA} / 66 SP ${overSpA ? 'EXCEEDS IN-GAME LIMIT' : `(${66 - totalSpA} left)`}
+                  </span>
+                </div>
+
+                <span style="font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:var(--text-muted);">
+                  Stat Comparison & SP Allocation (Lv. 50)
+                </span>
+
+                <div class="wf1-sp-budget">
+                  <span class="wf1-sp-badge ${overSpB ? 'over' : ''}">
+                    ${totalSpB} / 66 SP ${overSpB ? 'EXCEEDS IN-GAME LIMIT' : `(${66 - totalSpB} left)`}
+                  </span>
+                  <div class="wf1-sp-meter">
+                    <div class="wf1-sp-meter-fill" style="width:${Math.min(100, (totalSpB / 66) * 100)}%; background:${overSpB ? 'var(--crimson)' : 'var(--team-b)'};"></div>
+                  </div>
+                  <span style="color:var(--team-b)">:${formeB.name} SPs</span>
+                </div>
+              </div>
+
+              <!-- COMPACT NUMERIC STAT TABLE (NO BAR GRAPHS; ONLY SPEED IS HIGHLIGHTED) -->
+              <table class="wf1-stat-table">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">Base</th>
+                    <th style="text-align:left;">SP Alloc (0–32)</th>
+                    <th style="text-align:center;">Align</th>
+                    <th style="text-align:right; color:var(--team-a);">${formeA.name} Stat</th>
+                    <th style="text-align:center; width:74px;">Stat</th>
+                    <th style="text-align:left; color:var(--team-b);">${formeB.name} Stat</th>
+                    <th style="text-align:center;">Align</th>
+                    <th style="text-align:right;">SP Alloc (0–32)</th>
+                    <th style="text-align:right;">Base</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${statRows.map(([label, key]) => {
+                    const baseA = formeA.stats[key];
+                    const baseB = formeB.stats[key];
+                    const spA = Number(cfgA.sps[key]) || 0;
+                    const spB = Number(cfgB.sps[key]) || 0;
+                    const valA = realA[key];
+                    const valB = realB[key];
+                    const isSpe = key === 'spe';
+
+                    let clsA = 'wf1-final-stat';
+                    let clsB = 'wf1-final-stat';
+                    if (isSpe) {
+                      if (valA > valB) clsA += ' wf1-spe-winner-a';
+                      else if (valB > valA) clsB += ' wf1-spe-winner-b';
+                      else { clsA += ' wf1-spe-tie'; clsB += ' wf1-spe-tie'; }
+                    }
+
+                    return `
+                      <tr class="${isSpe ? 'spe-row' : ''}">
+                        <td style="color:var(--text-muted);">${baseA}</td>
+                        <td>
+                          <div class="wf1-sp-ctrl">
+                            <input
+                              type="number"
+                              min="0"
+                              max="99"
+                              value="${spA}"
+                              class="wf1-sp-input ${spA > 32 || totalSpA > 66 ? 'over' : ''}"
+                              onchange="setWf1Sp('a', '${key}', this.value)"
+                              title="Allocate SPs for ${formeA.name} ${label} (Max 32 per stat, 66 total)"
+                            />
+                            <div class="wf1-sp-pip-track" title="${spA}/32 SP">
+                              <div class="wf1-sp-pip-fill" style="width:${Math.min(100, (spA / 32) * 100)}%; background:${spA > 32 ? 'var(--crimson)' : 'var(--team-a)'};"></div>
+                            </div>
+                          </div>
+                        </td>
+                        <td style="text-align:center;">
+                          ${key === 'hp' ? `<span style="color:var(--text-muted); font-size:10px;">—</span>` : `
+                            <div class="wf1-nat-btns">
+                              <button class="wf1-nat-btn plus ${natObjA.plus === key ? 'active' : ''}" onclick="setWf1NatureMod('a', '${key}', 'plus')" title="+10% ${label}">+</button>
+                              <button class="wf1-nat-btn minus ${natObjA.minus === key ? 'active' : ''}" onclick="setWf1NatureMod('a', '${key}', 'minus')" title="-10% ${label}">-</button>
+                            </div>
+                          `}
+                        </td>
+                        <td style="text-align:right;">
+                          <span class="${clsA}">${valA}</span>
+                        </td>
+                        <td style="text-align:center; font-weight:800; font-size:11px; text-transform:uppercase; color:${isSpe ? 'var(--purple-text)' : 'var(--text-muted)'};">
+                          ${label}
+                        </td>
+                        <td style="text-align:left;">
+                          <span class="${clsB}">${valB}</span>
+                        </td>
+                        <td style="text-align:center;">
+                          ${key === 'hp' ? `<span style="color:var(--text-muted); font-size:10px;">—</span>` : `
+                            <div class="wf1-nat-btns">
+                              <button class="wf1-nat-btn plus ${natObjB.plus === key ? 'active' : ''}" onclick="setWf1NatureMod('b', '${key}', 'plus')" title="+10% ${label}">+</button>
+                              <button class="wf1-nat-btn minus ${natObjB.minus === key ? 'active' : ''}" onclick="setWf1NatureMod('b', '${key}', 'minus')" title="-10% ${label}">-</button>
+                            </div>
+                          `}
+                        </td>
+                        <td style="text-align:right;">
+                          <div class="wf1-sp-ctrl" style="justify-content:flex-end;">
+                            <div class="wf1-sp-pip-track" title="${spB}/32 SP">
+                              <div class="wf1-sp-pip-fill" style="width:${Math.min(100, (spB / 32) * 100)}%; background:${spB > 32 ? 'var(--crimson)' : 'var(--team-b)'};"></div>
+                            </div>
+                            <input
+                              type="number"
+                              min="0"
+                              max="99"
+                              value="${spB}"
+                              class="wf1-sp-input ${spB > 32 || totalSpB > 66 ? 'over' : ''}"
+                              onchange="setWf1Sp('b', '${key}', this.value)"
+                              title="Allocate SPs for ${formeB.name} ${label} (Max 32 per stat, 66 total)"
+                            />
+                          </div>
+                        </td>
+                        <td style="text-align:right; color:var(--text-muted);">${baseB}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+
+              <!-- NATURE (STAT ALIGNMENT) + HELD ITEM + NATURAL ABILITIES + SKILL SWAP OVERRIDE -->
+              <div class="wf1-config-grid">
+                ${[['a', formeA, cfgA], ['b', formeB, cfgB]].map(([side, forme, cfg]) => {
+                  const isCustomAbil = !forme.abilities.includes(cfg.ability);
+                  const currItem = cfg.item || '';
+                  return `
+                    <div class="wf1-config-card">
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                        <select class="wf1-select" style="width:100%;" onchange="setWf1Nature('${side}', this.value)" aria-label="Nature" title="Select Nature / Stat Alignment">
+                          ${NATURES_LIST.map(n => `<option value="${n.name}" ${cfg.nature === n.name ? 'selected' : ''}>${n.label}</option>`).join('')}
+                        </select>
+                        <select class="wf1-select" style="width:100%;" onchange="setWf1Item('${side}', this.value)" aria-label="Held Item" title="Select Held Item">
+                          <option value="" ${!currItem ? 'selected' : ''}>Held Item: (None)</option>
+                          <optgroup label="Popular Competitive Items">
+                            ${POPULAR_HELD_ITEMS.map(it => `<option value="${it}" ${currItem === it ? 'selected' : ''}>${it}</option>`).join('')}
+                          </optgroup>
+                          <optgroup label="All Other Held Items (A–Z)">
+                            ${OTHER_HELD_ITEMS.map(it => `<option value="${it}" ${currItem === it ? 'selected' : ''}>${it}</option>`).join('')}
+                          </optgroup>
+                        </select>
+                      </div>
+
+                      <div class="wf1-ability-chips">
+                        ${forme.abilities.map(a => `
+                          <button class="wf1-abil-btn ${cfg.ability === a ? 'active' : ''}" onclick="setWf1Ability('${side}', '${a.replace(/'/g, "\\'")}')">${a}</button>
+                        `).join('')}
+                        <select
+                          class="wf1-skillswap-select ${isCustomAbil ? 'active' : ''}"
+                          onchange="if(this.value) setWf1Ability('${side}', this.value)"
+                          title="Override with any ability (Skill Swap, Doodle, Receiver, etc.)"
+                          aria-label="Other Ability"
+                        >
+                          <option value="">${isCustomAbil ? `Other: ${cfg.ability}` : 'Other'}</option>
+                          ${SKILL_SWAP_ABILITIES.map(a => `<option value="${a}" ${isCustomAbil && cfg.ability === a ? 'selected' : ''}>${a}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+          </section>
+
+          <!-- RIGHT RAIL: TEAM B (UP TO 12 POKÉMON) -->
+          <aside class="champ-rail right" aria-label="${teamB.name} Roster">
+            <div class="champ-rail-head">
+              <span>Select Fighter</span>
+              <span style="color:var(--team-b)">${teamB.name} (${teamB.picks.length}/12)</span>
+            </div>
+            ${teamB.picks.map((p, idx) => `
+              <div class="champ-slot ${idx === selB ? 'active-b' : ''}" onclick="selectChamp('b', ${idx})">
+                <div class="champ-sprite">
+                  <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                </div>
+                <div class="champ-info">
+                  <div class="champ-name-row">
+                    <span class="champ-name">${p.name}</span>
+                    <span class="pts-badge">${p.cost}p</span>
+                  </div>
+                  <div class="champ-sub-row">
+                    ${typePills(p.types)}
+                    <span class="champ-spe-tag">Spe ${p.stats.spe}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </aside>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER WF 2: POKÉMON SHOWDOWN TEAM PREVIEW + SPEED TIER TRACK
+       ========================================================================== */
+    function renderWf2(teamA, teamB) {
+      const mult = speedModifier === 'scarf' ? 1.5 : speedModifier === 'tailwind' ? 2 : 1;
+      const combined = [
+        ...teamA.picks.map((p, i) => ({ ...p, side: 'a', teamName: teamA.name, idx: i, effSpe: Math.floor(p.stats.spe * mult) })),
+        ...teamB.picks.map((p, i) => ({ ...p, side: 'b', teamName: teamB.name, idx: i, effSpe: Math.floor(p.stats.spe * mult) }))
+      ].sort((a, b) => speedModifier === 'trickroom' ? a.effSpe - b.effSpe : b.effSpe - a.effSpe);
+
+      return `
+        <div class="showdown-layout">
+          <!-- SHOWDOWN TEAM PREVIEW BOXES -->
+          <div class="sd-preview-boxes">
+            <div class="sd-team-box" style="border-color:var(--team-a)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="color:var(--team-a); font-size:13px;">${teamA.name} — Showdown Team Preview</strong>
+                <span style="font-size:11px; color:var(--text-muted);">Avg Speed: ${Math.round(teamA.picks.reduce((s, p) => s + p.stats.spe, 0) / 8)}</span>
+              </div>
+              <div class="sd-sprite-strip">
+                ${teamA.picks.map((p, idx) => `
+                  <div class="sd-poke-tile ${idx === selA ? 'selected' : ''}" onclick="selectChamp('a', ${idx})">
+                    <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                    <strong style="font-size:11.5px;">${p.name}</strong>
+                    <span style="font-size:10px; color:var(--text-muted);">Spe ${p.stats.spe} · ${p.cost}p</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="sd-team-box" style="border-color:var(--team-b)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="color:var(--team-b); font-size:13px;">${teamB.name} — Showdown Team Preview</strong>
+                <span style="font-size:11px; color:var(--text-muted);">Avg Speed: ${Math.round(teamB.picks.reduce((s, p) => s + p.stats.spe, 0) / 8)}</span>
+              </div>
+              <div class="sd-sprite-strip">
+                ${teamB.picks.map((p, idx) => `
+                  <div class="sd-poke-tile ${idx === selB ? 'selected' : ''}" onclick="selectChamp('b', ${idx})">
+                    <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                    <strong style="font-size:11.5px;">${p.name}</strong>
+                    <span style="font-size:10px; color:var(--text-muted);">Spe ${p.stats.spe} · ${p.cost}p</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE SPEED TIER LADDER -->
+          <div class="sd-speed-track">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:15px;">⚡ Interactive Turn-Order & Speed Tier Ladder (All 16 Pokémon)</h3>
+                <p style="font-size:12px; color:var(--text-muted);">See immediately who moves first under normal conditions, Choice Scarf, Tailwind, or Trick Room.</p>
+              </div>
+              <div class="proto-group" style="background:var(--bg-modal); border:1px solid var(--border);">
+                <button class="proto-btn ${speedModifier === 'base' ? 'active' : ''}" style="color:var(--text-primary)" onclick="setSpeedMod('base')">1.0× Base Speed</button>
+                <button class="proto-btn ${speedModifier === 'scarf' ? 'active' : ''}" style="color:var(--text-primary)" onclick="setSpeedMod('scarf')">🧣 1.5× Choice Scarf</button>
+                <button class="proto-btn ${speedModifier === 'tailwind' ? 'active' : ''}" style="color:var(--text-primary)" onclick="setSpeedMod('tailwind')">🍃 2.0× Tailwind</button>
+                <button class="proto-btn ${speedModifier === 'trickroom' ? 'active' : ''}" style="color:var(--text-primary)" onclick="setSpeedMod('trickroom')">🌀 Trick Room (Inverted)</button>
+              </div>
+            </div>
+
+            <div class="speed-tier-list">
+              ${combined.map((p, rank) => `
+                <div class="speed-tier-row side-${p.side}">
+                  <strong style="color:var(--text-muted)">#${rank + 1}</strong>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <img src="${SPRITE(p.dex)}" alt="${p.name}" style="width:28px; height:28px;" />
+                    <strong>${p.name}</strong>
+                  </div>
+                  <span style="font-size:11px; color:${p.side === 'a' ? 'var(--team-a)' : 'var(--team-b)'}; font-weight:700;">
+                    ${p.teamName}
+                  </span>
+                  <div style="height:8px; background:var(--bg-elevated); border-radius:4px; overflow:hidden;">
+                    <div style="height:100%; width:${Math.min(100, (p.effSpe / (200 * mult)) * 100)}%; background:${p.side === 'a' ? 'var(--team-a)' : 'var(--team-b)'};"></div>
+                  </div>
+                  <strong style="text-align:right;">⚡ ${p.effSpe} Spe</strong>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER WF 3: VGC BROADCAST "BRING 6" + TYPE COVERAGE MATRIX
+       ========================================================================== */
+    function renderWf3(teamA, teamB) {
+      const keyTypes = [
+        { type: 'Fairy', aHits: '2× vs Dragapult, Hitmontop', bHits: '2× vs Murkrow', edge: 'Team B (Flutter Mane)' },
+        { type: 'Steel', aHits: '2× vs Flutter Mane', bHits: '1× Neutral', edge: 'Team A (Metagross / Archaludon)' },
+        { type: 'Water', aHits: '2× vs Torkoal, Armarouge, Ursaluna', bHits: '2× vs Incineroar', edge: 'Team A (Rain + Pelipper)' },
+        { type: 'Ground', aHits: '2× vs Incineroar, Archaludon, Metagross, Raichu', bHits: '2× vs Torkoal, Armarouge', edge: 'Team B (Ursaluna-BM)' },
+        { type: 'Ghost', aHits: '2× vs Flutter Mane, Indeedee (Immune!), Armarouge', bHits: '2× vs Metagross, Dragapult', edge: 'Even (High Volatility)' },
+        { type: 'Electric', aHits: '2× vs Pelipper', bHits: '2× vs Ogerpon, Murkrow', edge: 'Team A (Electro Shot)' }
+      ];
+
+      return `
+        <div class="vgc-layout">
+          <!-- LEFT: TEAM A 2x4 PARTY + BRING 6 -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:14px; color:var(--team-a);">${teamA.name} Party</h3>
+              <span class="pts-badge">Bringing ${broughtA.size} / 6</span>
+            </div>
+            <div class="vgc-party-grid">
+              ${teamA.picks.map((p, idx) => {
+                const on = broughtA.has(idx);
+                return `
+                  <div class="vgc-card ${on ? 'brought' : ''}" onclick="toggleBring('a', ${idx})">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <img src="${SPRITE(p.dex)}" alt="${p.name}" style="width:42px; height:42px;" />
+                      <span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; background:${on ? 'var(--emerald)' : 'var(--bg-elevated)'}; color:${on ? '#042f1d' : 'var(--text-muted)'};">
+                        ${on ? '✓ BRING' : 'BENCH'}
+                      </span>
+                    </div>
+                    <strong style="font-size:12.5px;">${p.name}</strong>
+                    ${typePills(p.types)}
+                    <span style="font-size:10.5px; color:var(--text-muted);">${p.abilities[0]} · ${p.cost}p</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- CENTER: ELEMENTAL TYPE & WEATHER CLASH -->
+          <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <span style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--purple-text);">VGC Broadcast Matchup Center</span>
+              <h3 style="font-size:16px; margin-top:2px;">Type & Weather Coverage Matrix</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Click cards on either side to toggle your <strong>6-Pokémon Match Loadout</strong>.</p>
+
+              <div class="type-matrix-grid">
+                ${keyTypes.map(k => `
+                  <div class="type-matrix-cell">
+                    <div>${typePills([k.type])}</div>
+                    <div style="color:var(--text-secondary);"><strong>Targets:</strong> ${k.aHits}</div>
+                    <div style="font-weight:800; color:var(--purple-text); margin-top:auto;">Edge: ${k.edge}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="background:var(--bg-modal); border:1px solid var(--border); border-radius:10px; padding:12px;">
+              <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">
+                Active 6v6 Showdown Export Ready
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-mini primary" style="flex:1; padding:8px;" onclick="alert('Copied ${teamA.name} 6-Mon Pokepaste!')">📋 Copy ${teamA.name} (6)</button>
+                <button class="btn-mini" style="flex:1; padding:8px;" onclick="alert('Copied ${teamB.name} Scouting Pokepaste!')">📋 Copy ${teamB.name} (6)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: TEAM B 2x4 PARTY + BRING 6 -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="pts-badge">Expected ${broughtB.size} / 6</span>
+              <h3 style="font-size:14px; color:var(--team-b);">${teamB.name} Party</h3>
+            </div>
+            <div class="vgc-party-grid">
+              ${teamB.picks.map((p, idx) => {
+                const on = broughtB.has(idx);
+                return `
+                  <div class="vgc-card ${on ? 'brought' : ''}" onclick="toggleBring('b', ${idx})">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <img src="${SPRITE(p.dex)}" alt="${p.name}" style="width:42px; height:42px;" />
+                      <span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; background:${on ? 'var(--emerald)' : 'var(--bg-elevated)'}; color:${on ? '#042f1d' : 'var(--text-muted)'};">
+                        ${on ? '✓ BRING' : 'BENCH'}
+                      </span>
+                    </div>
+                    <strong style="font-size:12.5px;">${p.name}</strong>
+                    ${typePills(p.types)}
+                    <span style="font-size:10.5px; color:var(--text-muted);">${p.abilities[0]} · ${p.cost}p</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER WF 4: FANTASY SPORTS "TALE OF THE TAPE" SLOT-BY-SLOT SPINE
+       ========================================================================== */
+    function renderWf4(teamA, teamB) {
+      const avgSpeA = Math.round(teamA.picks.reduce((s, p) => s + p.stats.spe, 0) / 8);
+      const avgSpeB = Math.round(teamB.picks.reduce((s, p) => s + p.stats.spe, 0) / 8);
+      const avgBstA = Math.round(teamA.picks.reduce((s, p) => s + bstOf(p.stats), 0) / 8);
+      const avgBstB = Math.round(teamB.picks.reduce((s, p) => s + bstOf(p.stats), 0) / 8);
+
+      return `
+        <div class="fantasy-layout">
+          <div class="fantasy-kpi-strip">
+            <div class="fantasy-kpi-card">
+              <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Draft Capital Spent</div>
+              <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-top:4px;">
+                <span style="color:var(--team-a)">${teamA.spent} pts</span>
+                <span style="color:var(--team-b)">${teamB.spent} pts</span>
+              </div>
+            </div>
+            <div class="fantasy-kpi-card">
+              <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Average Base Speed</div>
+              <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-top:4px;">
+                <span style="color:var(--team-a)">⚡ ${avgSpeA}</span>
+                <span style="color:var(--team-b)">⚡ ${avgSpeB}</span>
+              </div>
+            </div>
+            <div class="fantasy-kpi-card">
+              <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Average Base Stat Total</div>
+              <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-top:4px;">
+                <span style="color:var(--team-a)">${avgBstA} BST</span>
+                <span style="color:var(--team-b)">${avgBstB} BST</span>
+              </div>
+            </div>
+            <div class="fantasy-kpi-card">
+              <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Fake Out / Intimidate Users</div>
+              <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-top:4px;">
+                <span style="color:var(--team-a)">3 / 2</span>
+                <span style="color:var(--team-b)">0 / 0</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${teamA.picks.map((pa, idx) => {
+              const pb = teamB.picks[idx];
+              const bstA = bstOf(pa.stats);
+              const bstB = bstOf(pb.stats);
+              return `
+                <div class="fantasy-spine-row">
+                  <div class="fantasy-side left">
+                    <img src="${SPRITE(pa.dex)}" alt="${pa.name}" style="width:44px; height:44px;" />
+                    <div>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <strong style="font-size:14px;">${pa.name}</strong>
+                        <span class="pts-badge">${pa.cost}p</span>
+                        ${typePills(pa.types)}
+                      </div>
+                      <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
+                        BST ${bstA} · Spe ${pa.stats.spe} · ${pa.abilities[0]}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="fantasy-center-pill">
+                    <div style="color:var(--text-muted); font-size:9px; text-transform:uppercase;">Round ${idx + 1} Slot</div>
+                    <div style="color:${pa.stats.spe > pb.stats.spe ? 'var(--team-a)' : 'var(--team-b)'}">
+                      ${pa.stats.spe > pb.stats.spe ? `◀ +${pa.stats.spe - pb.stats.spe} Spe` : `+${pb.stats.spe - pa.stats.spe} Spe ▶`}
+                    </div>
+                  </div>
+
+                  <div class="fantasy-side right">
+                    <img src="${SPRITE(pb.dex)}" alt="${pb.name}" style="width:44px; height:44px;" />
+                    <div>
+                      <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+                        ${typePills(pb.types)}
+                        <span class="pts-badge">${pb.cost}p</span>
+                        <strong style="font-size:14px;">${pb.name}</strong>
+                      </div>
+                      <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
+                        ${pb.abilities[0]} · Spe ${pb.stats.spe} · BST ${bstB}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER WF 5: MOBA / ESPORTS PICK & COUNTER-PICK HUD
+       ========================================================================== */
+    function renderWf5(teamA, teamB) {
+      return `
+        <div class="moba-layout">
+          <div>
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--team-a); margin-bottom:6px;">
+              ${teamA.name} Draft Lineup
+            </div>
+            <div class="moba-ban-strip">
+              ${teamA.picks.map((p, idx) => `
+                <div class="moba-portrait ${idx === selA ? 'active' : ''}" onclick="selectChamp('a', ${idx})">
+                  <img src="${SPRITE(p.dex)}" alt="${p.name}" style="width:44px; height:44px;" />
+                  <strong style="font-size:11.5px;">${p.name}</strong>
+                  <span style="font-size:10px; color:var(--text-muted);">${p.role}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- CENTER SYNERGY & COUNTER WEB -->
+          <div class="moba-synergy-grid">
+            <div class="moba-card">
+              <span style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--gold);">🌦️ Weather & Terrain Clash</span>
+              <h4 style="font-size:15px; margin:4px 0 8px;">Rain Duo vs. Sun + Psychic Terrain</h4>
+              <p style="font-size:12px; color:var(--text-secondary); line-height:1.5;">
+                <strong>${teamA.name}</strong> brings <em>Pelipper (Drizzle) + Archaludon (Electro Shot)</em>.
+                <strong>${teamB.name}</strong> counters with <em>Torkoal (Drought) + Venusaur (Chlorophyll)</em> and <em>Indeedee-F (Psychic Surge)</em> to block Fake Out.
+              </p>
+            </div>
+            <div class="moba-card">
+              <span style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--emerald);">⚡ Speed Control War</span>
+              <h4 style="font-size:15px; margin:4px 0 8px;">Tailwind vs. Hard Trick Room</h4>
+              <p style="font-size:12px; color:var(--text-secondary); line-height:1.5;">
+                <strong>${teamA.name}</strong> peaks at 142 Speed (Dragapult) with Pelipper Tailwind.
+                <strong>${teamB.name}</strong> can flip speed tiers with Indeedee/Armarouge Trick Room, enabling 20-Spe Torkoal & 52-Spe Ursaluna.
+              </p>
+            </div>
+            <div class="moba-card">
+              <span style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--purple-text);">🏆 Series Tracker (Best of 3)</span>
+              <h4 style="font-size:15px; margin:4px 0 8px;">Game-by-Game Breakdown</h4>
+              <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+                <div style="display:flex; justify-content:space-between; padding:5px 8px; border-radius:6px; background:var(--bg-modal);">
+                  <span>Game 1</span><strong style="color:var(--team-a)">${teamA.name} Won (2–0)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:5px 8px; border-radius:6px; background:var(--bg-modal);">
+                  <span>Game 2</span><strong style="color:var(--team-b)">${teamB.name} Won (0–1)</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:5px 8px; border-radius:6px; background:var(--purple-soft); color:var(--purple-text);">
+                  <span>Game 3</span><strong>Decider Pending</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--team-b); margin-bottom:6px; text-align:right;">
+              ${teamB.name} Draft Lineup
+            </div>
+            <div class="moba-ban-strip">
+              ${teamB.picks.map((p, idx) => `
+                <div class="moba-portrait ${idx === selB ? 'active' : ''}" onclick="selectChamp('b', ${idx})">
+                  <img src="${SPRITE(p.dex)}" alt="${p.name}" style="width:44px; height:44px;" />
+                  <strong style="font-size:11.5px;">${p.name}</strong>
+                  <span style="font-size:10px; color:var(--text-muted);">${p.role}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER WF 6: FIGHTING GAME "ARCADE VS SCREEN"
+       ========================================================================== */
+    function renderWf6(teamA, teamB) {
+      const monA = teamA.picks[selA] || teamA.picks[0];
+      const monB = teamB.picks[selB] || teamB.picks[0];
+
+      return `
+        <div class="arcade-layout">
+          <div class="arcade-stage">
+            <!-- FIGHTER A -->
+            <div class="arcade-fighter left">
+              <span class="pts-badge">${monA.cost} PTS · ${monA.role}</span>
+              <img src="${SPRITE(monA.dex)}" alt="${monA.name}" style="width:110px; height:110px;" />
+              <h3 style="font-size:22px;">${monA.name}</h3>
+              ${typePills(monA.types)}
+              <div style="font-size:12px; color:var(--text-secondary);">Ability: <strong>${monA.abilities.join(' / ')}</strong></div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin-top:4px;">
+                ${monA.moves.map(m => `<span style="font-size:11px; padding:3px 8px; border-radius:6px; background:var(--bg-modal); border:1px solid var(--border);">${m}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- CENTER CLASH -->
+            <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; justify-content:center; gap:12px;">
+              <div style="text-align:center;">
+                <span style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--gold);">⚡ Arcade 1v1 Clash Simulator</span>
+                <h4 style="font-size:17px; margin-top:3px;">${monA.name} vs ${monB.name}</h4>
+              </div>
+
+              <div class="tug-stat-rows">
+                ${[['HP','hp'],['Atk','atk'],['Def','def'],['SpA','spa'],['SpD','spd'],['Spe','spe']].map(([lbl, k]) => `
+                  <div class="tug-row">
+                    <strong>${monA.stats[k]}</strong>
+                    <div class="tug-bar-left"><div class="tug-fill-a" style="width:${Math.min(100, (monA.stats[k]/170)*100)}%"></div></div>
+                    <span class="tug-label">${lbl}</span>
+                    <div class="tug-bar-right"><div class="tug-fill-b" style="width:${Math.min(100, (monB.stats[k]/170)*100)}%"></div></div>
+                    <strong style="text-align:right;">${monB.stats[k]}</strong>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div style="padding:10px 12px; border-radius:10px; background:var(--bg-modal); border:1px solid var(--border); text-align:center; font-size:12px;">
+                <strong>Speed Verdict:</strong>
+                ${monA.stats.spe > monB.stats.spe
+                  ? `<span style="color:var(--team-a)">${monA.name} acts first (+${monA.stats.spe - monB.stats.spe} base Spe)</span>`
+                  : monB.stats.spe > monA.stats.spe
+                    ? `<span style="color:var(--team-b)">${monB.name} acts first (+${monB.stats.spe - monA.stats.spe} base Spe)</span>`
+                    : 'Exact Speed Tie!'}
+              </div>
+            </div>
+
+            <!-- FIGHTER B -->
+            <div class="arcade-fighter right">
+              <span class="pts-badge">${monB.cost} PTS · ${monB.role}</span>
+              <img src="${SPRITE(monB.dex)}" alt="${monB.name}" style="width:110px; height:110px;" />
+              <h3 style="font-size:22px;">${monB.name}</h3>
+              ${typePills(monB.types)}
+              <div style="font-size:12px; color:var(--text-secondary);">Ability: <strong>${monB.abilities.join(' / ')}</strong></div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin-top:4px;">
+                ${monB.moves.map(m => `<span style="font-size:11px; padding:3px 8px; border-radius:6px; background:var(--bg-modal); border:1px solid var(--border);">${m}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM CHARACTER SELECT BAR -->
+          <div class="arcade-roster-bar">
+            <div>
+              <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--team-a); margin-bottom:5px;">Select P1 Fighter (${teamA.name})</div>
+              <div class="arcade-thumb-group">
+                ${teamA.picks.map((p, idx) => `
+                  <button class="arcade-thumb ${idx === selA ? 'active-a' : ''}" onclick="selectChamp('a', ${idx})" title="${p.name}">
+                    <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--team-b); margin-bottom:5px;">Select P2 Fighter (${teamB.name})</div>
+              <div class="arcade-thumb-group">
+                ${teamB.picks.map((p, idx) => `
+                  <button class="arcade-thumb ${idx === selB ? 'active-b' : ''}" onclick="selectChamp('b', ${idx})" title="${p.name}">
+                    <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER WF 7: FOOTBALL MANAGER TACTICAL SCOUTING REPORT
+       ========================================================================== */
+    function renderWf7(teamA, teamB) {
+      const roles = ['Speed Control', 'Wallbreaker', 'Bulky Pivot', 'Weather / Terrain', 'Redirection / Support'];
+
+      return `
+        <div class="fm-layout">
+          <div>
+            <h3 style="font-size:15px; margin-bottom:10px;">📋 Tactical Role Comparison by Bucket</h3>
+            ${roles.map(role => {
+              const listA = teamA.picks.filter(p => p.role === role);
+              const listB = teamB.picks.filter(p => p.role === role);
+              return `
+                <div class="fm-role-row">
+                  <div class="fm-chip-list">
+                    ${listA.length ? listA.map(p => `
+                      <span class="fm-poke-chip">
+                        <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                        ${p.name}
+                      </span>
+                    `).join('') : `<span style="font-size:11px; color:var(--text-muted);">None drafted</span>`}
+                  </div>
+                  <div style="text-align:center; font-size:11px; font-weight:800; color:var(--purple-text);">
+                    ${role}
+                  </div>
+                  <div class="fm-chip-list right">
+                    ${listB.length ? listB.map(p => `
+                      <span class="fm-poke-chip">
+                        ${p.name}
+                        <img src="${SPRITE(p.dex)}" alt="${p.name}" />
+                      </span>
+                    `).join('') : `<span style="font-size:11px; color:var(--text-muted);">None drafted</span>`}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:14px; padding:16px;">
+              <h3 style="font-size:15px; margin-bottom:8px;">📊 Scouting Assistant Summary</h3>
+              <ul style="margin:0; padding-left:18px; font-size:12.5px; color:var(--text-secondary); line-height:1.65;">
+                <li><strong>${teamA.name}</strong> has <strong>3 Fake Out users</strong> (Incineroar, Raichu, Hitmontop) and <strong>2 Intimidate pivots</strong>.</li>
+                <li><strong>${teamB.name}</strong> blocks priority moves with <strong>Indeedee-F Psychic Terrain</strong> and threatens spread damage via Eruption + Expanding Force.</li>
+                <li><strong>Wide Guard Alert:</strong> Both teams carry Wide Guard (Pelipper/Hitmontop vs Armarouge).</li>
+              </ul>
+            </div>
+
+            <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:14px; padding:16px;">
+              <h3 style="font-size:15px; margin-bottom:8px;">🗓️ Match Scheduling & Official Result</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                Best overlap window found from Availability calendars: <strong>Sat 2:00 PM – 5:00 PM EST</strong>.
+              </p>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-mini primary" style="flex:1; padding:9px;" onclick="alert('Opens Score Submission Drawer')">Submit Bo3 Score</button>
+                <button class="btn-mini" style="flex:1; padding:9px;" onclick="alert('Opens VOD Link Editor')">🎥 Attach Replay / VOD</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER WF 8: ANALYTICAL SPLIT LEDGER + PREP SCRATCHPAD
+       ========================================================================== */
+    function renderWf8(teamA, teamB) {
+      const sortFn = (a, b) => {
+        if (ledgerSortKey === 'cost') return b.cost - a.cost;
+        if (ledgerSortKey === 'bst') return bstOf(b.stats) - bstOf(a.stats);
+        return b.stats[ledgerSortKey] - a.stats[ledgerSortKey];
+      };
+      const rowsA = [...teamA.picks].sort(sortFn);
+      const rowsB = [...teamB.picks].sort(sortFn);
+
+      const renderTable = (team, rows, colorVar) => `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:${colorVar}; font-size:14px;">${team.name} — Stat Ledger</strong>
+            <span style="font-size:11px; color:var(--text-muted);">Click column headers to sort</span>
+          </div>
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Pokémon</th>
+                <th>Types</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('cost')">Pts ${ledgerSortKey === 'cost' ? '▼' : ''}</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('hp')">HP</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('atk')">Atk</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('def')">Def</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('spa')">SpA</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('spd')">SpD</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('spe')">Spe ${ledgerSortKey === 'spe' ? '▼' : ''}</th>
+                <th style="cursor:pointer" onclick="setLedgerSort('bst')">BST ${ledgerSortKey === 'bst' ? '▼' : ''}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(p => `
+                <tr>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <img src="${SPRITE(p.dex)}" alt="${p.name}" style="width:26px; height:26px;" />
+                      <strong>${p.name}</strong>
+                    </div>
+                  </td>
+                  <td>${typePills(p.types)}</td>
+                  <td><strong>${p.cost}</strong></td>
+                  <td>${p.stats.hp}</td>
+                  <td>${p.stats.atk}</td>
+                  <td>${p.stats.def}</td>
+                  <td>${p.stats.spa}</td>
+                  <td>${p.stats.spd}</td>
+                  <td style="font-weight:800; color:var(--purple-text);">${p.stats.spe}</td>
+                  <td><strong>${bstOf(p.stats)}</strong></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      return `
+        <div class="ledger-layout">
+          <div class="ledger-tables">
+            ${renderTable(teamA, rowsA, 'var(--team-a)')}
+            ${renderTable(teamB, rowsB, 'var(--team-b)')}
+          </div>
+
+          <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:12px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:13px;">📝 Personal Matchup Prep Scratchpad (Saved locally per matchup)</strong>
+              <span style="font-size:11px; color:var(--text-muted);">Private to your account</span>
+            </div>
+            <textarea
+              rows="2"
+              style="width:100%; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-modal); color:var(--text-primary); padding:8px 10px; font-family:inherit; font-size:12.5px;"
+              placeholder="Write your gameplan here (e.g., Lead Pelipper + Archaludon to overwrite Torkoal Sun, keep Amoonguss in the back for Trick Room)..."
+            >Lead Pelipper + Archaludon to contest Torkoal Sun; keep Amoonguss in back to Spore Ursaluna under Trick Room.</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPickerAndBanner() {
+      document.getElementById('wfPicker').innerHTML = WIREFRAMES.map(w => `
+        <button class="wf-tab-card ${w.id === activeWf ? 'active' : ''}" onclick="selectWf(${w.id})">
+          <div class="wf-tab-eyebrow ${w.kind}">
+            <span>${w.badge}</span>
+            ${w.id === activeWf ? '<span>● ACTIVE</span>' : ''}
+          </div>
+          <div class="wf-tab-title">${w.title}</div>
+          <div class="wf-tab-sub">${w.short}</div>
+        </button>
+      `).join('');
+
+      const curr = WIREFRAMES.find(w => w.id === activeWf);
+      document.getElementById('conceptBanner').innerHTML = `
+        <div class="concept-banner-left">
+          <span class="concept-tag">${curr.badge}</span>
+          <h1 class="concept-title">${curr.title}</h1>
+          <p class="concept-desc">${curr.desc}</p>
+        </div>
+      `;
+    }
+
+    function renderStage() {
+      const [teamA, teamB] = getMatchTeams();
+      let bodyHtml = '';
+      if (activeWf === 1) bodyHtml = renderWf1(teamA, teamB);
+      else if (activeWf === 2) bodyHtml = renderWf2(teamA, teamB);
+      else if (activeWf === 3) bodyHtml = renderWf3(teamA, teamB);
+      else if (activeWf === 4) bodyHtml = renderWf4(teamA, teamB);
+      else if (activeWf === 5) bodyHtml = renderWf5(teamA, teamB);
+      else if (activeWf === 6) bodyHtml = renderWf6(teamA, teamB);
+      else if (activeWf === 7) bodyHtml = renderWf7(teamA, teamB);
+      else bodyHtml = renderWf8(teamA, teamB);
+
+      document.getElementById('matchupWindow').innerHTML = renderTopbar(teamA, teamB) + bodyHtml;
+    }
+
+    function renderAll() {
+      renderPickerAndBanner();
+      renderStage();
+    }
+
+    function selectWf(id) {
+      activeWf = id;
+      renderAll();
+    }
+
+    function selectChamp(side, idx) {
+      if (side === 'a') selA = idx;
+      else selB = idx;
+      const [teamA, teamB] = getMatchTeams();
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      autosetFieldEffectsForSide(cfg.ability, side);
+      renderStage();
+    }
+
+    function setChampMode(mode) {
+      champCenterMode = mode;
+      renderStage();
+    }
+
+    function setSpeedMod(mod) {
+      speedModifier = mod;
+      renderStage();
+    }
+
+    function toggleBring(side, idx) {
+      const set = side === 'a' ? broughtA : broughtB;
+      if (set.has(idx)) set.delete(idx);
+      else if (set.size < 6) set.add(idx);
+      renderStage();
+    }
+
+    function setLedgerSort(key) {
+      ledgerSortKey = key;
+      renderStage();
+    }
+
+    function setWf1Forme(side, fIdx) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      cfg.formeIdx = fIdx;
+      const forme = getActiveFormeData(mon, cfg);
+      if (!forme.abilities.includes(cfg.ability)) {
+        cfg.ability = getDefaultAbility(forme.abilities);
+      }
+      const forcedItem = getDefaultItemForForme(forme.calcName);
+      if (forcedItem) {
+        cfg.item = forcedItem;
+      } else if (FORCED_ITEM_SET.has(cfg.item)) {
+        cfg.item = '';
+      }
+      autosetFieldEffectsForSide(cfg.ability, side);
+      renderStage();
+    }
+
+    function setWf1Item(side, itemName) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      cfg.item = itemName;
+
+      // If the user selects a forme-forcing item (e.g. Ogerpon Mask or Mega Stone), auto-switch to that forme if available
+      if (mon.formes && mon.formes.length > 1) {
+        const matchingFormeIdx = mon.formes.findIndex(f => FORME_FORCED_ITEMS[f.calcName] === itemName);
+        if (matchingFormeIdx !== -1 && cfg.formeIdx !== matchingFormeIdx) {
+          cfg.formeIdx = matchingFormeIdx;
+          const forme = getActiveFormeData(mon, cfg);
+          if (!forme.abilities.includes(cfg.ability)) {
+            cfg.ability = getDefaultAbility(forme.abilities);
+          }
+          autosetFieldEffectsForSide(cfg.ability, side);
+        }
+      }
+      renderStage();
+    }
+
+    function setWf1Sp(side, statKey, rawVal) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      const num = Math.max(0, Math.min(99, parseInt(rawVal, 10) || 0));
+      cfg.sps[statKey] = num;
+      renderStage();
+    }
+
+    function setWf1Nature(side, natName) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      cfg.nature = natName;
+      renderStage();
+    }
+
+    function setWf1NatureMod(side, statKey, dir) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      const curr = NATURES_LIST.find(n => n.name === cfg.nature) || NATURES_LIST[0];
+      let nextPlus = curr.plus || 'spe';
+      let nextMinus = curr.minus || 'spa';
+      if (dir === 'plus') {
+        if (curr.plus === statKey) { cfg.nature = 'Hardy'; renderStage(); return; }
+        nextPlus = statKey;
+        if (nextMinus === statKey) nextMinus = statKey === 'atk' ? 'spa' : 'atk';
+      } else {
+        if (curr.minus === statKey) { cfg.nature = 'Hardy'; renderStage(); return; }
+        nextMinus = statKey;
+        if (nextPlus === statKey) nextPlus = statKey === 'spe' ? 'atk' : 'spe';
+      }
+      const match = NATURES_LIST.find(n => n.plus === nextPlus && n.minus === nextMinus);
+      cfg.nature = match ? match.name : 'Hardy';
+      renderStage();
+    }
+
+    function setWf1Ability(side, abilName) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      cfg.ability = abilName;
+      autosetFieldEffectsForSide(cfg.ability, side);
+      renderStage();
+    }
+
+    function setWf1MoveName(side, mIdx, moveVal) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const cfg = getMonConfig(side, idx, mon);
+      cfg.moves[mIdx] = moveVal;
+      wf1SelectedMove = { side, idx: mIdx };
+      renderStage();
+    }
+
+    function selectWf1MoveCard(side, mIdx) {
+      wf1SelectedMove = { side, idx: mIdx };
+      renderStage();
+    }
+
+    function serializeSetSignature(cfg) {
+      return JSON.stringify({
+        f: cfg.formeIdx,
+        s: cfg.sps,
+        n: cfg.nature,
+        a: cfg.ability,
+        i: cfg.item || '',
+        m: cfg.moves
+      });
+    }
+
+    function saveNewWf1Set(side) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const key = getMonKey(side, idx);
+      const cfg = getMonConfig(side, idx, mon);
+      const list = wf1SavedSets[key] || [];
+
+      const sig = serializeSetSignature(cfg);
+      const dupIdx = list.findIndex(s => serializeSetSignature(s) === sig);
+      if (dupIdx !== -1) {
+        alert(`This exact set is already saved in ${list[dupIdx].label}!`);
+        cfg.activeSetSlot = dupIdx;
+        renderStage();
+        return;
+      }
+      if (list.length >= 5) {
+        alert('Maximum of 5 unique sets reached for this Pokémon. Select a slot and click "Overwrite" to replace one.');
+        return;
+      }
+      const newSlotIdx = list.length;
+      list.push({
+        label: `Set ${newSlotIdx + 1}`,
+        formeIdx: cfg.formeIdx,
+        sps: { ...cfg.sps },
+        nature: cfg.nature,
+        ability: cfg.ability,
+        item: cfg.item || '',
+        moves: [...cfg.moves]
+      });
+      cfg.activeSetSlot = newSlotIdx;
+      renderStage();
+    }
+
+    function overwriteWf1Set(side) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const key = getMonKey(side, idx);
+      const cfg = getMonConfig(side, idx, mon);
+      const list = wf1SavedSets[key] || [];
+      const targetIdx = cfg.activeSetSlot || 0;
+
+      const sig = serializeSetSignature(cfg);
+      const dupIdx = list.findIndex((s, i) => i !== targetIdx && serializeSetSignature(s) === sig);
+      if (dupIdx !== -1) {
+        alert(`Cannot overwrite: this exact set already exists in ${list[dupIdx].label} (sets must be unique).`);
+        return;
+      }
+      list[targetIdx] = {
+        label: `Set ${targetIdx + 1}`,
+        formeIdx: cfg.formeIdx,
+        sps: { ...cfg.sps },
+        nature: cfg.nature,
+        ability: cfg.ability,
+        item: cfg.item || '',
+        moves: [...cfg.moves]
+      };
+      renderStage();
+    }
+
+    function loadWf1Set(side, slotIdx) {
+      const [teamA, teamB] = getMatchTeams();
+      const idx = side === 'a' ? selA : selB;
+      const mon = (side === 'a' ? teamA : teamB).picks[idx];
+      const key = getMonKey(side, idx);
+      const cfg = getMonConfig(side, idx, mon);
+      const list = wf1SavedSets[key] || [];
+      const saved = list[slotIdx];
+      if (!saved) return;
+      cfg.formeIdx = saved.formeIdx;
+      cfg.sps = { ...saved.sps };
+      cfg.nature = saved.nature;
+      cfg.ability = saved.ability;
+      cfg.item = saved.item || '';
+      cfg.moves = [...saved.moves];
+      cfg.activeSetSlot = slotIdx;
+      autosetFieldEffectsForSide(cfg.ability, side);
+      renderStage();
+    }
+
+    function toggleWf1Weather(w) {
+      wf1Field.weather = wf1Field.weather === w ? '' : w;
+      lastManualWeather = wf1Field.weather;
+      lastAutoWeather.a = '';
+      lastAutoWeather.b = '';
+      renderStage();
+    }
+
+    function toggleWf1Terrain(t) {
+      wf1Field.terrain = wf1Field.terrain === t ? '' : t;
+      lastManualTerrain = wf1Field.terrain;
+      lastAutoTerrain.a = '';
+      lastAutoTerrain.b = '';
+      renderStage();
+    }
+
+    function toggleWf1Global(key) {
+      wf1Field[key] = !wf1Field[key];
+      if (key === 'isFairyAura') {
+        lastManualFairyAura = wf1Field.isFairyAura;
+        lastAutoFairyAura.a = false;
+        lastAutoFairyAura.b = false;
+      }
+      renderStage();
+    }
+
+    function toggleWf1SideEffect(side, key) {
+      wf1Field.sides[side][key] = !wf1Field.sides[side][key];
+      if (key === 'commander') {
+        lastAutoCommander[side] = false;
+      }
+      renderStage();
+    }
+
+    function setWf1Spikes(side, count) {
+      wf1Field.sides[side].spikes = count;
+      renderStage();
+    }
+
+    function toggleWf1MorePop(side) {
+      wf1MoreOpen[side] = !wf1MoreOpen[side];
+      renderStage();
+    }
+
+    function toggleWf1EffectsMenu() {
+      wf1EffectsMenuOpen = !wf1EffectsMenuOpen;
+      renderStage();
+    }
+
+    function clearAllWf1Effects() {
+      wf1Field.weather = '';
+      wf1Field.terrain = '';
+      wf1Field.isFairyAura = false;
+      lastManualWeather = '';
+      lastAutoWeather.a = '';
+      lastAutoWeather.b = '';
+      lastManualTerrain = '';
+      lastAutoTerrain.a = '';
+      lastAutoTerrain.b = '';
+      lastManualFairyAura = false;
+      lastAutoFairyAura.a = false;
+      lastAutoFairyAura.b = false;
+      lastAutoCommander.a = false;
+      lastAutoCommander.b = false;
+      ['a', 'b'].forEach(side => {
+        const s = wf1Field.sides[side];
+        Object.keys(s).forEach(k => {
+          s[k] = k === 'spikes' ? 0 : false;
+        });
+      });
+      wf1MoreOpen = { a: false, b: false };
+      renderStage();
+    }
+
+    document.querySelectorAll('#themeSelector .proto-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#themeSelector .proto-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.setAttribute('data-theme', btn.dataset.themeVal);
+      });
+    });
+
+    document.querySelectorAll('#pairSelector .proto-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pairSelector .proto-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePair = Number(btn.dataset.pair);
+        selA = 0;
+        selB = 0;
+        syncBothSidesAbilityEffects();
+        renderStage();
+      });
+    });
+
+    syncBothSidesAbilityEffects();
+    renderAll();
+  </script>
+</body>
+</html>
