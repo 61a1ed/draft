@@ -2224,7 +2224,7 @@ export function Matchups({
                     return (
                       <Fragment key={mIdx}>
                         <div
-                          className={`wf1-move-card ${isSel ? 'selected' : ''}`}
+                          className={`wf1-move-card ${isSel ? 'selected' : 'collapsed'}`}
                           onClick={() => setSelectedMove({ side, idx: mIdx })}
                         >
                           <div className="wf1-move-top">
@@ -2244,6 +2244,9 @@ export function Matchups({
                               <span>{mv || 'Choose a move'}</span>
                               <ChevronDown size={13} aria-hidden="true" />
                             </button>
+                            {!isSel && (
+                              <span className={`wf1-ko-badge ${c.koClass}`}>{c.koText}</span>
+                            )}
                             <span className="wf1-dmg-pct" style={{ color: `var(--team-${side})` }}>
                               {c.pctText}
                             </span>

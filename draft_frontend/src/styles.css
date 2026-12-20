@@ -8427,6 +8427,31 @@ main {
   gap: 6px;
   min-width: 0;
 }
+.wf1-move-card.collapsed {
+  position: relative;
+  overflow: hidden;
+  padding: 3px 8px 6px;
+  gap: 0;
+}
+.wf1-move-card.collapsed .wf1-move-top {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+.wf1-move-card.collapsed .wf1-move-input {
+  border-color: transparent;
+  background: transparent;
+  padding: 1px 4px;
+}
+.wf1-move-card.collapsed .wf1-move-sub {
+  display: none;
+}
+.wf1-move-card.collapsed .wf1-hp-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 0;
+}
 .wf1-move-input {
   width: 100%;
   min-width: 0;
