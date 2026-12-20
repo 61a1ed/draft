@@ -64,6 +64,14 @@ class Mega:
 
 
 @dataclass(frozen=True)
+class BattleForm:
+    name: str  # Showdown forme name, e.g. "Palafin-Hero".
+    forme: str  # e.g. "Hero".
+    details: Details
+    image_hash: str | None
+
+
+@dataclass(frozen=True)
 class Pokemon:
     dex: int
     species: str
@@ -74,6 +82,8 @@ class Pokemon:
     megas: tuple[Mega, ...] = ()
     moves: tuple[Move, ...] = ()
     default_set: dict | None = None
+    battle_forms: tuple[BattleForm, ...] = ()
+    base_forme: str | None = None
 
     @property
     def name(self) -> str:
@@ -231,6 +241,7 @@ def load_catalog(
                 seen.add(key)
                 digest = read_png(root, row["image_path"], images)
                 details, megas, moves, default_set = None, (), (), None
+                battle_forms, base_forme = (), None
                 if known is not None:
                     entry = known.get(key)
                     if entry is None:
@@ -252,6 +263,26 @@ def load_catalog(
                     )
                     if len({m.name for m in megas}) != len(megas):
                         raise ValueError("Duplicate Mega name")
+                    raw_forms = entry.get("battle_forms", [])
+                    if not isinstance(raw_forms, list) or not all(
+                        isinstance(f, dict) for f in raw_forms
+                    ):
+                        raise ValueError("Battle forms must be a list")
+                    battle_forms = tuple(
+                        BattleForm(
+                            names([f.get("name")], "Battle form name", 1)[0],
+                            names([f.get("forme")], "Battle form forme", 1)[0],
+                            parse_details(f),
+                            read_png(root, f["image_path"], images) if f.get("image_path")
+                            else None,
+                        )
+                        for f in raw_forms
+                    )
+                    if len({f.name for f in battle_forms}) != len(battle_forms):
+                        raise ValueError("Duplicate battle form name")
+                    raw_base_forme = entry.get("base_forme")
+                    if raw_base_forme is not None:
+                        base_forme = names([raw_base_forme], "Base forme", 1)[0]
                     raw_pokemon_moves = entry.get("moves", [])
                     if not isinstance(raw_pokemon_moves, list) or not all(
                         isinstance(m, str) and m.strip() for m in raw_pokemon_moves
@@ -268,7 +299,10 @@ def load_catalog(
                         entry.get("default_set"), set(move_names), {m.name for m in megas}
                     )
                 pokemon.append(
-                    Pokemon(dex, species, form, points, digest, details, megas, moves, default_set)
+                    Pokemon(
+                        dex, species, form, points, digest, details, megas, moves, default_set,
+                        battle_forms, base_forme,
+                    )
                 )
             except (OSError, ValueError) as exc:
                 raise ValueError(f"CSV line {reader.line_num}: {exc}") from exc
@@ -309,16 +343,31 @@ def import_catalog_connection(
             detail_columns = ", ".join(("types", "abilities", "hidden_ability", *STATS))
             placeholders = ", ".join(["%s"] * (3 + len(STATS)))
             cursor.executemany(
-                f"UPDATE dl.draftable SET ({detail_columns}, default_set) = "
-                f"ROW({placeholders}, %s) WHERE dex = %s AND form = %s",
+                f"UPDATE dl.draftable SET ({detail_columns}, default_set, base_forme) = "
+                f"ROW({placeholders}, %s, %s) WHERE dex = %s AND form = %s",
                 [
                     (
                         *p.details.values,
                         None if p.default_set is None else Jsonb(p.default_set),
+                        p.base_forme,
                         p.dex,
                         p.form,
                     )
                     for p in detailed
+                ],
+            )
+            cursor.executemany(
+                "DELETE FROM dl.battle_form f USING dl.draftable d "
+                "WHERE f.draftable_id = d.id AND d.dex = %s AND d.form = %s",
+                [(p.dex, p.form) for p in detailed],
+            )
+            cursor.executemany(
+                f"INSERT INTO dl.battle_form (draftable_id, name, forme, {detail_columns}, "
+                f"image_hash) SELECT id, %s, %s, {placeholders}, %s FROM dl.draftable "
+                "WHERE dex = %s AND form = %s",
+                [
+                    (f.name, f.forme, *f.details.values, f.image_hash, p.dex, p.form)
+                    for p in detailed for f in p.battle_forms
                 ],
             )
             cursor.executemany(
@@ -388,8 +437,10 @@ def main() -> None:
     megas = sum(len(p.megas) for p in pokemon)
     moves = len({m.name for p in pokemon for m in p.moves})
     sets = sum(1 for p in pokemon if p.default_set)
+    forms = sum(len(p.battle_forms) for p in pokemon)
     print(
-        f"{action} {len(pokemon)} Pokémon, {megas} Mega Evolutions, {moves} moves, "
+        f"{action} {len(pokemon)} Pokémon, {megas} Mega Evolutions, {forms} battle forms, "
+        f"{moves} moves, "
         f"{sets} default sets, and {len(images)} unique PNG images "
         f"({sum(map(len, images.values())):,} bytes)."
     )

@@ -235,8 +235,12 @@ Showdown usage statistics for `[Gen 9 Champions] VGC 2026 Reg M-C` (rating cutof
 with no usage get no set. Use `--usage-month 2026-11` or `--usage-cutoff 1760` to pick
 other statistics, or `--usage-source` for a downloaded chaos JSON file.
 
+In-battle form changes come from Showdown's battle-only formes (e.g. Palafin-Hero,
+Aegislash-Blade, Mimikyu-Busted, Morpeko-Hangry, and Castform's weather forms), with
+Showdown's name for the starting form (e.g. Palafin's `Zero`). Megas are kept separately.
+
 With `--details`, every CSV row needs a dex/form entry in the snapshot, and each
-imported Pokémon's Megas, moves, and default set are replaced. Without it, stored
+imported Pokémon's Megas, battle forms, moves, and default set are replaced. Without it, stored
 details are kept.
 `scripts/dev.py` always imports the snapshot.
 

@@ -572,8 +572,14 @@ export function buildMatchupMon(item: Draftable, pickId: number, cost: number): 
       })
     }
   } else {
+    const battleForms = item.battle_forms ?? []
     formes.push({
-      label: item.form || 'Base',
+      label:
+        (item.megas ?? []).length > 0
+          ? 'Base Form'
+          : battleForms.length > 0
+            ? item.base_forme || 'Base Form'
+            : item.form || 'Base',
       calcName: baseCalcName,
       types: baseTypes,
       abilities: baseAbilities,
@@ -591,6 +597,17 @@ export function buildMatchupMon(item: Draftable, pickId: number, cost: number): 
         abilities: uniqueAbilities(mega.abilities, mega.hidden_ability),
         stats: toStatBlock(mega.base_stats),
         imageItem: { name: mega.name, dex: item.dex, image_url: mega.image_url ?? item.image_url },
+      })
+    }
+    // In-battle form changes such as Palafin-Hero use Showdown's forme names directly.
+    for (const form of battleForms) {
+      formes.push({
+        label: form.forme,
+        calcName: form.name,
+        types: form.types.length > 0 ? form.types : baseTypes,
+        abilities: uniqueAbilities(form.abilities, form.hidden_ability),
+        stats: toStatBlock(form.base_stats),
+        imageItem: { name: form.name, dex: item.dex, image_url: form.image_url ?? item.image_url },
       })
     }
   }

@@ -400,8 +400,8 @@ connection allowed to `SET ROLE dl_owner`, then import:
 uv run python scripts/import_catalog.py ../pokemon_catalog.csv --image-root ../showdown --details ../pokemon_details.json
 ```
 
-`--details` adds types, abilities, base stats, Mega Evolutions, learned moves, and default
-VGC Reg M-C sets from the saved Showdown snapshot; see `scripts/README.md` to refresh it.
+`--details` adds types, abilities, base stats, Mega Evolutions, in-battle forms, learned
+moves, and default VGC Reg M-C sets from the saved Showdown snapshot; see `scripts/README.md` to refresh it.
 
 The import validates all rows and reads all files before opening its database
 connection, then commits assets and catalog rows in one transaction. Repeating it
@@ -416,10 +416,13 @@ Only large images are exported from `min_pokemon`. The supplied source contains
 to run the same import elsewhere, preserving the relative image paths.
 
 Catalog responses include `id`, `name`, `point_cost`, `dex`, `species`, `form`,
-`types`, `abilities`, `hidden_ability`, `base_stats`, `image_url`, `megas`, `moves`,
-and `default_set`. `base_stats` has `hp`, `attack`, `defense`, `special_attack`,
+`types`, `abilities`, `hidden_ability`, `base_stats`, `image_url`, `megas`,
+`battle_forms`, `base_forme`, `moves`, and `default_set`. `base_stats` has `hp`, `attack`, `defense`, `special_attack`,
 `special_defense`, and `speed`. Each Mega has `id`, `name`, the same detail fields, and an
-`image_url` (null when no sprite exists). `default_set` is null when the Pokémon has no
+`image_url` (null when no sprite exists). `battle_forms` lists in-battle form
+changes (Showdown's battle-only formes, e.g. Palafin-Hero); each has `id`, `name` (the
+Showdown forme name), `forme` (e.g. `Hero`), and the Mega detail fields. `base_forme` is
+Showdown's name for the starting form (e.g. `Zero`) or null. `default_set` is null when the Pokémon has no
 Reg M-C usage; otherwise it has `species` (Showdown form name), `mega` (a Mega's `name`
 or null), `ability`, `item`, `nature`, `sps` (Champions stat points keyed `hp`, `atk`,
 `def`, `spa`, `spd`, `spe`), and up to four learnset `moves`. Display names include nonempty forms in

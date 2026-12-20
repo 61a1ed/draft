@@ -1,5 +1,5 @@
-"""Save Showdown types, abilities, base stats, Megas, Champions moves, and default sets
-for the catalog CSV."""
+"""Save Showdown types, abilities, base stats, Megas, in-battle forms, Champions moves, and
+default sets for the catalog CSV."""
 
 from __future__ import annotations
 
@@ -275,6 +275,26 @@ def megas_for(entry: dict, pokedex: dict, image_root: Path, sprite_dir: str) -> 
     return result
 
 
+def battle_forms_for(entry: dict, pokedex: dict, image_root: Path, sprite_dir: str) -> list[dict]:
+    """In-battle form changes (Showdown's battleOnly, e.g. Palafin-Hero); Megas are separate."""
+    base = pokedex[to_id(entry.get("baseSpecies", entry["name"]))]
+    result = []
+    for name in base.get("otherFormes", []):
+        form = pokedex[to_id(name)]
+        owners = form.get("battleOnly")
+        owners = owners if isinstance(owners, list) else [owners]
+        if is_mega(name) or entry["name"] not in owners:
+            continue
+        sprite = f"{sprite_dir}/{to_id(form['baseSpecies'])}-{to_id(form['forme'])}.png"
+        result.append({
+            "name": form["name"],
+            "forme": form["forme"],
+            **battle_data(form),
+            "image_path": sprite if (image_root / sprite).is_file() else None,
+        })
+    return result
+
+
 def build(
     csv_path: Path,
     pokedex: dict,
@@ -292,12 +312,16 @@ def build(
             entry = pokedex.get(to_id(image.stem))
             if entry is None:
                 raise ValueError(f"No Showdown entry for {row['species']} {row['form']!r}")
+            battle_forms = battle_forms_for(entry, pokedex, image_root, str(image.parent))
             item = {
                 "dex": int(row["dex"]),
                 "form": row["form"].strip(),
                 "showdown_name": entry["name"],
                 **battle_data(entry),
                 "megas": megas_for(entry, pokedex, image_root, str(image.parent)),
+                "battle_forms": battle_forms,
+                # Showdown's name for the form a change starts from, e.g. Palafin's "Zero".
+                "base_forme": entry.get("baseForme") if battle_forms else None,
             }
             if learnsets is not None and moves_index is not None:
                 item["moves"] = learnset_for(entry, learnsets, moves_index)
@@ -391,10 +415,11 @@ def main() -> None:
     args.output.write_text(json.dumps(snapshot, indent=1, ensure_ascii=False) + "\n",
                            encoding="utf-8")
     megas = sum(len(e["megas"]) for e in entries)
+    forms = sum(len(e["battle_forms"]) for e in entries)
     sets = sum(1 for e in entries if e.get("default_set"))
     print(
-        f"Saved details for {len(entries)} Pokémon, {megas} Mega Evolutions, "
-        f"{len(catalog_moves)} moves, and {sets} default sets from {usage_url}."
+        f"Saved details for {len(entries)} Pokémon, {megas} Mega Evolutions, {forms} battle "
+        f"forms, {len(catalog_moves)} moves, and {sets} default sets from {usage_url}."
     )
 
 

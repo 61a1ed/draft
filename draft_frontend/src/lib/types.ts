@@ -42,6 +42,20 @@ export interface MegaEvolution {
   image_url: string | null
 }
 
+/** An in-battle form change from Showdown, e.g. Palafin-Hero via Zero to Hero. */
+export interface BattleForm {
+  id: number
+  /** Showdown forme name, e.g. "Palafin-Hero". */
+  name: string
+  /** Forme label, e.g. "Hero". */
+  forme: string
+  types: string[]
+  abilities: string[]
+  hidden_ability: string | null
+  base_stats: BaseStats
+  image_url: string | null
+}
+
 /** Most common VGC Reg M-C set, from Showdown usage statistics. */
 export interface DefaultSet {
   /** Showdown form name, e.g. "Charizard-Mega-Y". */
@@ -71,6 +85,9 @@ export interface Draftable {
   base_stats: BaseStats | null
   image_url: string | null
   megas: MegaEvolution[]
+  battle_forms?: BattleForm[]
+  /** Showdown's name for the form a battle form change starts from, e.g. "Zero". */
+  base_forme?: string | null
   moves?: Move[]
   default_set?: DefaultSet | null
 }
