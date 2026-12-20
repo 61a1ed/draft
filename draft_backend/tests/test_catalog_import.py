@@ -96,6 +96,10 @@ def details(tmp_path, dex=25, move_defs=None, **overrides):
                    "base_stats": {**STATS, "speed": 130}, "image_path": "pokemon.png"}],
         "moves": ["Light Screen", "Thunderbolt"],
         "default_set": DEFAULT_SET,
+        "battle_forms": [{"name": "Pikachu-Charged", "forme": "Charged", "types": ["Electric"],
+                          "abilities": ["Volt Absorb"], "hidden_ability": None,
+                          "base_stats": {**STATS, "attack": 90}, "image_path": "pokemon.png"}],
+        "base_forme": "Calm",
         **overrides,
     }
     default_moves = [
@@ -126,6 +130,10 @@ def test_details_megas_and_moves_are_attached_by_dex_and_form(tmp_path):
     assert [m.name for m in pokemon.moves] == ["Light Screen", "Thunderbolt"]
     assert pokemon.moves[1].power == 90 and pokemon.moves[1].category == "Special"
     assert pokemon.default_set == DEFAULT_SET
+    assert [(f.name, f.forme) for f in pokemon.battle_forms] == [("Pikachu-Charged", "Charged")]
+    assert pokemon.battle_forms[0].details.stats[1] == 90
+    assert pokemon.battle_forms[0].details.abilities == ("Volt Absorb",)
+    assert pokemon.base_forme == "Calm"
     assert load_catalog(*source(tmp_path))[0][0].details is None
     no_set = load_catalog(*source(tmp_path), details(tmp_path, default_set=None))[0][0]
     assert no_set.default_set is None
@@ -153,6 +161,12 @@ def test_details_megas_and_moves_are_attached_by_dex_and_form(tmp_path):
         {"default_set": {**DEFAULT_SET, "sps": {**SPS, "spa": 33}}},
         {"default_set": {**DEFAULT_SET, "sps": {**SPS, "hp": 32, "def": 32}}},
         {"default_set": {**DEFAULT_SET, "sps": None}},
+        {"battle_forms": {"name": "Pikachu-Charged"}},
+        {"battle_forms": [{"name": "Pikachu-Charged", "forme": "", "types": ["Electric"],
+                           "abilities": ["A"], "base_stats": STATS}]},
+        {"battle_forms": [{"name": "Pikachu-Charged", "forme": "Charged",
+                           "types": ["Electric"], "abilities": ["A"], "base_stats": STATS}] * 2},
+        {"base_forme": " "},
     ],
 )
 def test_invalid_details_fail_with_line_number(tmp_path, overrides):
@@ -198,6 +212,37 @@ def test_snapshot_assigns_megas_to_the_matching_form(tmp_path):
     assert charizard["megas"][0]["image_path"] == "sprites/charizard-megax.png"
     assert male["abilities"] == ["Keen Eye"] and male["hidden_ability"] == "X"
     assert male["base_stats"]["special_attack"] == 4
+    # Megas are not battle forms, and plain forms have no base forme name.
+    assert charizard["battle_forms"] == [] and charizard["base_forme"] is None
+
+
+def test_snapshot_saves_in_battle_forms_with_showdown_names(tmp_path):
+    def entry(name, **extra):
+        return {"name": name, "types": ["Water"], "abilities": {"0": "Zero to Hero"},
+                "baseStats": {"hp": 100, "atk": 70, "def": 72, "spa": 53, "spd": 62, "spe": 100},
+                **extra}
+
+    pokedex = {
+        "palafin": entry("Palafin", otherFormes=["Palafin-Hero"], baseForme="Zero"),
+        "palafinhero": entry("Palafin-Hero", baseSpecies="Palafin", forme="Hero",
+                             battleOnly="Palafin",
+                             baseStats={"hp": 100, "atk": 160, "def": 97, "spa": 106,
+                                        "spd": 87, "spe": 100}),
+    }
+    sprites = tmp_path / "sprites"
+    sprites.mkdir()
+    (sprites / "palafin-hero.png").write_bytes(PNG)
+    path = tmp_path / "catalog.csv"
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(COLUMNS)
+        writer.writerow((964, "Palafin", "", 1, "sprites/palafin.png"))
+    (palafin,) = build(path, pokedex, tmp_path)
+    assert palafin["base_forme"] == "Zero"
+    assert [(f["name"], f["forme"], f["base_stats"]["attack"], f["image_path"])
+            for f in palafin["battle_forms"]] == [
+        ("Palafin-Hero", "Hero", 160, "sprites/palafin-hero.png")
+    ]
 
 
 def test_snapshot_default_set_uses_the_most_played_form_and_legal_choices():
@@ -261,15 +306,24 @@ def test_postgres_import_stores_and_replaces_details_and_megas(tmp_path, test_da
             ["Electric"], "Lightning Rod", 90, ["Mega Pikachu"],
             ["Light Screen", "Thunderbolt"],
         )
-        set_query = "SELECT default_set FROM dl.draftable WHERE dex = %s"
-        assert conn.execute(set_query, (dex,)).fetchone() == (DEFAULT_SET,)
-        # A reimport replaces Megas, moves, and the default set; an import without
-        # details keeps stored details.
+        set_query = (
+            "SELECT d.default_set, d.base_forme, array_agg(f.name), array_agg(f.attack) "
+            "FROM dl.draftable d LEFT JOIN dl.battle_form f ON f.draftable_id = d.id "
+            "WHERE d.dex = %s GROUP BY d.id"
+        )
+        assert conn.execute(set_query, (dex,)).fetchone() == (
+            DEFAULT_SET, "Calm", ["Pikachu-Charged"], [90]
+        )
+        # A reimport replaces Megas, battle forms, moves, and the default set; an
+        # import without details keeps stored details.
         import_catalog(
-            test_database.admin, [replace(rows[0], megas=(), moves=(), default_set=None)], images
+            test_database.admin,
+            [replace(rows[0], megas=(), moves=(), default_set=None, battle_forms=(),
+                     base_forme=None)],
+            images,
         )
         assert conn.execute(query, (dex,)).fetchone()[3:] == ([None], [None])
-        assert conn.execute(set_query, (dex,)).fetchone() == (None,)
+        assert conn.execute(set_query, (dex,)).fetchone() == (None, None, [None], [None])
         import_catalog(test_database.admin, [replace(rows[0], details=None)], images)
         assert conn.execute(query, (dex,)).fetchone()[:3] == (["Electric"], "Lightning Rod", 90)
         with pytest.raises(psycopg.errors.CheckViolation):

@@ -138,7 +138,7 @@ def test_draft_workflow_and_database_enforced_access(client, test_database):
     assert all(
         set(row) == {"id", "name", "point_cost", "dex", "species", "form", "types",
                      "abilities", "hidden_ability", "base_stats", "image_url", "megas", "moves",
-                     "default_set"}
+                     "default_set", "battle_forms", "base_forme"}
         and isinstance(row["megas"], list)
         for row in catalog
     )

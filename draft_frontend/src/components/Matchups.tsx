@@ -65,6 +65,8 @@ export interface MonConfig {
   item: string
   moves: [string, string, string, string]
   activeSetSlot: number
+  /** Manual stat stages (-6..+6) applied on top of automatic boosts. */
+  stages?: Partial<Record<Exclude<StatKey, 'hp'>, number>>
 }
 
 export interface SavedSet {
@@ -635,6 +637,36 @@ export function buildMatchupMon(item: Draftable, pickId: number, cost: number): 
   }
 }
 
+const clampStage = (n: number) => Math.max(-6, Math.min(6, n))
+
+const STAGE_OPTIONS = Array.from({ length: 13 }, (_, i) => 6 - i)
+
+function StageSelect({
+  value,
+  onChange,
+  label,
+}: {
+  value: number
+  onChange: (v: string) => void
+  label: string
+}) {
+  return (
+    <select
+      className="wf1-select"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      aria-label={label}
+      style={{ width: '44px', padding: '2px 0' }}
+    >
+      {STAGE_OPTIONS.map((n) => (
+        <option key={n} value={n}>
+          {n > 0 ? `+${n}` : n}
+        </option>
+      ))}
+    </select>
+  )
+}
+
 export function applyStatStage(val: number, stage: number): number {
   if (!stage) return val
   return stage > 0 ? Math.floor((val * (2 + stage)) / 2) : Math.floor((val * 2) / (2 - stage))
@@ -693,6 +725,10 @@ export function calcChampionsRealStats(
       boosts[k] += 2
     })
   }
+  const manualStages = cfg.stages || {}
+  ;(['atk', 'def', 'spa', 'spd', 'spe'] as Exclude<StatKey, 'hp'>[]).forEach((k) => {
+    boosts[k] += manualStages[k] || 0
+  })
   if (
     (item === 'Electric Seed' && field.terrain === 'Electric') ||
     (item === 'Grassy Seed' && field.terrain === 'Grassy')
@@ -739,11 +775,11 @@ export function calcChampionsRealStats(
 
   const out: StatBlock = {
     hp: raw.hp,
-    atk: applyStatStage(raw.atk, boosts.atk),
-    def: applyStatStage(raw.def, boosts.def),
-    spa: applyStatStage(raw.spa, boosts.spa),
-    spd: applyStatStage(raw.spd, boosts.spd),
-    spe: applyStatStage(raw.spe, boosts.spe),
+    atk: applyStatStage(raw.atk, clampStage(boosts.atk)),
+    def: applyStatStage(raw.def, clampStage(boosts.def)),
+    spa: applyStatStage(raw.spa, clampStage(boosts.spa)),
+    spd: applyStatStage(raw.spd, clampStage(boosts.spd)),
+    spe: applyStatStage(raw.spe, clampStage(boosts.spe)),
   }
 
   const qpActive =
@@ -865,7 +901,12 @@ function makeCalcPokemon(
     alliesFainted: isAttacker && cfg.ability === 'Supreme Overlord' ? 2 : undefined,
     nature: cfg.nature,
     evs: { ...cfg.sps },
-    boosts: side.commander ? { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 } : {},
+    boosts: Object.fromEntries(
+      (['atk', 'def', 'spa', 'spd', 'spe'] as const).map((k) => [
+        k,
+        clampStage((side.commander ? 2 : 0) + (cfg.stages?.[k] || 0)),
+      ]),
+    ),
     overrides: { baseStats: forme.stats, types: forme.types },
   } as unknown as CalcPokemonOptions
   try {
@@ -1493,10 +1534,18 @@ export function Matchups({
   }
 
   const handleSetSp = (side: SideKey, statKey: StatKey, rawVal: string) => {
-    const num = Math.max(0, Math.min(99, parseInt(rawVal, 10) || 0))
+    const num = Math.max(0, Math.min(32, parseInt(rawVal, 10) || 0))
     updateSideConfig(side, (prev) => ({
       ...prev,
       sps: { ...prev.sps, [statKey]: num },
+    }))
+  }
+
+  const handleSetStage = (side: SideKey, statKey: Exclude<StatKey, 'hp'>, rawVal: string) => {
+    const num = clampStage(parseInt(rawVal, 10) || 0)
+    updateSideConfig(side, (prev) => ({
+      ...prev,
+      stages: { ...prev.stages, [statKey]: num },
     }))
   }
 
@@ -2537,13 +2586,15 @@ export function Matchups({
               <thead>
                 <tr>
                   <th style={{ textAlign: 'left' }}>Base</th>
-                  <th style={{ textAlign: 'left' }}>SP Alloc (0–32)</th>
+                  <th style={{ textAlign: 'left' }}>SP</th>
                   <th style={{ textAlign: 'center' }}>Align</th>
-                  <th style={{ textAlign: 'right', color: 'var(--team-a)' }}>{monA.name} Stat</th>
+                  <th style={{ textAlign: 'center', color: 'var(--team-a)' }}>Stage</th>
+                  <th style={{ textAlign: 'right', color: 'var(--team-a)' }}>Total</th>
                   <th style={{ textAlign: 'center', width: '74px' }}>Stat</th>
-                  <th style={{ textAlign: 'left', color: 'var(--team-b)' }}>{monB.name} Stat</th>
+                  <th style={{ textAlign: 'left', color: 'var(--team-b)' }}>Total</th>
+                  <th style={{ textAlign: 'center', color: 'var(--team-b)' }}>Stage</th>
                   <th style={{ textAlign: 'center' }}>Align</th>
-                  <th style={{ textAlign: 'right' }}>SP Alloc (0–32)</th>
+                  <th style={{ textAlign: 'right' }}>SP</th>
                   <th style={{ textAlign: 'right' }}>Base</th>
                 </tr>
               </thead>
@@ -2576,8 +2627,9 @@ export function Matchups({
                           <input
                             type="number"
                             min="0"
-                            max="99"
+                            max="32"
                             value={spA}
+                            onFocus={(e) => e.target.select()}
                             className={`wf1-sp-input ${spA > 32 || totalSpA > 66 ? 'over' : ''}`}
                             onChange={(e) => handleSetSp('a', key, e.target.value)}
                             aria-label={`${monA.name} ${label} SP`}
@@ -2617,6 +2669,17 @@ export function Matchups({
                           </div>
                         )}
                       </td>
+                      <td style={{ textAlign: 'center' }}>
+                        {key === 'hp' ? (
+                          <span style={{ color: 'var(--text-muted)', fontSize: '10px' }}>—</span>
+                        ) : (
+                          <StageSelect
+                            value={cfgA.stages?.[key] || 0}
+                            onChange={(v) => handleSetStage('a', key, v)}
+                            label={`${monA.name} ${label} stage`}
+                          />
+                        )}
+                      </td>
                       <td style={{ textAlign: 'right' }}>
                         <span className={clsA}>{valA}</span>
                       </td>
@@ -2633,6 +2696,17 @@ export function Matchups({
                       </td>
                       <td style={{ textAlign: 'left' }}>
                         <span className={clsB}>{valB}</span>
+                      </td>
+                      <td style={{ textAlign: 'center' }}>
+                        {key === 'hp' ? (
+                          <span style={{ color: 'var(--text-muted)', fontSize: '10px' }}>—</span>
+                        ) : (
+                          <StageSelect
+                            value={cfgB.stages?.[key] || 0}
+                            onChange={(v) => handleSetStage('b', key, v)}
+                            label={`${monB.name} ${label} stage`}
+                          />
+                        )}
                       </td>
                       <td style={{ textAlign: 'center' }}>
                         {key === 'hp' ? (
@@ -2672,8 +2746,9 @@ export function Matchups({
                           <input
                             type="number"
                             min="0"
-                            max="99"
+                            max="32"
                             value={spB}
+                            onFocus={(e) => e.target.select()}
                             className={`wf1-sp-input ${spB > 32 || totalSpB > 66 ? 'over' : ''}`}
                             onChange={(e) => handleSetSp('b', key, e.target.value)}
                             aria-label={`${monB.name} ${label} SP`}
