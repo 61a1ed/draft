@@ -413,19 +413,45 @@ export const OTHER_HELD_ITEMS = (() => {
 
 const KNOWN_HELD_ITEMS = new Set([...POPULAR_HELD_ITEMS, ...OTHER_HELD_ITEMS])
 
+/** Every Mega stone in the calc's Champions item data, e.g. Garchompite Z: Garchomp -> Garchomp-Mega-Z. */
+const MEGA_STONES = [
+  ...smogonCalc.Generations.get(0 as Parameters<typeof smogonCalc.Generations.get>[0]).items,
+].flatMap((item) =>
+  Object.entries(item.megaStone ?? {}).map(([base, forme]) => ({ base, forme, item: item.name })),
+)
+
+/** The calc's Mega forme for a base species, picking the X/Y/Z variant when there is one. */
+function calcMegaForme(baseCalcName: string, suffix: string | undefined): string | undefined {
+  return MEGA_STONES.find(
+    (s) =>
+      s.base === baseCalcName &&
+      (suffix ? s.forme.endsWith(`-${suffix}`) : !/-[XYZ]$/.test(s.forme)),
+  )?.forme
+}
+
 export const FORME_FORCED_ITEMS: Record<string, string> = {
+  // Non-Mega required items aren't in the calc's data, so they are listed by hand.
   'Ogerpon-Wellspring': 'Wellspring Mask',
   'Ogerpon-Hearthflame': 'Hearthflame Mask',
   'Ogerpon-Cornerstone': 'Cornerstone Mask',
-  'Metagross-Mega': 'Metagrossite',
-  'Venusaur-Mega': 'Venusaurite',
-  'Garchomp-Mega': 'Garchompite',
+  ...Object.fromEntries(MEGA_STONES.map((s) => [s.forme, s.item])),
 }
 
 const FORCED_ITEM_SET = new Set(Object.values(FORME_FORCED_ITEMS))
 
 export function getDefaultItemForForme(calcName: string): string {
   return FORME_FORCED_ITEMS[calcName] || ''
+}
+
+/** The item a forme should hold: its forced item, otherwise `item` unless it forces another forme. */
+function itemForForme(forme: FormeOption, item: string): string {
+  return getDefaultItemForForme(forme.calcName) || (FORCED_ITEM_SET.has(item) ? '' : item)
+}
+
+/** Repairs configs (e.g. from browser storage) whose item doesn't match their forme. */
+export function withFormeItem(mon: MatchupMon, cfg: MonConfig): MonConfig {
+  const item = itemForForme(mon.formes[cfg.formeIdx] ?? mon.formes[0], cfg.item)
+  return item === cfg.item ? cfg : { ...cfg, item }
 }
 
 const NFE_SPECIES_SET = new Set([
@@ -452,7 +478,7 @@ const NFE_SPECIES_SET = new Set([
   'Dipplin',
 ])
 
-function createEmptySideEffects(): SideEffectsState {
+export function createEmptySideEffects(): SideEffectsState {
   return {
     isTailwind: false,
     isReflect: false,
@@ -590,10 +616,13 @@ export function buildMatchupMon(item: Draftable, pickId: number, cost: number): 
     })
     for (const mega of item.megas ?? []) {
       const megaLabel = mega.name.replace(item.species || item.name, '').trim() || 'Mega'
+      // "Mega Garchomp Z" -> "Garchomp-Mega-Z"; any single-letter suffix (X, Y, Z) is kept.
+      const megaSuffix = / ([A-Z])$/.exec(mega.name)?.[1]
       formes.push({
         label: megaLabel,
         calcName: mega.name.includes('Mega ')
-          ? `${item.species || item.name}-Mega${mega.name.endsWith(' X') ? '-X' : mega.name.endsWith(' Y') ? '-Y' : ''}`
+          ? (calcMegaForme(baseCalcName, megaSuffix) ??
+            `${item.species || item.name}-Mega${megaSuffix ? `-${megaSuffix}` : ''}`)
           : mega.name,
         types: mega.types && mega.types.length > 0 ? mega.types : baseTypes,
         abilities: uniqueAbilities(mega.abilities, mega.hidden_ability),
@@ -909,11 +938,27 @@ function makeCalcPokemon(
     ),
     overrides: { baseStats: forme.stats, types: forme.types },
   } as unknown as CalcPokemonOptions
+  let pokemon: smogonCalc.Pokemon
   try {
-    return new smogonCalc.Pokemon(gen, forme.calcName, options)
+    pokemon = new smogonCalc.Pokemon(gen, forme.calcName, options)
   } catch {
-    return new smogonCalc.Pokemon(gen, 'Pikachu', options)
+    pokemon = new smogonCalc.Pokemon(gen, 'Pikachu', options)
   }
+  return forme.types.length > 0
+    ? forceTypes(pokemon, forme.types.slice(0, 2) as smogonCalc.Pokemon['types'])
+    : pokemon
+}
+
+/**
+ * The calc deep-merges `overrides` into the species, which merges arrays index by index:
+ * a single-type override ['Dragon'] over ['Dragon', 'Ground'] keeps Ground. calculate()
+ * clones Pokémon (re-running that merge), so clones must get the types re-applied too.
+ */
+function forceTypes(pokemon: smogonCalc.Pokemon, types: smogonCalc.Pokemon['types']) {
+  pokemon.types = types
+  const clone = pokemon.clone.bind(pokemon)
+  pokemon.clone = () => forceTypes(clone(), types)
+  return pokemon
 }
 
 export interface MoveCalcResult {
@@ -1092,7 +1137,7 @@ export function defaultMonConfig(mon: MatchupMon): MonConfig {
       set?.ability && forme.abilities.includes(set.ability)
         ? set.ability
         : getDefaultAbility(forme.abilities),
-    item: getDefaultItemForForme(forme.calcName) || set?.item || '',
+    item: itemForForme(forme, set?.item ?? ''),
     moves: [mon.moves[0], mon.moves[1], mon.moves[2], mon.moves[3]],
     activeSetSlot: 0,
   }
@@ -1340,8 +1385,8 @@ export function Matchups({
   const keyA = getMonKey(teamA?.id, monA)
   const keyB = getMonKey(teamB?.id, monB)
 
-  const cfgA: MonConfig = monConfigs[keyA] ?? defaultMonConfig(monA)
-  const cfgB: MonConfig = monConfigs[keyB] ?? defaultMonConfig(monB)
+  const cfgA: MonConfig = withFormeItem(monA, monConfigs[keyA] ?? defaultMonConfig(monA))
+  const cfgB: MonConfig = withFormeItem(monB, monConfigs[keyB] ?? defaultMonConfig(monB))
 
   const setsA: SavedSet[] = savedSets[keyA] ?? [
     {
@@ -1521,13 +1566,11 @@ export function Matchups({
       const nextAbility = nextForme.abilities.includes(prev.ability)
         ? prev.ability
         : getDefaultAbility(nextForme.abilities)
-      const forcedItem = getDefaultItemForForme(nextForme.calcName)
-      const nextItem = forcedItem ? forcedItem : FORCED_ITEM_SET.has(prev.item) ? '' : prev.item
       return {
         ...prev,
         formeIdx: fIdx,
         ability: nextAbility,
-        item: nextItem,
+        item: itemForForme(nextForme, prev.item),
       }
     })
     setField((prev) => applyAbilityEffectsToField(nextCfg.ability, side, prev))
